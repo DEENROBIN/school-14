@@ -1,0 +1,10 @@
+<?xml version="1.0" ?>
+<odoo>
+<!--     <report-->
+<!--         id="report_fees_payment"-->
+<!--         string="Fees Payment"-->
+<!--         model="student.fees.register"-->
+<!--         report_type="qweb-pdf"-->
+<!--         name=""-->
+<!--         file=""/>-->
+</odoo>

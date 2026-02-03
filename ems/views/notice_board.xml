@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="action_notice_board_form" model="ir.actions.act_window">
+        <field name="name">Notice Board</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">op.notice.board</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_op_notice_board_ems"
+              name="Notice Board"
+              parent="openeducat_core.menu_op_school_root"
+              sequence="5"
+              action="action_notice_board_form"/>
+
+
+    <record id="view_grade_form" model="ir.ui.view">
+        <field name="name">op.notice.board.form</field>
+        <field name="model">op.notice.board</field>
+        <field name="arch" type="xml">
+            <form string="Noticeboard">
+                <header>
+                    <button name="send_notification_emails" string="Send Email" type="object"
+                            class="btn-primary"/>
+                    <!--                                    <button string="Send Mail" class="btn btn-sm btn-default fa fa-envelope" type="object"-->
+                    <!--                                            name="news_update" colspan="2"/>-->
+                </header>
+                <sheet>
+                    <group col="4" colspan="2" string="Notice Board">
+                        <field name="date" placeholder="Date of the notice"/>
+                        <field name="subject" placeholder="Notice Title"/>
+                        <field name="class_id" placeholder="Select Class"/>
+                        <field name="general" placeholder="Notice For All The Student"/>
+                        <field name="attachment" placeholder="File Attachment"/>
+                    </group>
+                    <group>
+                        <!--                        <field name="title" placeholder="Pre-header of the mail"/>-->
+                        <field name="description_id" widget="html"/>
+                    </group>
+                    <notebook colspan="4">
+                        <page string="Users">
+
+                            <field name="user_ids" nolabel="1" colspan="4"
+                                   options="{&quot;no_open&quot;: True, &quot;no_create&quot;: True}"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <!-- Tree View Of Grade System -->
+    <record id="view_grade_tree" model="ir.ui.view">
+        <field name="name">op.notice.board.tree</field>
+        <field name="model">op.notice.board</field>
+        <field name="arch" type="xml">
+            <tree string="Noticeboard">
+                <field name="subject"/>
+                <field name="class_id"/>
+            </tree>
+        </field>
+    </record>
+
+</odoo>

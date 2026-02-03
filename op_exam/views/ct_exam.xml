@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+
+<odoo>
+    <record id="view_ct_exam_form" model="ir.ui.view">
+        <field name="name">ct.exam.form</field>
+        <field name="model">ct.exam</field>
+        <field name="arch" type="xml">
+            <form string="Class Test Information">
+                <sheet>
+
+                    <field name="class_id"/>
+                    <field name="student_id"/>
+                    <notebook colspan="4">
+                        <!--                        <page string="Subjects">-->
+                        <!--                            <field name="subject_ids" nolabel="1" colspan="4" string="Add Subjects"-->
+                        <!--                                   options="{&quot;no_open&quot;: True, &quot;no_create&quot;: True}"/>-->
+                        <!--                        </page>-->
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

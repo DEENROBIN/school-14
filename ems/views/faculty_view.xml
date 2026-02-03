@@ -1,0 +1,53 @@
+<odoo>
+
+    <record id="view_op_faculty_form_inherit_user" model="ir.ui.view">
+        <field name="name">op.faculty.form.add.user</field>
+        <field name="model">op.faculty</field>
+        <field name="inherit_id" ref="openeducat_core.view_op_faculty_form"/>
+        <field name="arch" type="xml">
+            <!-- insert inside the first <group> in the sheet; adjust xpath if your form differs -->
+            <xpath expr="//form/sheet/group" position="inside">
+                <field name="user_id" options="{'no_create': True}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="act_edu_faculty_view">
+        <field name="name">Standards</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">standard.standard</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <menuitem id="menu_edu_faculty_sub"
+              name="Standards"
+              parent="openeducat_core.menu_op_school_config_course"
+              sequence="10"
+              action="act_edu_faculty_view"
+    />
+    <record id="view_standard_form" model="ir.ui.view">
+        <field name="name">standard.standard.form</field>
+        <field name="model">standard.standard</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="sequence"/>
+                        <field name="name"/>
+                        <field name="code"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_standard_tree" model="ir.ui.view">
+        <field name="name">standard.standard.tree</field>
+        <field name="model">standard.standard</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="sequence"/>
+                <field name="name"/>
+                <field name="code"/>
+            </tree>
+        </field>
+    </record>
+</odoo>

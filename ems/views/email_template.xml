@@ -1,0 +1,194 @@
+<?xml version="1.0" ?>
+<odoo>
+    <data noupdate="1">
+        <record id="email_template_student_fees_register" model="mail.template">
+            <field name="name">Student Fees Register Email</field>
+            <field name="model_id" ref="ems.model_student_fees_register"/>
+            <field name="email_from">${object.company_id.email}</field>
+            <field name="partner_to">${object.student_id.admission_id.email}</field>
+            <field name="subject">Student Fees Register - ${object.name}</field>
+            <field name="body_html" type="html">
+                <div style="background-color:#F5F8FA;">
+                    <table cellpadding="0" cellspacing="0" border="0" width="100%"
+                           style="border-collapse:collapse; background-color:#F5F8FA;">
+                        <tr>
+                            <td align="center">
+                                <table cellpadding="0" cellspacing="0" border="0" width="600"
+                                       style="border-collapse:collapse; background-color:#FFFFFF;">
+                                    <tr>
+                                        <td align="center" valign="top" style="padding:20px;">
+                                            <table cellpadding="0" cellspacing="0" border="0" width="100%"
+                                                   style="border-collapse:collapse;">
+                                                <tr>
+                                                    <td style="text-align: center;">
+                                                        <h1 style="color: #333333; display: inline-block;">
+                                                            ${object.company_id.name}
+                                                        </h1>
+                                                    </td>
+                                                </tr>
+                                            </table>
+                                            <p style="font-size:16px; color:#666666; line-height:1.5; margin:20px 0;">
+                                                Dear ${object.student_id.name},
+                                            </p>
+                                            <p style="font-size:16px; color:#666666; line-height:1.5; margin:20px 0;">
+                                                Thank you for registering, ${object.name or ''}!
+                                                Here is your Student Fees Register for <span
+                                                    style="font-weight: bold; color: #007bff;">
+                                                ${object.month.capitalize()} ${datetime.datetime.now().year}</span>:
+                                            </p>
+
+                                            <table style="border-collapse: collapse; width: 100%;">
+                                                <thead style="background-color: #ddd;">
+                                                    <tr>
+                                                        <th style="border: 1px solid #ddd; padding: 10px;">Description
+                                                        </th>
+                                                        <th style="border: 1px solid #ddd; padding: 10px;">Amount</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    % for line in object.line_ids:
+                                                    <tr>
+                                                        <td style="border: 1px solid #ddd; padding: 10px;">
+                                                            ${line.name or ''}
+                                                        </td>
+                                                        <td style="border: 1px solid #ddd; padding: 10px;">
+                                                            ${line.amount or ''}
+                                                        </td>
+                                                    </tr>
+                                                    % endfor
+                                                </tbody>
+                                                <tfoot>
+                                                    <tr>
+                                                        <td style="border: 1px solid #ddd; padding: 10px; text-align: right; font-weight: bold;">
+                                                            Total:
+                                                        </td>
+                                                        <td style="border: 1px solid #ddd; padding: 10px; font-weight: bold;">
+                                                            ${object.total or ''}
+                                                        </td>
+                                                    </tr>
+                                                </tfoot>
+                                            </table>
+                                            <p style="font-size:16px; color:#666666; line-height:1.5; margin:20px 0;">
+                                                Thank you for your cooperation!
+                                            </p>
+                                        </td>
+                                    </tr>
+                                </table>
+                                <div style="text-align:center;margin-top:20px;">
+                                    <a href="${object.payment_url}"
+                                       style="background-color:#007bff;color:#fff;padding:10px 20px;border-radius:5px;text-decoration:none;">
+                                        Pay Now
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </field>
+        </record>
+    </data>
+</odoo>
+
+
+        <!--<odoo>-->
+        <!--    &lt;!&ndash; Mail template are declared in a NOUPDATE block-->
+        <!--         so users can freely customize/delete them &ndash;&gt;-->
+        <!--    <data noupdate="1">-->
+        <!--        &lt;!&ndash; Email template &ndash;&gt;-->
+        <!--        <record id="email_template_student_fees_register" model="mail.template">-->
+        <!--            <field name="name">Student Fees Register Email</field>-->
+        <!--            <field name="model_id" ref="ems.model_student_fees_register"/>-->
+        <!--            <field name="email_from">${object.company_id.email}</field>-->
+        <!--            <field name="partner_to">${object.student_id.admission_id.email}</field>-->
+        <!--            <field name="subject">Student Fees Register - ${object.name}</field>-->
+        <!--            <field name="body_html" type="html">-->
+        <!--                <div style="background-color:#F5F8FA;">-->
+        <!--                    <table cellpadding="0" cellspacing="0" border="0" width="100%"-->
+        <!--                           style="border-collapse:collapse; background-color:#F5F8FA;">-->
+        <!--                        <tr>-->
+        <!--                            <td align="center">-->
+        <!--                                <table cellpadding="0" cellspacing="0" border="0" width="600"-->
+        <!--                                       style="border-collapse:collapse; background-color:#FFFFFF;">-->
+        <!--                                    <tr>-->
+        <!--                                        <td align="center" valign="top" style="padding:20px;">-->
+        <!--                                            <table cellpadding="0" cellspacing="0" border="0" width="100%"-->
+        <!--                                                   style="border-collapse:collapse;">-->
+        <!--                                                <tr>-->
+        <!--                                                    <td style="text-align: center;">-->
+        <!--                                                        <h1 style="color: #333333; display: inline-block;">-->
+        <!--                                                            ${object.company_id.name}-->
+        <!--                                                        </h1>-->
+        <!--                                                    </td>-->
+        <!--                                                </tr>-->
+        <!--                                            </table>-->
+        <!--                                            <p style="font-size:16px; color:#666666; line-height:1.5; margin:20px 0;">-->
+        <!--                                                &lt;!&ndash; Dear ${object.student_id.name}, &ndash;&gt;-->
+        <!--                                                Dear Student-->
+        <!--                                            </p>-->
+        <!--                                            <p style="font-size:16px; color:#666666; line-height:1.5; margin:20px 0;">-->
+        <!--                                                Thank you for registering, ${object.name or ''}!-->
+        <!--                                                Here is your Student Fees Register:-->
+        <!--                                            </p>-->
+        <!--                                            <table style="border-collapse: collapse; width: 100%;">-->
+        <!--                                                <thead style="background-color: #ddd;">-->
+        <!--                                                    <tr>-->
+        <!--                                                        <th style="border: 1px solid #ddd; padding: 10px;">Description-->
+        <!--                                                        </th>-->
+        <!--                                                        <th style="border: 1px solid #ddd; padding: 10px;">Amount</th>-->
+        <!--                                                    </tr>-->
+        <!--                                                </thead>-->
+        <!--                                                <tbody>-->
+        <!--                                                    % set total = 0-->
+        <!--                                                    % for line in object.line_ids:-->
+        <!--                                                    <tr>-->
+        <!--                                                        <td style="border: 1px solid #ddd; padding: 10px;">-->
+        <!--                                                            ${line.description or ''}-->
+        <!--                                                        </td>-->
+        <!--                                                        <td style="border: 1px solid #ddd; padding: 10px;">-->
+        <!--                                                            ${line.amount or ''}-->
+        <!--                                                        </td>-->
+        <!--                                                    </tr>-->
+        <!--                                                    % set total = total + (line.amount or 0)-->
+        <!--                                                    % endfor-->
+        <!--                                                    <tr>-->
+        <!--                                                        <td style="border: 1px solid #ddd; padding: 10px;">Fees-->
+        <!--                                                            Amount:-->
+        <!--                                                        </td>-->
+        <!--                                                        <td style="border: 1px solid #ddd; padding: 10px;">-->
+        <!--                                                            ${object.fees_amount or ''}-->
+        <!--                                                        </td>-->
+        <!--                                                    </tr>-->
+        <!--                                                </tbody>-->
+        <!--                                                <tfoot>-->
+        <!--                                                    <tr>-->
+        <!--                                                        <td style="border: 1px solid #ddd; padding: 10px; text-align: right; font-weight: bold;">-->
+        <!--                                                            Total:-->
+        <!--                                                        </td>-->
+        <!--                                                        <td style="border: 1px solid #ddd; padding: 10px; font-weight: bold;">-->
+        <!--                                                            ${total + (object.fees_amount or 0) or ''}-->
+        <!--                                                        </td>-->
+        <!--                                                    </tr>-->
+        <!--                                                </tfoot>-->
+        <!--                                            </table>-->
+        <!--                                            <p style="font-size:16px; color:#666666; line-height:1.5; margin:20px 0;">-->
+        <!--                                                Thank you for your cooperation!-->
+        <!--                                            </p>-->
+        <!--                                        </td>-->
+        <!--                                    </tr>-->
+        <!--                                </table>-->
+        <!--                                <div style="text-align:center;margin-top:20px;">-->
+        <!--                                    <a href="${object.payment_url}"-->
+        <!--                                       style="background-color:#007bff;color:#fff;padding:10px 20px;border-radius:5px;text-decoration:none;">-->
+        <!--                                        Pay Now-->
+        <!--                                    </a>-->
+        <!--                                </div>-->
+        <!--                            </td>-->
+        <!--                        </tr>-->
+        <!--                    </table>-->
+        <!--                </div>-->
+        <!--            </field>-->
+        <!--        </record>-->
+        <!--    </data>-->
+        <!--</odoo>-->
+
+

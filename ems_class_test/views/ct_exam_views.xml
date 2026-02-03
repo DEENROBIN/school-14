@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- Tree View -->
+    <record id="view_ct_tree" model="ir.ui.view">
+        <field name="name">ems.ct.exam.tree</field>
+        <field name="model">ems.ct.exam</field>
+        <field name="arch" type="xml">
+            <tree string="CT Exams" create="1" edit="1" delete="1">
+                <field name="name"/>
+                <field name="academic_year_id"/>
+                <field name="class_id"/>
+                <field name="subject_id"/>
+                <!-- NEW: show state -->
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_ct_form" model="ir.ui.view">
+        <field name="name">ems.ct.exam.form</field>
+        <field name="model">ems.ct.exam</field>
+        <field name="arch" type="xml">
+            <form string="CT Exam">
+                <!-- NEW: header with workflow -->
+                <header>
+                    <button name="action_open_student_wizard" type="object"
+                            string="Select Students" class="btn-secondary"
+                            attrs="{'invisible': ['|', ('class_id','=',False), ('state','!=','draft'), ('line_ids','!=','True')]}"/>
+
+                    <button name="action_set_draft" type="object" string="Set to Draft" states="done,cancel"
+                            class="btn-secondary"/>
+                    <button name="action_done" type="object" string="Mark as Done" states="draft" class="btn-primary"/>
+                    <button name="action_cancel" type="object" string="Cancel" states="draft" class="btn-secondary"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,done,cancel"/>
+                </header>
+
+                <sheet>
+                    <!-- Big title -->
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" nolabel="1" readonly="1"/>
+                        </h1>
+                    </div>
+                    <field name="line_count" invisible="1"/>
+                    <field name="export_file" invisible="1"/>
+                    <field name="export_filename" invisible="1"/>
+                    <!-- optional: if you stream files via act_url, you can also hide these -->
+
+                    <group>
+                        <group>
+                            <field name="date" required="1"/>
+                            <field name="academic_year_id" required="1"/>
+                        </group>
+                        <group>
+                            <field name="class_id" required="1"/>
+                            <field name="subject_id" required="1"/>
+                        </group>
+                        <group string="Import Lines (CSV/XLSX)"
+                               attrs="{'invisible': [('line_count', '=', 0)]}">
+
+                            <!-- Row: download + import buttons -->
+                            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                                <button name="action_download_template_xlsx" type="object"
+                                        string="Download Template (XLSX)" class="btn-secondary"
+                                        attrs="{'invisible': ['|', ('class_id','=',False), ('state','!=','draft')]}"/>
+                                <div class="o_form_label" style="margin-left:8px;">Import File</div>
+                                <field name="import_file" filename="import_filename" nolabel="1"
+                                       attrs="{'readonly': [('state','!=','draft')]}"/>
+                                <button name="action_import_lines" type="object" string="Import to Lines"
+                                        class="btn-primary" attrs="{'invisible': [('state','!=','draft')]}"/>
+                            </div>
+
+                            <field name="import_filename" invisible="1"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="CT Exam Marks">
+                            <field name="line_ids" context="{'default_exam_id': active_id}"
+                                   attrs="{'readonly': [('state','!=','draft')]}">
+                                <tree editable="bottom" string="CT Exam Lines">
+                                    <field name="student_pid" readonly="1"/>
+                                    <field name="student_id"/>
+                                    <field name="mark"/>
+                                    <field name="remarks"/>
+                                </tree>
+                                <form string="CT Exam Line">
+                                    <group>
+                                        <field name="student_pid" readonly="1"/>
+                                        <field name="student_id"/>
+                                        <field name="mark"/>
+                                        <field name="remarks"/>
+                                    </group>
+                                </form>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_ct" model="ir.actions.act_window">
+        <field name="name">CT Exam</field>
+        <field name="res_model">ems.ct.exam</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first CT Exam
+            </p>
+        </field>
+    </record>
+
+    <!-- Menu Item -->
+    <menuitem id="menu_ct_exam"
+              name="CT Exam"
+              parent="openeducat_core.menu_op_school_config_activity"
+              action="action_ct"
+              sequence="120"/>
+
+
+</odoo>

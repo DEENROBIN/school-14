@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <menuitem id="openeducat_core.menu_op_school_main"
+                  name="Students"
+                  sequence="2"
+                  parent="openeducat_core.menu_op_school_root"
+                  groups="openeducat_core.group_op_back_office_admin,openeducat_core.group_op_faculty"/>
+
+        <menuitem id="openeducat_core.menu_op_student_main_student"
+                  name="Profile"
+                  parent="openeducat_core.menu_op_school_main"
+                  sequence="0"
+                  action="openeducat_core.act_open_op_student_view_2"
+                  groups="openeducat_core.group_op_back_office_admin,openeducat_core.group_op_faculty"/>
+
+        <menuitem id="openeducat_core.menu_op_general_student"
+                  parent="openeducat_core.menu_op_school_main"
+                  sequence="1"
+                  name="General"/>
+        <menuitem id="openeducat_core.menu_op_general_student" active="False"/>
+        <menuitem id="openeducat_core.subject_registration_student_menu"
+                  name="Subject Registration"
+                  parent="openeducat_core.menu_op_general_student"
+                  sequence="0"
+                  action="openeducat_core.act_subject_registration_view"
+                  groups="openeducat_core.group_op_back_office_admin,openeducat_core.group_op_faculty"/>
+
+        <menuitem id="openeducat_activity.menu_student_migrate"
+                  name="Student Migration"
+                  parent="openeducat_core.menu_op_general_main"
+                  sequence="30"
+                  action="openeducat_activity.act_open_student_migrate_view"
+                  groups="openeducat_core.group_op_back_office"/>
+        <menuitem id="openeducat_activity.menu_student_migrate" active="False"/>
+        <menuitem id="openeducat_core.student_course_menu"
+                  name="Student Course Detail"
+                  parent="openeducat_core.menu_op_general_student"
+                  sequence="1"
+                  action="openeducat_core.act_open_op_student_course_view"
+                  groups="openeducat_core.group_op_back_office_admin,openeducat_core.group_op_faculty"/>
+    </data>
+</odoo>

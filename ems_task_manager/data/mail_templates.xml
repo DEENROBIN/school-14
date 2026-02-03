@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="email_template_project_task_assignment" model="mail.template">
+        <field name="name">Project Task Assigned</field>
+        <field name="model_id" ref="project.model_project_task"/>
+        <field name="subject">[Task Assigned] ${object.name}</field>
+        <field name="email_from">${(user.email or '')|safe}</field>
+        <field name="body_html" type="html"><![CDATA[
+      <p>Hello,</p>
+      <p>You have been assigned: <b>${object.name}</b></p>
+      <p>Due date: <b>${object.date_deadline or '-'}</b></p>
+      <p><a href="${object._kanban_url()}">Open Task Board</a></p>
+    ]]></field>
+    </record>
+</odoo>

@@ -1,0 +1,274 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_op_subject_tree_inherit" model="ir.ui.view">
+        <field name="name">op.subject.tree.inherit</field>
+        <field name="model">op.subject</field>
+        <field name="inherit_id" ref="openeducat_core.view_op_subject_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="/tree/field[@name='type']" position="replace">
+                <field name="maximum_marks"/>
+            </xpath>
+            <xpath expr="/tree/field[@name='subject_type']" position="replace">
+                <field name="minimum_marks"/>
+            </xpath>
+            <xpath expr="//tree" position="attributes">
+                <attribute name="string">Course</attribute>
+            </xpath>
+            <xpath expr="//field[@name='grade_weightage']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_op_subject_form_inherit" model="ir.ui.view">
+        <field name="name">op.subject.form.inherit</field>
+        <field name="model">op.subject</field>
+        <field name="inherit_id" ref="openeducat_core.view_op_subject_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='code']" position="after">
+                <field name="maximum_marks" placeholder="Maximum Marks"/>
+            </xpath>
+            <xpath expr="//field[@name='maximum_marks']" position="after">
+                <field name="minimum_marks" placeholder="Minimum Marks"/>
+                <field name="terms_maximum_marks" placeholder="Terms Maximum Marks" readonly="1"/>
+                <field name="terms_minimum_marks" placeholder="Terms Minimum Marks"/>
+            </xpath>
+            <sheet>
+                <group col="4" colspan="4">
+
+                    <field name="elective_id" string="Elective Group" readonly="1"/>
+                </group>
+                <notebook colspan="4">
+                    <page string="Standards">
+                        <field name="standard_ids" nolabel="1" colspan="4"
+                               options="{&quot;no_open&quot;: True, &quot;no_create&quot;: True}">
+                            <tree string="Standards">
+                                <field name="name"/>
+                                <field name="code"/>
+                            </tree>
+                            <form string="Standards">
+                                <group col="4" colspan="4">
+                                    <field name="name" placeholder="Standard Name"/>
+                                    <field name="code" placeholder="Standard Code"/>
+                                </group>
+                            </form>
+                        </field>
+                    </page>
+                    <page string="Teachers">
+                        <field name="teacher_ids" nolabel="1" colspan="4"
+                               options="{&quot;no_open&quot;: True, &quot;no_create&quot;: True}"/>
+                    </page>
+                    <!--                    <page string="Students" attrs="{'invisible':[('elective_id','!=',True)]}">-->
+                    <!--                        <field name="student_ids" nolabel="1"/>-->
+                    <!--                    </page>-->
+                </notebook>
+            </sheet>
+            <xpath expr="//form" position="attributes">
+                <attribute name="string">Course</attribute>
+            </xpath>
+            <!--            <xpath expr="//field[@name='subject_type']" position="attributes">-->
+            <!--                <attribute name="string">Course Type</attribute>-->
+            <!--            </xpath>-->
+            <xpath expr="//field[@name='subject_type']" position="attributes">
+                <attribute name="invisible">True</attribute>
+            </xpath>
+            <xpath expr="//field[@name='type']" position="attributes">
+                <attribute name="invisible">True</attribute>
+            </xpath>
+            <xpath expr="//field[@name='grade_weightage']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_op_subject_search_inherit" model="ir.ui.view">
+        <field name="name">op.subject.search.inherit</field>
+        <field name="model">op.subject</field>
+        <field name="inherit_id" ref="openeducat_core.view_op_subject_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="attributes">
+                <attribute name="string">Course</attribute>
+            </xpath>
+        </field>
+    </record>
+    <record model="ir.actions.act_window" id="openeducat_core.act_open_op_subject_view">
+        <field name="name">Subjects</field>
+    </record>
+
+    <!--    '''Elective Subject'''-->
+
+    <record id="action_elective_subject_form" model="ir.actions.act_window">
+        <field name="name">Elective Subjects</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">op.subject.elective</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Form View Of Elective Subject Group -->
+
+    <record id="op_elective_group_form" model="ir.ui.view">
+        <field name="name">op.subject.elective.form</field>
+        <field name="model">op.subject.elective</field>
+        <field name="arch" type="xml">
+            <form string="Elective Group">
+                <sheet>
+                    <group col="4" colspan="4">
+                        <field name="name" colspan="4" required="1"/>
+                        <separator String="Subjects" col="4" colspan="4"/>
+                        <field name="subject_ids" nolabel="1" colspan="4">
+                            <form>
+                                <group col="4" colspan="4">
+                                    <field name="name" placeholder="Name"/>
+                                    <field name="code" placeholder="Code"/>
+                                    <field name="maximum_marks" placeholder="Maximum Marks"/>
+                                    <field name="minimum_marks" placeholder="Minimum Marks"/>
+                                    <!--<field name="is_practical"/>-->
+                                    <field name="elective_id" string="Elective Group" invisible="1"/>
+                                </group>
+                                <notebook colspan="4">
+                                    <page string="Standards">
+                                        <field name="standard_ids" nolabel="1" colspan="4"
+                                               options="{&quot;no_open&quot;: True, &quot;no_create&quot;: True}">
+                                            <tree string="Standards">
+                                                <field name="name"/>
+                                                <field name="code"/>
+                                            </tree>
+                                            <form string="Standards">
+                                                <group col="4" colspan="4">
+                                                    <field name="name" placeholder="Name"/>
+                                                    <field name="code" placeholder="Code"/>
+                                                </group>
+                                            </form>
+                                        </field>
+                                    </page>
+                                    <page string="Teachers">
+                                        <field name="teacher_ids" nolabel="1" colspan="4"/>
+                                    </page>
+                                    <page string="Students" attrs="{'invisible':[('elective_id','!=',True)]}">
+                                        <field name="student_ids" nolabel="1"/>
+                                    </page>
+                                </notebook>
+                            </form>
+                        </field>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!--    '''Exam Grading'''-->
+
+    <record id="action_exam_grade_form" model="ir.actions.act_window">
+        <field name="name">Grade</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">grade.master</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- From View Of Grade System -->
+    <record id="view_grade_form" model="ir.ui.view">
+        <field name="name">grade.master.form</field>
+        <field name="model">grade.master</field>
+        <field name="arch" type="xml">
+            <form string="Grade">
+                <sheet>
+                    <group col="2" colspan="2" string="Grade">
+                        <field name="name" string="Grade Names" placeholder="Enter GradeName"/>
+                    </group>
+                    <newline/>
+                    <field name="grade_ids" nolabel="1" colspan="4">
+                        <tree>
+                            <field name="sequence"/>
+                            <field name="from_mark"/>
+                            <field name="to_mark"/>
+                            <field name="grade"/>
+                            <field name="grade_point"/>
+                        </tree>
+                        <form>
+                            <group>
+                                <field name="sequence" colspan="2"/>
+                                <newline/>
+                                <field name="grade" placeholder="Grade"/>
+                                <newline/>
+                                <field name="from_mark" placeholder="From Mark"/>
+                                <field name="to_mark" placeholder="To Mark"/>
+                                <field name="grade_point" placeholder="0.0"/>
+                                <field name="fail"/>
+                            </group>
+                        </form>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <!-- Tree View Of Grade System -->
+    <record id="view_grade_tree" model="ir.ui.view">
+        <field name="name">grade.master.tree</field>
+        <field name="model">grade.master</field>
+        <field name="arch" type="xml">
+            <tree string="Grade">
+                <field name="name"/>
+            </tree>
+        </field>
+    </record>
+    <!-- Action of School Information -->
+
+    <!--      <record id="action_school_form" model="ir.actions.act_window">-->
+    <!--        <field name="name">Institute</field>-->
+    <!--        <field name="type">ir.actions.act_window</field>-->
+    <!--        <field name="res_model">school.school</field>-->
+    <!--        <field name="view_mode">tree,form</field>-->
+    <!--    </record>-->
+
+
+    <!--       &lt;!&ndash; Form View Of School Information &ndash;&gt;-->
+    <!--    <record id="view_school_school_form" model="ir.ui.view">-->
+    <!--        <field name="name">school.school.form</field>-->
+    <!--        <field name="model">school.school</field>-->
+    <!--        <field name="arch" type="xml">-->
+    <!--            <form string="Institute Information">-->
+    <!--                <sheet>-->
+    <!--                    <separator string="Institute Configuration"/>-->
+    <!--                    <group col="4" colspan="4">-->
+    <!--                        <field name="company_id" string="Existing Institute" required="0"/>-->
+    <!--                        <field name="name" string="Institute Name" placeholder="Institute Name"/>-->
+    <!--                        <field name="code" placeholder="Code"/>-->
+    <!--                    </group>-->
+    <!--                    <group>-->
+    <!--                        <label for="street" string="Address"/>-->
+    <!--                        <div class="o_address_format">-->
+    <!--                            <field name="street" class="o_address_street" placeholder="Street..."/>-->
+    <!--                            <field name="street2" class="o_address_street" placeholder="Street2..."/>-->
+    <!--                            <field name="city" class="o_address_city" placeholder="City" required="1"/>-->
+    <!--                            <field name="state_id" class="o_address_state" domain="[('country_id','=',country_id)]"-->
+    <!--                                   required="1" placeholder="State" options="{&quot;no_open&quot;: true}"/>-->
+    <!--                            <field name="zip" class="o_address_zip" placeholder="ZIP"/>-->
+    <!--                            <field name="country_id" class="o_address_city,oe_no_button" placeholder="Country"-->
+    <!--                                   options="{&quot;no_open&quot;: true}" required="1"/>-->
+    <!--                        </div>-->
+    <!--                    </group>-->
+    <!--                    <group col="4" colspan="4">-->
+    <!--                        <field name="currency_id" placeholder="Select Or Create Currency"/>-->
+    <!--                        <field name="lang" placeholder="Language"/>-->
+    <!--                        <field name="required_age" required="1"/>-->
+    <!--                    </group>-->
+    <!--                    <notebook colspan="4">-->
+    <!--                        <page string="Standards">-->
+    <!--                            <field name="standards" nolabel="1" colspan="4" readonly="1"/>-->
+    <!--                        </page>-->
+    <!--                    </notebook>-->
+    <!--                </sheet>-->
+    <!--            </form>-->
+    <!--        </field>-->
+    <!--    </record>-->
+    <!--    &lt;!&ndash; Tree View Of School Information &ndash;&gt;-->
+    <!--    <record id="view_school_school_tree" model="ir.ui.view">-->
+    <!--        <field name="name">school.school.tree</field>-->
+    <!--        <field name="model">school.school</field>-->
+    <!--        <field name="arch" type="xml">-->
+    <!--            <tree string="Institute Information">-->
+    <!--                <field name="name" string="Institute Name"/>-->
+    <!--                <field name="code"/>-->
+    <!--            </tree>-->
+    <!--        </field>-->
+    <!--    </record>-->
+    <!-- Form View Of School Attendace -->
+</odoo>

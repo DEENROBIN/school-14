@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Admit Card list/form -->
+    <record id="view_student_admit_card_tree" model="ir.ui.view">
+        <field name="name">student.bearer.card.tree</field>
+        <field name="model">student.bearer.card</field>
+        <field name="arch" type="xml">
+            <tree string="Bearer Cards">
+                <field name="class_id"/>
+                <field name="student_id"/>
+            </tree>
+        </field>
+    </record>
+
+
+    <record id="view_student_admit_card_form" model="ir.ui.view">
+        <field name="name">student.bearer.card.form</field>
+        <field name="model">student.bearer.card</field>
+        <field name="arch" type="xml">
+            <form string="Bearer Card">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="class_id" required="1"/>
+                            <field name="student_id"
+                                   domain="[('class_id','=', class_id)]"
+                                   options="{'no_create': True}"/>
+                        </group>
+
+                        <group>
+                            <field name="guardian_name"/>
+                            <field name="guardian_mobile"/>
+                            <field name="guardian_photo"/>
+                            <field name="address"/>
+                        </group>
+                        <group>
+                            <field name="name_one"/>
+                            <field name="relation_one"/>
+                            <field name="name_one_photo"/>
+
+                        </group>
+                        <group>
+                            <field name="name_two"/>
+                            <field name="relation_two"/>
+                            <field name="name_two_photo"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_op_student_form_change_guardian_name" model="ir.ui.view">
+    <field name="name">op.student.form.change.guardian.name</field>
+    <field name="model">op.student</field>
+    <field name="inherit_id" ref="ems.view_op_student_form_inherit"/>
+    <field name="arch" type="xml">
+
+        <xpath expr="//field[@name='mother_name']" position="attributes">
+            <attribute name="string">Guardian's Name</attribute>
+        </xpath>
+
+    </field>
+</record>
+
+
+    <record id="action_student_admit_card" model="ir.actions.act_window">
+        <field name="name">Bearer Card</field>
+        <field name="res_model">student.bearer.card</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_student_admit_card"
+              name="Bearer card"
+              parent="openeducat_core.menu_op_school_config_activity"
+              action="action_student_admit_card"
+              sequence="13"/>
+
+</odoo>

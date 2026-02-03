@@ -1,0 +1,16 @@
+<odoo>
+
+    <data noupdate="1">
+        <record id="cron_monthly_due_invoice_reminder" model="ir.cron">
+            <field name="name">Monthly Due Invoice Reminder</field>
+            <field name="model_id" ref="account.model_account_move"/>
+            <field name="state">code</field>
+            <field name="code">model._send_monthly_due_invoice_reminder()</field>
+
+            <!-- Run every month on the 10th at 09:00 -->
+            <field name="interval_number">1</field>
+            <field name="interval_type">months</field>
+            <field name="nextcall">2025-01-10 09:00:00</field>
+        </record>
+    </data>
+</odoo>

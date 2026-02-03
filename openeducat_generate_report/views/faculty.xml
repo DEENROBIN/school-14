@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+
+        <!--Action-->
+        <record model="ir.actions.act_window" id="act_open_op_faculty_view">
+            <field name="name">Faculties (Extended)</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">op.faculty</field>
+            <field name="binding_view_types">form</field>
+            <field name="view_mode">kanban,tree,form</field>
+<!--            <field name="search_view_id" ref="view_op_faculty_search"/>-->
+            <field name="domain">[]</field>
+            <field name="context">{}</field>
+        </record>
+
+        <!--Menu-->
+        <menuitem id="menu_op_faculty_root"
+                  name="Faculties (Extended)"/>
+        <!--Displayed in the top menu-bar-->
+        <menuitem id="menu_op_faculty_details"
+                  name="Profile (Extended)"
+                  parent="menu_op_faculty_root"
+                  action="act_open_op_faculty_view"
+                  groups="openeducat_core.group_op_faculty"/>
+
+        <!--Tree View Inherit-->
+        <record id="view_op_faculty_tree_inherit" model="ir.ui.view">
+            <field name="name">op.faculty.tree</field>
+            <field name="model">op.faculty</field>
+            <field name="priority" eval="8"/>
+            <field name="arch" type="xml">
+                <tree string="Faculty">
+                    <field name="title"/>
+                    <field name="name"/>
+                    <field name="blood_group"/>
+                    <field name="emergency_contact"/>
+                    <field name="main_department_id" groups="openeducat_core.group_multi_department"/>
+                    <field name="allowed_department_ids" widget="many2many_tags"
+                           groups="openeducat_core.group_multi_department"/>
+                </tree>
+            </field>
+        </record>
+
+        <!--Form View Inherit (Append 'generate_attendance_report' as a Button)-->
+        <record id="view_op_faculty_form_inherit" model="ir.ui.view">
+            <field name="name">op.faculty.form.inherit</field>
+            <field name="model">op.faculty</field>
+            <field name="inherit_id" ref="openeducat_core.view_op_faculty_form"/>
+            <field name="arch" type="xml">
+                <button name="364" position="after">
+                    <button name="generate_attendance_report_wiz_open" type="object" string="Generate Attendance Report" class="oe_highlight"/>
+                    <button name="print_report" type="object" string="Print" class="oe_highlight"/>
+<!--                    <button name="generate_attendance_report_wiz_open" string="Generate Attendance Report-2" type="object" class="oe_highlight"/>-->
+<!--                    <button name="%(generate_attendance_report_form_wizard)d%" string="Generate Attendance Report" type="action" class="oe_highlight"/>-->
+                </button>
+            </field>
+        </record>
+
+    </data>
+</odoo>

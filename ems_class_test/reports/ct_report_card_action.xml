@@ -1,0 +1,13 @@
+<odoo>
+
+    <record id="action_ems_ct_report_card" model="ir.actions.report">
+        <field name="name">CT Report Card</field>
+        <field name="model">ems.ct.report.card.wizard</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ems_class_test.report_ems_ct_report_card</field>
+        <field name="report_file">ems_class_test.report_ems_ct_report_card</field>
+        <field name="print_report_name">'CT_Report_Card_%s' % (object.student_id.name if object.student_id else '')
+        </field>
+    </record>
+
+</odoo>

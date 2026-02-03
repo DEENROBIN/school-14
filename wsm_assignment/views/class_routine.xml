@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Action + Menu -->
+    <record id="action_class_routine" model="ir.actions.act_window">
+        <field name="name">Class Routine</field>
+        <field name="res_model">class.routine</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p>Create and allocate class Routine here.</p>
+        </field>
+    </record>
+
+    <menuitem id="openeducat_core.menu_op_school_routine_activity"
+              name="Routine"
+              parent="openeducat_core.menu_op_school_root"
+              sequence="7"/>
+
+    <menuitem id="menu_class_routine"
+              name="Class Routine"
+              parent="openeducat_core.menu_op_school_routine_activity"
+              action="action_class_routine"/>
+
+<!--    tree-->
+    <record id="view_class_routine_tree" model="ir.ui.view">
+        <field name="name">class.routine.tree</field>
+        <field name="model">class.routine</field>
+        <field name="arch" type="xml">
+            <tree string="Class Routines">
+                <field name="class_id"/>
+                <field name="image"/>
+            </tree>
+        </field>
+    </record>
+
+
+    <!-- Form View -->
+    <record id="view_class_routine_form" model="ir.ui.view">
+        <field name="name">class.routine.form</field>
+        <field name="model">class.routine</field>
+        <field name="arch" type="xml">
+            <form string="Class Routine">
+                <sheet>
+                    <group>
+                        <field name="class_id" options="{'no_create': True}"/>
+                        <field name="routine_type"/>
+                        <field name="image" widget="image" class="oe_avatar" options="{'preview_image': 'image'}"/>
+                        <field name="attachment_ids" widget="many2many_binary"/>
+                    </group>
+
+                    <notebook>
+                        <page string="Students" invisible="1">
+                            <field name="student_ids" widget="many2many_tags"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+</odoo>

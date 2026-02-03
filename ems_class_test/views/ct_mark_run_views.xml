@@ -1,0 +1,74 @@
+<odoo>
+
+    <record id="view_ems_ct_mark_run_form" model="ir.ui.view">
+        <field name="name">ems.ct.mark.run.form</field>
+        <field name="model">ems.ct.mark.run</field>
+        <field name="arch" type="xml">
+            <form string="CT Marks Run">
+                <header>
+
+                    <button name="action_export_xlsx" type="object" string="Export Excel Report" class="btn-secondary"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" nolabel="1" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="start_date" readonly="1"/>
+                            <field name="end_date" readonly="1"/>
+                            <field name="method" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="academic_year_id" readonly="1"/>
+                            <field name="class_id" readonly="1"/>
+                            <field name="subject_id" readonly="1"/>
+                            <field name="entry_count" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="CT Mark Sheet">
+                            <field name="entry_ids" nolabel="1" readonly="1">
+                                <tree string="Computed Marks" create="0" delete="0">
+                                    <field name="student_id"/>
+                                    <field name="mark"/>
+                                    <field name="method"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_ems_ct_mark_run_tree" model="ir.ui.view">
+        <field name="name">ems.ct.mark.run.tree</field>
+        <field name="model">ems.ct.mark.run</field>
+        <field name="arch" type="xml">
+            <tree string="CT Mark Runs">
+                <field name="name"/>
+                <field name="class_id"/>
+                <field name="subject_id"/>
+                <field name="start_date"/>
+                <field name="end_date"/>
+                <field name="method"/>
+                <field name="entry_count"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_ems_ct_mark_run" model="ir.actions.act_window">
+        <field name="name">CT Mark Runs</field>
+        <field name="res_model">ems.ct.mark.run</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_ems_ct_mark_run"
+              name="CT Mark Sheet"
+              parent="openeducat_core.menu_op_school_config_activity"
+              action="action_ems_ct_mark_run"
+              sequence="131"/>
+</odoo>

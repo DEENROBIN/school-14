@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_wsm_assignment_user,access_wsm_assignment_user,model_wsm_assignment,base.group_user,1,1,1,0
+access_wsm_assignment_manager,access_wsm_assignment_manager,model_wsm_assignment,base.group_user,1,1,1,1
+access_wsm_assignment_line_user,access_wsm_assignment_line_user,model_wsm_assignment_line,base.group_user,1,1,1,0
+access_wsm_assignment_line_portal,wsm.assignment.line portal read,model_wsm_assignment_line,base.group_portal,1,0,0,0
+access_class_routine,access_class_routine,model_class_routine,base.group_user,1,1,1,1
+access_wsm_assignment_start_wizard,access_wsm_assignment_start_wizard,model_wsm_assignment_start_wizard,base.group_user,1,1,1,1

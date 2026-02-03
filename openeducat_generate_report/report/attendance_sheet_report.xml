@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="attendance_sheet_report" model="ir.actions.report">
+        <field name="name">Attendance Sheet Report</field>
+        <field name="model">op.attendance.sheet</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">openeducat_generate_report.attendance_sheet_report_template</field>
+        <field name="report_file">openeducat_generate_report.attendance_sheet_report_template</field>
+<!--        <field name="binding_model_id" ref="op_attendance_sheet"/>-->
+<!--        <field name="binding_type">report</field>-->
+    </record>
+
+</odoo>

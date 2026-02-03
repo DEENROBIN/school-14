@@ -1,0 +1,9 @@
+<odoo>
+  <record id="seq_ems_ct_exam" model="ir.sequence">
+    <field name="name">CT Exam Sequence</field>
+    <field name="code">ems.ct.exam.seq</field>
+    <field name="prefix">CT/%(y)s/</field>
+    <field name="padding">4</field>
+    <field name="implementation">no_gap</field>
+  </record>
+</odoo>

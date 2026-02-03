@@ -1,0 +1,114 @@
+<odoo>
+
+    <!-- Form: after date_tz put your fields -->
+    <record id="view_event_form_inherit_priority_after_tz" model="ir.ui.view">
+        <field name="name">event.event.form.inherit.priority.after.tz</field>
+        <field name="model">event.event</field>
+        <field name="inherit_id" ref="event.view_event_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//form//field[@name='date_tz']" position="after">
+                <field name="academic_year_id" options="{'no_create_edit': True}"/>
+                <field name="event_category"/>
+                <field name="priority_level"/>
+            </xpath>
+            <!-- Ribbons at the top, after smart buttons -->
+            <xpath expr="//form//div[@name='button_box']" position="after">
+                <widget name="web_ribbon" title="🔴 High Priority" bg_color="bg-danger"
+                        attrs="{'invisible': [('priority_level','!=','high')]}"/>
+                <widget name="web_ribbon" title="🟡 Medium Priority" bg_color="bg-warning"
+                        attrs="{'invisible': [('priority_level','!=','medium')]}"/>
+                <widget name="web_ribbon" title="🟢 Low Priority" bg_color="bg-success"
+                        attrs="{'invisible': [('priority_level','!=','low')]}"/>
+                <widget name="web_ribbon" title="❗ Mandatory Attendance" bg_color="bg-dark"
+                        attrs="{'invisible': [('priority_level','!=','mandatory')]}"/>
+                <widget name="web_ribbon" title="🆗 Optional" bg_color="bg-info"
+                        attrs="{'invisible': [('priority_level','!=','optional')]}"/>
+
+                <!-- Status / Progress just below the ribbons -->
+                <group>
+                    <field name="progress_state"
+                           widget="statusbar"
+                           statusbar_visible="upcoming,in_preparation,completed,rescheduled,cancelled"
+                           options="{'clickable': 1}"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- KANBAN: add a badge right under the card title -->
+    <record id="view_event_kanban_inherit_progress_badge" model="ir.ui.view">
+        <field name="name">event.event.kanban.progress.badge</field>
+        <field name="model">event.event</field>
+        <field name="inherit_id" ref="event.view_event_kanban"/>
+        <field name="arch" type="xml">
+            <xpath expr="//kanban/field[@name='name']" position="after">
+                <field name="progress_state"/>
+            </xpath>
+            <xpath expr="//kanban//div[contains(@class,'o_kanban_record_title')]" position="after">
+                <t t-if="record.progress_state">
+                    <t t-set="ps" t-value="record.progress_state.raw_value"/>
+                    <div class="oe_kanban_global_click" t-if="ps">
+                        <span t-att-class="'badge ' + (
+                  ps === 'completed'      ? 'badge-success' :
+                  (ps === 'upcoming' || ps === 'rescheduled') ? 'badge-warning' :
+                  ps === 'in_preparation' ? 'badge-info' :
+                  ps === 'cancelled'      ? 'badge-danger' : ''
+                )">
+
+                            <t t-if="ps === 'upcoming'">🗓️ Upcoming</t>
+                            <t t-if="ps === 'completed'">✅ Completed</t>
+                            <t t-if="ps === 'in_preparation'">🛠️ In Preparation</t>
+                            <t t-if="ps === 'cancelled'">❌ Cancelled</t>
+                            <t t-if="ps === 'rescheduled'">🔁 Rescheduled</t>
+                        </span>
+                    </div>
+                </t>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Tree -->
+    <record id="view_event_tree_inherit_academic" model="ir.ui.view">
+        <field name="name">event.event.tree.inherit.academic</field>
+        <field name="model">event.event</field>
+        <field name="inherit_id" ref="event.view_event_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//tree/field[@name='name']" position="after">
+                <field name="academic_year_id"/>
+                <field name="event_category"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Search -->
+    <record id="view_event_search_inherit_academic" model="ir.ui.view">
+        <field name="name">event.event.search.inherit.academic</field>
+        <field name="model">event.event</field>
+        <field name="inherit_id" ref="event.view_event_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <field name="academic_year_id"/>
+                <field name="event_category"/>
+                <filter name="grp_academic_year" string="Academic Year"
+                        context="{'group_by': 'academic_year_id'}"/>
+                <filter name="grp_event_category" string="Event Category"
+                        context="{'group_by': 'event_category'}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!--    event attendance form view-->
+    <record id="view_event_registration_form_inherit_audience_role" model="ir.ui.view">
+        <field name="name">event.registration.form.inherit.audience.role</field>
+        <field name="model">event.registration</field>
+        <field name="inherit_id" ref="event.view_event_registration_form"/>
+        <field name="arch" type="xml">
+            <!-- Insert right after visitor_id -->
+            <xpath expr="//form//field[@name='visitor_id']" position="after">
+                <field name="audience_role"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_ems_subject_teacher_line_user,EMS Subject Teacher Line (user),model_ems_subject_teacher_line,base.group_user,1,1,1,1

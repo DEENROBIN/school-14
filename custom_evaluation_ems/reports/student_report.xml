@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+        <report id="school_evaluation.report_student_card"
+                name="custom_evaluation_ems.student_evaluation_card"
+                model="school.evaluation"
+                string="Evaluation Card"
+                report_type="qweb-html"
+                />
+</odoo>

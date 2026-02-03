@@ -1,0 +1,84 @@
+<odoo>
+
+    <record id="view_hr_leave_form_inherit_docs" model="ir.ui.view">
+        <field name="name">hr.leave.form.inherit.docs</field>
+        <field name="model">hr.leave</field>
+        <field name="inherit_id" ref="hr_holidays.hr_leave_view_form"/>
+        <field name="arch" type="xml">
+            <!-- Insert a new group under the main sheet -->
+            <xpath expr="//sheet/group" position="after">
+                <group string="Supporting Documents">
+                    <!-- The many2many_binary widget lets users upload multiple files -->
+                    <field name="attachment_ids"
+                           widget="many2many_binary"
+                           options="{'mimetype': 'application/pdf,image/png'}"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+<!--    refuse-->
+    <record id="view_hr_leave_form_inherit_refuse_btn" model="ir.ui.view">
+        <field name="name">hr.leave.form.inherit.refuse.btn</field>
+        <field name="model">hr.leave</field>
+        <field name="inherit_id" ref="hr_holidays.hr_leave_view_form"/>
+        <field name="arch" type="xml">
+            <!-- NOTE: no <data> wrapper inside <field arch> -->
+            <xpath expr="//form/header/button[@name='action_refuse']" position="attributes">
+                <attribute name="name">action_open_refuse_wizard</attribute>
+                <attribute name="type">object</attribute>
+            </xpath>
+
+            <!--             <xpath expr="//field[@name='name']" position="after">-->
+            <!--                <field name="refuse_reason" placeholder="No rejection remarks provided."/>-->
+            <!--            </xpath>-->
+
+            <!-- Show rejection remarks on the form -->
+            <xpath expr="//sheet//group" position="after">
+                <group string="Decision">
+                    <field name="refuse_reason"
+                           placeholder="No rejection remarks provided."
+                           attrs="{'readonly': True}"
+                    />
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Wizard view (unchanged) -->
+    <record id="view_hr_leave_refuse_wizard_form" model="ir.ui.view">
+        <field name="name">hr.leave.refuse.wizard.form</field>
+        <field name="model">hr.leave.refuse.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Reject Leave" create="false" edit="false">
+                <sheet>
+                    <group>
+                        <field name="leave_id" invisible="1"/>
+                        <field name="reason"
+                               required="1"
+                               placeholder="Please provide a clear reason for rejection (e.g., overlap with critical schedule, missing supporting documents, insufficient balance, etc.)."/>
+                    </group>
+                </sheet>
+                <footer>
+                    <button string="Reject" name="action_confirm_refuse" type="object" class="btn-primary"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="view_hr_leave_tree_inherit_refuse_btn" model="ir.ui.view">
+    <field name="name">hr.leave.tree.inherit.refuse.btn</field>
+    <field name="model">hr.leave</field>
+    <field name="inherit_id" ref="hr_holidays.hr_leave_view_tree_my"/>
+    <field name="arch" type="xml">
+        <!-- Replace the existing "Refuse" button behavior -->
+        <xpath expr="//tree//button[@name='action_refuse']" position="attributes">
+            <attribute name="name">action_open_refuse_wizard</attribute>
+            <attribute name="type">object</attribute>
+        </xpath>
+    </field>
+</record>
+
+
+
+</odoo>

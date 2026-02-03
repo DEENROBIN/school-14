@@ -1,0 +1,61 @@
+<odoo>
+    <data>
+        <record model="ir.ui.view" id="view_op_homework_tree">
+            <field name="name">op.homework.tree</field>
+            <field name="model">op.homework</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="register_id"/>
+                    <field name="homework_date"/>
+                      <field name="subject_id"/>
+                    <field name="description"/>
+                </tree>
+            </field>
+        </record>
+        <record model="ir.ui.view" id="view_op_homework_form">
+            <field name="name">op.homework.form</field>
+            <field name="model">op.homework</field>
+            <field name="arch" type="xml">
+                <form string="HomeWork">
+                    <header>
+                        <button type="object" name="assign_homework"
+                                string="Assign Homework"
+                                class="oe_highlight"/>
+                    </header>
+                    <sheet>
+
+                        <group string="Student Information" col="4" colspan="4">
+                            <field name="register_id" required="1"/>
+                            <field name="subject_id" required="1"/>
+                            <field name="homework_date" required="1"/>
+                            <field name="description"/>
+                        </group>
+                        <group string="Homework File and Photo" col="4" colspan="4">
+                             <field name="file"/>
+                            <field name="photo" float="right"/>
+                        </group>
+                        <notebook>
+                            <page string="Homework" name="homework">
+                                <field name="homework_line" colspan="4">
+                                    <tree string="Homework Information" editable="top">
+                                        <field name="student_id"/>
+                                        <field name="description_id"/>
+                                        <field name="hw_status"/>
+                                        <field name="remarks"/>
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="action_op_homework">
+            <field name="name">Homework</field>
+            <field name="res_model">op.homework</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+    </data>
+</odoo>
+

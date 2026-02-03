@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="view_op_admission_register_tree_inherit" model="ir.ui.view">
+        <field name="name">op.admission.register.tree.inherit</field>
+        <field name="model">op.admission.register</field>
+        <field name="inherit_id" ref="openeducat_admission.view_op_admission_register_tree"/>
+        <field name="arch" type="xml">
+            <field name="product_id" position="replace"/>
+            <field name="start_date" position="replace">
+                <field name="year"/>
+            </field>
+            <field name="end_date" position="replace"/>
+            <field name="course_id" position="replace"/>
+        </field>
+    </record>
+
+    <record id="view_op_admission_register_form_inherit" model="ir.ui.view">
+        <field name="name">op.admission.register.form.inherit</field>
+        <field name="model">op.admission.register</field>
+        <field name="inherit_id" ref="openeducat_admission.view_op_admission_register_form"/>
+        <field name="arch" type="xml">
+
+            <!-- Add "Back to Admission" button in the header -->
+            <header>
+                <button name="back_to_admission" states="done" type="object" string="Back to Admission"
+                        class="oe_highlight"/>
+            </header>
+
+            <!-- Replacing fields -->
+            <field name="product_id" position="replace"/>
+            <field name="course_id" position="replace">
+                <field name="year"/>
+            </field>
+            <field name="start_date" position="replace"/>
+            <field name="end_date" position="replace"/>
+
+        </field>
+    </record>
+
+    <!--    <record id="view_op_admission_register_form_inherit" model="ir.ui.view">-->
+    <!--        <field name="name">op.admission.register.form.inherit</field>-->
+    <!--        <field name="model">op.admission.register</field>-->
+    <!--        <field name="inherit_id" ref="openeducat_admission.view_op_admission_register_form"/>-->
+    <!--        <field name="arch" type="xml">-->
+    <!--            <field name="product_id" position="replace"/>-->
+    <!--            <field name="course_id" position="replace">-->
+    <!--                <field name="year"/>-->
+    <!--            </field>-->
+    <!--            <field name="start_date" position="replace"/>-->
+    <!--            <field name="end_date" position="replace"/>-->
+    <!--        </field>-->
+    <!--    </record>-->
+</odoo>

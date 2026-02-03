@@ -1,0 +1,9 @@
+<odoo>
+  <data>
+    <menuitem id="menu_op_homework"
+              name="Home-Work"
+              parent="openeducat_attendance.menu_op_attendance_root"
+              action="action_op_homework"
+    />
+  </data>
+</odoo>

@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+
+        <!--Action-->
+        <record model="ir.actions.act_window" id="act_open_op_attendance_sheet_view">
+            <field name="name">Attendance Sheets</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">op.attendance.sheet</field>
+            <field name="binding_view_types">form</field>
+            <field name="view_mode">tree,form,pivot,graph</field>
+<!--            <field name="search_view_id" ref="view_op_attendance_sheet_search"/>-->
+            <field name="domain">[]</field>
+            <field name="context">{}</field>
+        </record>
+
+        <menuitem id="menu_op_attendance_root"
+                  name=" Attendances (Extended)"
+                  sequence="50"
+                  groups="openeducat_core.group_op_back_office,openeducat_core.group_op_faculty,openeducat_core.group_op_back_office_admin"/>
+
+        <menuitem id="menu_op_attendance"
+                  name="Attendance (Extended)"
+                  parent="menu_op_attendance_root"
+                  sequence="20"/>
+
+        <menuitem id="menu_op_attendance_sheet_sub"
+                  name="Sheets (Extended-Percentage)"
+                  parent="menu_op_attendance"
+                  action="act_open_op_attendance_sheet_view"
+                  groups="openeducat_core.group_op_back_office,openeducat_core.group_op_faculty,openeducat_core.group_op_back_office_admin"/>
+
+
+        <!--Tree View Inherit (Append 'Attendance Percentage')-->
+        <record id="view_op_attendance_sheet_tree_inherit" model="ir.ui.view">
+            <field name="name">op.attendance.sheet.tree.inherit</field>
+            <field name="model">op.attendance.sheet</field>
+            <field name="inherit_id" ref="openeducat_attendance.view_op_attendance_sheet_tree"/>
+            <field name="arch" type="xml">
+                <field name="register_id" position="after">
+                    <field name="batch_name"/>
+                    <field name="course_id"/>
+                    <field name="faculty_full_name"/>
+                </field>
+                <field name="total_absent" position="after">
+                    <field name="percentage" avg="Average Percentage"/>
+<!--                    <field name="percentage"/>-->
+<!--                    <field name="percentage_avg"/>-->
+                </field>
+<!--                <graph position="inside">-->
+<!--                    <field name="register_id" position="after">-->
+<!--                        <field name="percentage" type="measure"/>-->
+<!--                    </field>-->
+<!--                </graph>-->
+            </field>
+        </record>
+
+        <!--Form View Inherit (Append 'percentage' as a field)-->
+        <record id="view_op_attendance_sheet_form_inherit" model="ir.ui.view">
+            <field name="name">op.attendance.sheet.form.inherit</field>
+            <field name="model">op.attendance.sheet</field>
+            <field name="inherit_id" ref="openeducat_attendance.view_op_attendance_sheet_form"/>
+            <field name="arch" type="xml">
+                <field name="total_absent" position="after">
+                    <field name="percentage"/>
+                </field>
+            </field>
+        </record>
+
+
+        <!--Graph View Inherit (Append 'percentage' as a field)-->
+        <record id="view_op_attendance_sheet_graph_inherit" model="ir.ui.view">
+            <field name="name">op.attendance.sheet.graph.inherit</field>
+            <field name="model">op.attendance.sheet</field>
+            <field name="inherit_id" ref="openeducat_attendance.view_op_attendance_sheet_graph"/>
+            <field name="arch" type="xml">
+                <field name="register_id" position="after">
+                    <field name="percentage" type="col"/>
+                </field>
+            </field>
+        </record>
+
+<!--        <record model="ir.ui.view" id="view_op_attendance_sheet_graph">-->
+<!--            <field name="name">op.attendance.sheet.graph</field>-->
+<!--            <field name="model">op.attendance.sheet</field>-->
+<!--            <field name="arch" type="xml">-->
+<!--                <graph string="Attendance Sheet" type="pie">-->
+<!--                    <field name="percentage_avg" type="measure"/>-->
+<!--                </graph>-->
+<!--            </field>-->
+<!--        </record>-->
+
+    </data>
+</odoo>

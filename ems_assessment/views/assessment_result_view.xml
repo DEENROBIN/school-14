@@ -1,0 +1,54 @@
+<odoo>
+    <data>
+        <record model="ir.ui.view" id="view_assessment_result_tree">
+            <field name="name">assessment.result.tree</field>
+            <field name="model">assessment.result</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="student_id"/>
+                    <field name="class_id"/>
+                </tree>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="view_assessment_result_form">
+            <field name="name">assessment.result.form</field>
+            <field name="model">assessment.result</field>
+            <field name="arch" type="xml">
+                <form string="Assessment">
+                    <form>
+                        <group>
+                            <!-- Add fields for your ems.assessment model here -->
+                            <field name="class_id"/>
+                            <field name="student_id"/>
+                            <!-- ... Add other fields here ... -->
+                        </group>
+                        <notebook>
+                            <!-- Notebook for ems.assessment.line -->
+                            <page string="Assessment Lines">
+                                <field name="assessment_result_ids" widget="one2many_list">
+                                    <tree>
+                                        <field name="assessment_result_id" invisible="1"/>
+                                        <field name="subject_id"/>
+                                        <field name="evaluation_type"/>
+                                        <field name="remarks"/>
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                    </form>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="action_ems_assessment_result">
+            <field name="name">Assessment Result</field>
+            <field name="res_model">assessment.result</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+    </data>
+</odoo>
+
+
+

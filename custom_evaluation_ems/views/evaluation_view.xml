@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+
+    <!-- =====[ Inherited form view evaluation ]===== -->
+    <record id="inherit_view_student_evaluation_form" model="ir.ui.view">
+        <field name="name">inherit.school.evaluation.form</field>
+        <field name="model">school.evaluation</field>
+        <field name="inherit_id" ref="school_evaluation.view_student_evaluation_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='date']" position="after">
+                <field name="remarks"/>
+            </xpath>
+            <xpath expr="//field[@name='username']" position="after">
+                <field name="report_type"/>
+            </xpath>
+        </field>
+    </record>
+    <!-- =====[ ]===== -->
+
+</odoo>

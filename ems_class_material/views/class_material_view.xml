@@ -1,0 +1,145 @@
+<odoo>
+    <!-- Define the action first -->
+    <record id="action_all_material" model="ir.actions.act_window">
+        <field name="name">All Materials</field>
+        <field name="res_model">class.material</field>
+        <field name="view_mode">kanban,tree,form</field>
+        <field name="context">{'group_by': 'class_id'}</field><!-- Make Kanban the default view -->
+    </record>
+
+    <!-- Define the Kanban view -->
+
+    <record id="view_class_material_kanban" model="ir.ui.view">
+        <field name="name">class.material.kanban</field>
+        <field name="model">class.material</field>
+        <field name="arch" type="xml">
+            <kanban class="o_kanban_small_column">
+                <field name="class_id"/>
+                <field name="subject_id"/>
+                <field name="teacher_id"/>
+
+                <!-- Group the Kanban cards by class_id -->
+                <groupby string="Class" name="class_id"/>
+
+                <templates>
+                    <t t-name="kanban-box">
+                        <!-- palette & color (based on class_id) -->
+                        <t t-set="palette"
+                           t-value="['#00BCD4', '#8BC34A', '#FF9800', '#9C27B0', '#03A9F4', '#FF5722', '#607D8B']"/>
+                        <t t-set="idx" t-value="(record.class_id.raw_value || 0) % palette.length"/>
+                        <t t-set="color" t-value="palette[idx]"/>
+
+                        <!-- Card -->
+                        <div class="o_kanban_record oe_kanban_global_click"
+                             style="display:block; border-radius:8px; overflow:hidden; cursor:pointer;">
+
+                            <!-- 🔵 Header strip with background color -->
+                            <div t-att-style="'background:' + color + '; color:white; padding:10px;'">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <strong style="font-size:16px;">
+                                        <field name="class_id"/>
+                                    </strong>
+                                </div>
+                                <div style="font-size:13px; margin-top:3px;">
+                                    <i class="fa fa-book mr-1"/>
+                                    <field name="subject_id"/>
+                                    <br/>
+                                    <i class="fa fa-user mr-1"/>
+                                    <field name="teacher_id"/>
+                                </div>
+                            </div>
+
+                            <!-- Body -->
+                            <div style="padding:10px;">
+                                <!-- Here you can add additional content if needed -->
+                            </div>
+
+                            <!-- Footer -->
+                            <div class="o_kanban_footer mt-2 d-flex justify-content-end">
+                            </div>
+
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+
+    <!-- Define the views (Tree and Form) -->
+    <record id="view_class_material_form" model="ir.ui.view">
+        <field name="name">class.material.form</field>
+        <field name="model">class.material</field>
+        <field name="arch" type="xml">
+            <form string="Class Material">
+                <header>
+                    <button string="Add Material" type="object" name="action_open_material_wizard"
+                            class="oe_highlight"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="class_id"/>
+                        <field name="subject_id"/>
+                        <field name="teacher_id"/>
+                    </group>
+
+                    <!-- Notebook to display "All Material" -->
+                    <notebook>
+                        <page string="All Material">
+                            <field name="material_lines" readonly="1" create="false" delete="false">
+                                <tree>
+                                    <field name="topic"/>
+                                     <field name="attachment" filename="filename"/>
+                                    <button name="view_attachment" string="View" type="object" icon="fa fa-eye"/>
+                                    <button name="open_file_url" string="Open Link" type="object" icon="fa fa-external-link"/>
+
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_material_wizard_form" model="ir.ui.view">
+        <field name="name">material.wizard.form</field>
+        <field name="model">material.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Add Material">
+                <sheet>
+                    <group>
+                        <field name="topic"/>
+                        <field name="attachment" filename="filename"/>
+                        <field name="file_url"/> <!-- ✅ NEW -->
+                    </group>
+                    <footer>
+                        <button string="Save" type="object" name="action_save_material" class="oe_highlight"/>
+                        <button string="Cancel" class="oe_link" special="cancel"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_all_materials_tree" model="ir.ui.view">
+        <field name="name">class.material.tree</field>
+        <field name="model">class.material</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="class_id"/>
+                <field name="subject_id"/>
+                <field name="teacher_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Define the menu items -->
+    <menuitem id="material_menu" name="Material" sequence="1"
+              web_icon="ems_class_material,static/description/image.png"/>
+
+    <menuitem id="material_all_menu"
+              name="All Material"
+              parent="material_menu"
+              action="action_all_material"/>
+</odoo>

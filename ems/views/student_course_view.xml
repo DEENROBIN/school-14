@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_op_student_course_form_inherit" model="ir.ui.view">
+        <field name="name">op.student.course.form.inherit</field>
+        <field name="model">op.student.course</field>
+        <field name="inherit_id" ref="openeducat_core.view_op_student_course_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='course_id']" position="before">
+                <field name="faculty_id" string="Faculty" required="1"/>
+                <field name="department_id" string="Department" domain="[('faculty_id', '=', faculty_id)]" required="1"/>
+            </xpath>
+            <xpath expr="//field[@name='course_id']" position="attributes">
+                <attribute name="domain">[('department_id','=',department_id)]</attribute>
+                <attribute name="string">Semester/Year</attribute>
+            </xpath>
+            <xpath expr="//field[@name='batch_id']" position="attributes">
+                <attribute name="domain">[('course_id','=',course_id)]</attribute>
+            </xpath>
+            <xpath expr="//field[@name='subject_ids']/parent::group" position="attributes">
+                <attribute name="string">Courses</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,169 @@
+<odoo>
+
+    <record id="view_education_event_form" model="ir.ui.view">
+        <field name="name">education.event.form</field>
+        <field name="model">education.event</field>
+        <field name="arch" type="xml">
+            <form string="Education Event">
+                <header>
+
+                    <!--                    <button name="action_done" string="Done" type="object" class="oe_highlight"-->
+                    <!--                    />-->
+                    <!--                    <button name="action_cancel" string="Cancel" type="object" class="oe_highlight"-->
+                    <!--                    />-->
+                    <!--                    <button name="action_preparation" string="Preparation" type="object" class="oe_highlight"-->
+                    <!--                    />-->
+                    <!--                    <button name="action_reschedule" string="Rescheduled" type="object" class="oe_highlight"-->
+                    <!--                    />-->
+                    <field name="state" widget="statusbar" class="oe_inline"/>
+                </header>
+                <sheet>
+                    <xpath expr="//form//header/field[@name='state']" position="after">
+                        <widget name="web_ribbon" title="🔴 High Priority" bg_color="bg-danger"
+                                attrs="{'invisible': [('priority','!=','high')]}"/>
+                        <widget name="web_ribbon" title="🟡 Medium Priority" bg_color="bg-warning"
+                                attrs="{'invisible': [('priority','!=','medium')]}"/>
+                        <widget name="web_ribbon" title="🟢 Low Priority" bg_color="bg-success"
+                                attrs="{'invisible': [('priority','!=','low')]}"/>
+                        <widget name="web_ribbon" title="❗ Mandatory Attendance" bg_color="bg-dark"
+                                attrs="{'invisible': [('priority','!=','mandatory')]}"/>
+                        <widget name="web_ribbon" title="🆗 Optional" bg_color="bg-info"
+                                attrs="{'invisible': [('priority','!=','optional')]}"/>
+                    </xpath>
+                    <group>
+                        <field name="title" placeholder="Tile"/>
+                    </group>
+                    <group>
+                        <group>
+                            <field name="teacher_student"/>
+                            <field name="start_date"/>
+                            <field name="event_type"/>
+                            <field name="state"/>
+
+                        </group>
+                        <group>
+                            <field name="academic_year_id"/>
+                            <field name="end_date"/>
+                            <field name="priority"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Agenda">
+                            <field name="agenda"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_education_event_tree" model="ir.ui.view">
+        <field name="name">education.event.tree</field>
+        <field name="model">education.event</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="title"/>
+                <field name="teacher_student"/>
+                <field name="start_date"/>
+                <field name="end_date"/>
+                <field name="event_type"/>
+                <field name="priority"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_education_event_search" model="ir.ui.view">
+        <field name="name">education.event.search</field>
+        <field name="model">education.event</field>
+        <field name="arch" type="xml">
+            <search string="Search Events">
+                <!-- Default search fields -->
+                <field name="title" string="Title"/>
+                <field name="event_type" string="Event Type"/>
+                <field name="teacher_student" string="Teacher/Student"/>
+
+                <!-- Group by (without default="1" - not supported) -->
+                <filter name="group_event_type" string="Group by Event Type"
+                        context="{'group_by': 'event_type'}"/>
+                <filter name="group_teacher_student" string="Group by Teacher/Student"
+                        context="{'group_by': 'teacher_student'}"/>
+
+                <separator/>
+                <filter name="filter_draft" string="Draft" domain="[('state','=','draft')]"/>
+                <filter name="filter_done" string="Done" domain="[('state','=','done')]"/>
+                <filter name="filter_cancel" string="Cancelled" domain="[('state','=','cancel')]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_education_event_calendar" model="ir.ui.view">
+        <field name="name">education.event.calendar</field>
+        <field name="model">education.event</field>
+        <field name="arch" type="xml">
+            <calendar string="Education Events"
+                      color="priority"
+                      date_start="start_date"
+                      date_stop="end_date">
+                <field name="title"/>
+                <field name="start_date"/>
+                <field name="end_date"/>
+                <field name="academic_year_id"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="action_education_event" model="ir.actions.act_window">
+        <field name="name">Education Events</field>
+        <field name="res_model">education.event</field>
+        <field name="view_mode">calendar,tree,form</field>
+        <field name="view_id" ref="view_education_event_calendar"/>
+        <field name="target">current</field>
+        <field name="context">
+            {
+            'group_by': ['teacher_student', 'event_type'],
+            'default_mode': 'month'
+            }
+        </field>
+    </record>
+
+    <record id="view_op_notice_board_form_inherit_multi_class" model="ir.ui.view">
+        <field name="name">op.notice.board.form.inherit.multi.class</field>
+        <field name="model">op.notice.board</field>
+        <field name="inherit_id" ref="ems.view_grade_form"/>
+        <field name="arch" type="xml">
+
+            <!-- Hide old class_id -->
+            <xpath expr="//field[@name='class_id']" position="replace">
+                <field name="class_ids"
+                       widget="many2many_tags"
+                       placeholder="Select Classes"/>
+            </xpath>
+
+        </field>
+    </record>
+
+    <record id="view_op_notice_board_tree_inherit" model="ir.ui.view">
+        <field name="name">op.notice.board.tree.inherit</field>
+        <field name="model">op.notice.board</field>
+        <field name="inherit_id" ref="ems.view_grade_tree"/> <!-- replace with correct module name -->
+        <field name="arch" type="xml">
+            <xpath expr="//tree/field[@name='class_id']" position="after">
+                <field name="date"/>
+            </xpath>
+        </field>
+    </record>
+
+
+    <menuitem id="menu_education_event_root"
+              name="Organizational Events"
+              web_icon="education_event/static/description/event.png"
+              sequence="10"/>
+
+    <menuitem id="menu_education_event"
+              name="Events"
+              parent="menu_education_event_root"
+              action="action_education_event"
+    />
+
+</odoo>

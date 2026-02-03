@@ -1,0 +1,100 @@
+<odoo>
+    <!-- Form View Of School Standard Information -->
+    <record id="view_student_class_tree" model="ir.ui.view">
+        <field name="name">op.class.tree</field>
+        <field name="model">op.class</field>
+        <field name="arch" type="xml">
+            <tree string="Standard Information">
+                <field name="standard_id"/>
+                <field name="user_id"/>
+                <field name="division_id"/>
+                <field name="medium_id"/>
+                <field name="remaining_seats"/>
+            </tree>
+        </field>
+    </record>
+    <record id="view_student_class_form" model="ir.ui.view">
+        <field name="name">op.class.form</field>
+        <field name="model">op.class</field>
+        <field name="arch" type="xml">
+            <form string="Standard Information">
+                <sheet>
+                    <separator string="Standard Information"/>
+                    <group col="4" colspan="4">
+                        <field name="standard_id" widget="selection" placeholder="Standard"/>
+                        <field name="division_id" widget="selection" placeholder="Division"/>
+                        <field name="medium_id" widget="selection" placeholder="Medium"/>
+                        <field name="user_id" placeholder="Select Faculty Name"
+                               widget="selection"/>
+                        <field name="capacity"/>
+                        <field name="total_students"/>
+                        <field name="remaining_seats"/>
+<!--                        <field name="school_id"/>-->
+                        <field name="class_room_id" options="{&quot;no_create&quot;: True}"/>
+                        <field name="name" invisible="1"/>
+                        <field name="branch" placeholder="Branch"/>
+                        <field name="total_no_subjects" invisible="1"/>
+                    </group>
+                    <notebook colspan="4">
+                        <page string="Students" name="students">
+                            <field name="student_ids" nolabel="1" colspan="4">
+                                <tree string="Student Information">
+                                    <field name="roll_no"/>
+                                    <field name="name"/>
+<!--                                    <field name="year"/>-->
+                                    <field name="state" invisible="1"/>
+                                </tree>
+                                <form string="Student Information">
+                                    <group col="4" colspan="4">
+                                        <field name="roll_no"/>
+                                        <field name="name" placeholder="Name"/>
+<!--                                        <field name="year" placeholder="Year"/>-->
+                                        <field name="state" invisible="1"/>
+                                    </group>
+                                </form>
+                            </field>
+                        </page>
+                        <page string="Subjects">
+                            <field name="subject_ids" nolabel="1" colspan="4" string="Add Subjects"
+                                   options="{&quot;no_open&quot;: True, &quot;no_create&quot;: True}"/>
+                        </page>
+                        <page string="Syllabus" attrs="{'invisible': [('total_no_subjects', '&lt;', 1)]}">
+                            <group>
+                                <field name="syllabus_ids" nolabel="1" colspan="4"
+                                       context="{'default_standard_id':standard_id}">
+                                    <tree editable="top" string="Syllabs">
+                                        <field name="standard_id" invisible="1"/>
+                                        <field name="subject_id" required="1"
+                                               domain="[('standard_ids','in',standard_id)]"
+                                               widget="selection"/>
+                                        <field name="syllabus_doc" required="1"/>
+                                    </tree>
+                                    <form string="Syllabus">
+                                        <group>
+                                            <field name="subject_id" required="1"/>
+                                            <field name="syllabus_doc" required="1"/>
+                                        </group>
+
+                                    </form>
+                                </field>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <!-- Tree View Of School Standard Information -->
+    <record model="ir.actions.act_window" id="act_student_class">
+        <field name="name">Classes</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">op.class</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <menuitem id="menu_student_class"
+              name="Class"
+              parent="openeducat_core.menu_op_school_config_course"
+              sequence="10"
+              action="act_student_class"
+    />
+</odoo>

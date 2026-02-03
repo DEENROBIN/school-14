@@ -1,0 +1,87 @@
+<odoo>
+    <template id="report_ems_ct_report_card">
+        <t t-call="web.basic_layout">
+            <div class="page" style="font-family: Arial, sans-serif;">
+                <t t-foreach="all_students_data" t-as="student">
+                    <div style="page-break-after: always;">
+
+                        <!-- Header -->
+                        <div style="text-align:center; margin-bottom:20px;">
+                            <h2>CT Report Card</h2>
+                            <p>
+                                <t t-esc="company_name"/>
+                            </p>
+                        </div>
+
+                        <hr/>
+
+                        <!-- Student Info -->
+                        <table style="width:100%; margin-top:10px;">
+                            <tr>
+                                <td>
+                                    <strong>Class:</strong>
+                                </td>
+                                <td>
+                                    <t t-esc="student['class_name']"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <strong>Student:</strong>
+                                </td>
+                                <td>
+                                    <t t-esc="student['student_name']"/>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <br/>
+
+                        <!-- Subject Table -->
+                        <table style="width:100%; border-collapse:collapse;">
+                            <thead>
+                                <tr style="background:#f2f2f2;">
+                                    <th style="border:1px solid #000;">Subject</th>
+                                    <th style="border:1px solid #000;">Marks</th>
+                                    <th style="border:1px solid #000;">Best Mark</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="student['subjects_data']" t-as="subject">
+                                    <tr>
+                                        <td style="border:1px solid #000;">
+                                            <t t-esc="subject['subject_name']"/>
+                                        </td>
+                                        <td style="border:1px solid #000;">
+                                            <t t-esc="subject['mark']"/>
+                                        </td>
+                                        <td style="border:1px solid #000;">
+                                            <t t-esc="subject['best_mark']"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+
+                        <br/>
+
+                        <!-- Remarks -->
+                        <strong>Remarks:</strong>
+                        <p style="border:1px solid #000; padding:10px;">
+                            <t t-esc="student.get('remark') or 'No remarks provided.'"/>
+                        </p>
+
+                        <hr/>
+
+                        <!-- Footer -->
+                        <p style="text-align:center; font-size:10px;">
+                            Generated on
+                            <t t-esc="time.strftime('%Y-%m-%d %H:%M:%S')"/>
+                        </p>
+
+                    </div>
+                </t>
+            </div>
+        </t>
+    </template>
+</odoo>

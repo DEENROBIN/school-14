@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_op_homework,op.homework,model_op_homework,base.group_user,1,1,1,1
+access_op_homework_line,op.homework.line,model_op_homework_line,base.group_user,1,1,1,1
+
+

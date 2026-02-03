@@ -1,0 +1,778 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="exam_result_report_card">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.basic_layout">
+                    <div class="page" style="width: 100%; padding: 0; margin: 0;">
+                        <div class="row" style="padding: 0;margin: 0;">
+                            <div class="col-12">
+                                <div class="bg-white p-4">
+                                    <div class="row mb-3" style="margin: 0; padding: 0;">
+                                        <div class="col-2">
+                                            <img src="/op_custom_exam_ems/static/src/school.png"
+                                                 style="max-height: 200px;max-width: 150px;"/>
+
+                                        </div>
+                                        <div class="col-8 text-center" style="width: 100%;">
+                                            <h3 style="margin-left: 70px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;font-size: 20px;">
+                                                <span t-field="res_company.name"/>
+                                            </h3>
+                                            <p style="margin-left: 70px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                                                Report Card
+                                                <br/>
+                                                <span t-field="o.s_exam_ids.name"/>
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <div class="row mb-3"
+                                         style="padding: 0;margin-right:-16px; margin-left:-16px;">
+                                        <div class="col-7 justify-content-center align-self-center">
+                                            <table class="table table-sm table-bordered student-info-table"
+                                                   style="width: 100%; font-size: small;">
+                                                <tbody>
+                                                    <!-- First Row: Student Name (Full Width) -->
+                                                    <tr style="border:1px solid black; colspan=2">
+                                                        <td colspan="3" style="border:1px solid black;" class="py-0">
+                                                            <strong>Student Name:</strong>
+                                                            <!--                                                            <span t-esc="o.student_id.name"/>-->
+                                                        </td>
+                                                        <td colspan="3" style="border:1px solid black;" class="py-0">
+                                                            <span t-esc="o.student_id.name"/>
+                                                        </td>
+                                                    </tr>
+                                                    <tr style="border:1px solid black;">
+                                                        <td colspan="3" style="border:1px solid black;" class="py-0">
+                                                            <strong>Student ID:</strong>
+                                                        </td>
+                                                        <td colspan="3" style="border:1px solid black;" class="py-0">
+                                                            <span t-field="o.student_id.pid"/>
+                                                        </td>
+                                                    </tr>
+
+                                                    <tr style="border:1px solid black;">
+                                                        <td colspan="3" style="border:1px solid black;" class="py-0">
+                                                            <strong>Class</strong>
+                                                        </td>
+                                                        <td colspan="3" style="border:1px solid black;" class="py-0">
+                                                            <span t-field="o.student_id.class_id"/>
+                                                        </td>
+                                                    </tr>
+                                                    <tr style="border:1px solid black;">
+                                                        <td colspan="3" style="border:1px solid black;" class="py-0">
+                                                            <strong>Session</strong>
+                                                        </td>
+                                                        <td colspan="3" style="border:1px solid black;" class="py-0">
+                                                            <span t-field="o.student_id.year"/>
+                                                        </td>
+                                                    </tr>
+                                                    <tr style="border:1px solid black;">
+                                                        <td colspan="3" style="border:1px solid black;" class="py-0">
+                                                            <strong>Branch</strong>
+                                                        </td>
+                                                        <td colspan="3" style="border:1px solid black;" class="py-0">
+                                                            <span t-field="o.student_id.class_id.branch"/>
+                                                        </td>
+                                                    </tr>
+                                                    <tr style="border:1px solid black;">
+                                                        <td colspan="3" style="border:1px solid black;" class="py-0">
+                                                            <strong>Version</strong>
+                                                        </td>
+                                                        <td colspan="3" style="border:1px solid black;" class="py-0">
+                                                            <span t-field="o.student_id.medium_id"/>
+                                                        </td>
+                                                    </tr>
+                                                    <tr style="border:1px solid black;">
+                                                        <td colspan="3" style="border:1px solid black;" class="py-0">
+                                                            <strong>Class Teacher Name:</strong>
+                                                        </td>
+                                                        <td colspan="3" style="border:1px solid black;" class="py-0">
+                                                            <span t-field="o.student_id.class_id.user_id"/>
+                                                        </td>
+
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+
+                                        <div class="col-5">
+                                            <table class="table table-sm table-bordered text-center"
+                                                   style="width: 100%; font-size: small;">
+                                                <thead class="bg-primary" style="border:1px solid black;">
+                                                    <tr style="border:1px solid black;">
+                                                        <th style="border:1px solid black;" class="py-0">Letter Grade
+                                                        </th>
+                                                        <th style="border:1px solid black;" class="py-0">Marks
+                                                            Interval(%)
+                                                        </th>
+                                                        <!--                                                        <th style="border:1px solid black;" class="py-0">Grade Point-->
+                                                        <!--                                                        </th>-->
+                                                    </tr>
+                                                </thead>
+                                                <tbody style="border:1px solid black;">
+                                                    <t t-foreach="o.grade_system.grade_ids" t-as="g">
+                                                        <tr style="border:1px solid black;">
+                                                            <td style="border:1px solid black;" class="py-0">
+                                                                <span t-field="g.grade"/>
+                                                            </td>
+                                                            <td style="border:1px solid black;" class="py-0">
+                                                                <span t-esc="'%d-%d'%(g.from_mark, g.to_mark)"/>
+                                                            </td>
+                                                            <!--                                                            <td style="border:1px solid black;" class="py-0">-->
+                                                            <!--                                                                <span t-field="g.grade_point"/>-->
+                                                            <!--                                                            </td>-->
+                                                        </tr>
+                                                    </t>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-12 text-center">
+                                            <h4 class="bg-primary px-5">A: Scholastics</h4>
+                                        </div>
+                                    </div>
+                                    <div class="row mt-1">
+                                        <div class="col-12">
+                                            <table class="table table-sm table-bordered mb-1 border-left-0 border-right-0"
+                                                   style="width: 100%; font-size: small;">
+                                                <thead style="border:1px solid black;">
+                                                    <tr style="border:1px solid black;">
+                                                        <th class="align-middle" style="border:1px solid black;">Srl.
+                                                        </th>
+                                                        <th class="align-middle" style="border:1px solid black;">
+                                                            Subjects
+                                                        </th>
+
+                                                        <th class="align-middle" style="border:1px solid black;">
+                                                            Full
+                                                            Marks
+                                                        </th>
+                                                        <t t-if="o.board_standard == False">
+                                                            <th class="align-middle" style="border:1px solid black;">
+                                                                S.B.A
+                                                            </th>
+                                                        </t>
+                                                        <t t-if="o.without_ct == False">
+                                                            <th class="align-middle" style="border:1px solid black;">
+                                                                CT/PA
+                                                            </th>
+                                                        </t>
+                                                        <t t-if="o.ssc_standard == True">
+                                                            <th class="align-middle" style="border:1px solid black;">
+                                                                CQ
+                                                            </th>
+                                                        </t>
+                                                        <t t-if="o.ssc_standard == True">
+                                                            <th class="align-middle" style="border:1px solid black;">
+                                                                MCQ
+                                                            </th>
+                                                        </t>
+                                                        <t t-if="o.ssc_standard == True">
+                                                            <th class="align-middle" style="border:1px solid black;">
+                                                                PR
+                                                            </th>
+                                                        </t>
+                                                        <th class="align-middle" style="border:1px solid black;">Terms
+                                                        </th>
+                                                        <th class="align-middle" style="border:1px solid black;">Total
+                                                            Marks
+                                                        </th>
+                                                        <th class="align-middle" style="border:1px solid black;">Highest
+                                                            Marks
+                                                        </th>
+                                                        <!--                                                        <th class="align-middle" style="border:1px solid black;">-->
+                                                        <!--                                                            GPA-->
+                                                        <!--                                                        </th>-->
+                                                        <th class="align-middle" style="border:1px solid black;">Letter
+                                                            Grade
+                                                        </th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody class="border-left-0 border-right-0"
+                                                       style="border:1px solid black;">
+                                                    <t t-set="sl_no" t-value="0"/>
+                                                    <t t-foreach="o.result_ids" t-as="s">
+                                                        <t t-if="o.board_standard">
+                                                            <t t-if="s.subject_id.is_grouped">
+                                                                <t t-if="s.subject_id.group_code == s.subject_id.group_code and s.subject_id.group_sub_part == '1'">
+                                                                    <t t-set="sl_no" t-value="sl_no+1"/>
+                                                                    <tr style="border:1px solid black;">
+                                                                        <td style="border:1px solid black;">
+                                                                            <span t-esc="sl_no"/>
+                                                                        </td>
+                                                                        <td style="border:1px solid black;">
+                                                                            <span t-field="s.subject_id.group_code"/>
+                                                                        </td>
+                                                                        <td style="border:1px solid black;">
+                                                                            <span t-field="s.maximum_marks"/>
+                                                                        </td>
+                                                                        <t t-if="o.board_standard == False">
+                                                                            <td style="border:1px solid black;">
+                                                                                <span t-field="s.sba_marks"/>
+                                                                            </td>
+                                                                        </t>
+                                                                        <t t-if="o.without_ct == False">
+                                                                            <td style="border:1px solid black;">
+                                                                                <span t-field="s.ct_marks"/>
+                                                                            </td>
+                                                                        </t>
+                                                                        <t t-if="o.ssc_standard == True">
+                                                                            <td style="border:1px solid black;">
+                                                                                <span t-field="s.cq_marks"/>
+                                                                            </td>
+                                                                        </t>
+                                                                        <t t-if="o.ssc_standard == True">
+                                                                            <td style="border:1px solid black;">
+                                                                                <span t-field="s.mcq_marks"/>
+                                                                            </td>
+                                                                        </t>
+                                                                        <t t-if="o.ssc_standard == True">
+                                                                            <td style="border:1px solid black;">
+                                                                                <span t-field="s.practical_marks"/>
+                                                                            </td>
+                                                                        </t>
+                                                                        <td style="border:1px solid black;">
+                                                                            <span t-field="s.terms"/>
+                                                                        </td>
+                                                                        <td style="border:1px solid black;">
+                                                                            <span t-field="s.obtain_marks"/>
+                                                                        </td>
+                                                                        <td style="border:1px solid black;">
+                                                                            <span t-field="s.highest_marks"/>
+                                                                        </td>
+                                                                        <!--                                                                        <td style="border:1px solid black;">-->
+                                                                        <!--                                                                            <span t-field="s.gpa"/>-->
+                                                                        <!--                                                                        </td>-->
+                                                                        <td style="border:1px solid black;">
+                                                                            <span t-field="s.grade_line_id"/>
+                                                                        </td>
+                                                                    </tr>
+                                                                </t>
+                                                            </t>
+                                                            <t t-else="">
+                                                                <t t-set="sl_no" t-value="sl_no+1"/>
+                                                                <tr style="border:1px solid black;">
+                                                                    <td style="border:1px solid black;">
+                                                                        <span t-esc="sl_no"/>
+                                                                    </td>
+                                                                    <td style="border:1px solid black;">
+                                                                        <span t-field="s.subject_id"/>
+                                                                    </td>
+                                                                    <td style="border:1px solid black;">
+                                                                        <span t-field="s.maximum_marks"/>
+                                                                    </td>
+                                                                    <t t-if="o.board_standard == False">
+                                                                        <td style="border:1px solid black;">
+                                                                            <span t-field="s.sba_marks"/>
+                                                                        </td>
+                                                                    </t>
+                                                                    <t t-if="o.without_ct == False">
+                                                                        <td style="border:1px solid black;">
+                                                                            <span t-field="s.ct_marks"/>
+                                                                        </td>
+                                                                    </t>
+                                                                    <t t-if="o.ssc_standard == True">
+                                                                        <td style="border:1px solid black;">
+                                                                            <span t-field="s.cq_marks"/>
+                                                                        </td>
+                                                                    </t>
+                                                                    <t t-if="o.ssc_standard == True">
+                                                                        <td style="border:1px solid black;">
+                                                                            <span t-field="s.mcq_marks"/>
+                                                                        </td>
+                                                                    </t>
+                                                                    <t t-if="o.ssc_standard == True">
+                                                                        <td style="border:1px solid black;">
+                                                                            <span t-field="s.practical_marks"/>
+                                                                        </td>
+                                                                    </t>
+                                                                    <td style="border:1px solid black;">
+                                                                        <span t-field="s.terms"/>
+                                                                    </td>
+                                                                    <td style="border:1px solid black;">
+                                                                        <span t-field="s.obtain_marks"/>
+                                                                    </td>
+                                                                    <td style="border:1px solid black;">
+                                                                        <span t-field="s.highest_marks"/>
+                                                                    </td>
+                                                                    <!--                                                                    <td style="border:1px solid black;">-->
+                                                                    <!--                                                                        <span t-field="s.gpa"/>-->
+                                                                    <!--                                                                    </td>-->
+                                                                    <td style="border:1px solid black;">
+                                                                        <span t-field="s.grade_line_id"/>
+                                                                    </td>
+                                                                </tr>
+                                                            </t>
+                                                        </t>
+                                                        <t t-else="">
+                                                            <t t-if="not s.subject_id.elective_id">
+                                                                <t t-set="sl_no" t-value="sl_no+1"/>
+                                                                <tr style="border:1px solid black;">
+                                                                    <td style="border:1px solid black;">
+                                                                        <span t-esc="sl_no"/>
+                                                                    </td>
+                                                                    <td style="border:1px solid black;">
+                                                                        <span t-field="s.subject_id"/>
+                                                                    </td>
+                                                                    <td style="border:1px solid black;">
+                                                                        <span t-field="s.maximum_marks"/>
+                                                                    </td>
+                                                                    <t t-if="o.board_standard == False">
+                                                                        <td style="border:1px solid black;">
+                                                                            <span t-field="s.sba_marks"/>
+                                                                        </td>
+                                                                    </t>
+                                                                    <t t-if="o.without_ct == False">
+                                                                        <td style="border:1px solid black;">
+                                                                            <span t-field="s.ct_marks"/>
+                                                                        </td>
+                                                                    </t>
+                                                                    <t t-if="o.ssc_standard == True">
+                                                                        <td style="border:1px solid black;">
+                                                                            <span t-field="s.cq_marks"/>
+                                                                        </td>
+                                                                    </t>
+                                                                    <t t-if="o.ssc_standard == True">
+                                                                        <td style="border:1px solid black;">
+                                                                            <span t-field="s.mcq_marks"/>
+                                                                        </td>
+                                                                    </t>
+                                                                    <t t-if="o.ssc_standard == True">
+                                                                        <td style="border:1px solid black;">
+                                                                            <span t-field="s.practical_marks"/>
+                                                                        </td>
+                                                                    </t>
+                                                                    <td style="border:1px solid black;">
+                                                                        <span t-field="s.terms"/>
+                                                                    </td>
+                                                                    <td style="border:1px solid black;">
+                                                                        <span t-field="s.obtain_marks"/>
+                                                                    </td>
+                                                                    <td style="border:1px solid black;">
+                                                                        <span t-field="s.highest_marks"/>
+                                                                    </td>
+                                                                    <!--                                                                    <td style="border:1px solid black;">-->
+                                                                    <!--                                                                        <span t-field="s.gpa"/>-->
+                                                                    <!--                                                                    </td>-->
+                                                                    <td style="border:1px solid black;">
+                                                                        <span t-field="s.grade_line_id"/>
+                                                                    </td>
+                                                                </tr>
+                                                            </t>
+                                                        </t>
+                                                    </t>
+
+                                                    <tr class="border-left-0 border-right-0"
+                                                        style="border:1px solid black;">
+                                                        <td class="border-left-0 border-right-0 py-2" colspan="13"></td>
+                                                    </tr>
+                                                    <t t-foreach="o.result_ids" t-as="es">
+                                                        <t t-if="es.subject_id.elective_id">
+                                                            <t t-set="sl_no" t-value="sl_no+1"/>
+                                                            <tr style="border:1px solid black;">
+                                                                <td style="border:1px solid black;">
+                                                                    <span t-esc="sl_no"/>
+                                                                </td>
+                                                                <td style="border:1px solid black;">
+                                                                    <span t-field="es.subject_id"/>
+                                                                </td>
+                                                                <td style="border:1px solid black;">
+                                                                    <span t-field="es.maximum_marks"/>
+                                                                </td>
+                                                                <t t-if="o.board_standard == True">
+                                                                    <td style="border:1px solid black;">
+                                                                        <!--                                                                        <span t-field="es.sba_marks"/>-->
+                                                                    </td>
+                                                                </t>
+                                                                <t t-if="o.without_ct == False">
+                                                                    <td style="border:1px solid black;">
+                                                                        <span t-field="es.sba_marks"/>
+
+                                                                    </td>
+                                                                </t>
+                                                                <t t-if="o.ssc_standard == True">
+                                                                    <td style="border:1px solid black;">
+                                                                        <span t-field="es.cq_marks"/>
+                                                                    </td>
+                                                                </t>
+                                                                <t t-if="o.ssc_standard == True">
+                                                                    <td style="border:1px solid black;">
+                                                                        <span t-field="es.mcq_marks"/>
+                                                                    </td>
+                                                                </t>
+                                                                <t t-if="o.ssc_standard == True">
+                                                                    <td style="border:1px solid black;">
+                                                                        <span t-field="es.practical_marks"/>
+                                                                    </td>
+                                                                </t>
+                                                                <td style="border:1px solid black;">
+                                                                    <span t-field="es.ct_marks"/>
+                                                                </td>
+                                                                <td style="border:1px solid black;">
+                                                                    <span t-field="es.terms"/>
+                                                                </td>
+                                                                <!--                                                                <td style="border:1px solid black;">-->
+                                                                <!--                                                                    <span t-field="es.gpa"/>-->
+                                                                <!--                                                                </td>-->
+                                                                <td style="border:1px solid black;">
+                                                                    <span t-field="es.obtain_marks"/>
+                                                                </td>
+                                                                <td style="border:1px solid black;">
+                                                                    <span t-field="es.highest_marks"/>
+                                                                </td>
+                                                                <td style="border:1px solid black;">
+                                                                    <span t-field="es.grade_line_id"/>
+                                                                </td>
+                                                            </tr>
+                                                        </t>
+                                                    </t>
+                                                    <t t-set="additional_subjects" t-value="[]"/>
+                                                    <t t-foreach="o.result_ids" t-as="es">
+                                                        <t t-if="es.subject_id.elective_id">
+                                                            <t t-set="additional_subjects"
+                                                               t-value="additional_subjects + [es]"/>
+                                                        </t>
+                                                    </t>
+
+                                                    <t t-foreach="additional_subjects" t-as="es" t-set="sl_no"
+                                                       t-value="sl_no+1">
+                                                        <tr style="border:1px solid black;">
+                                                            <td style="border:1px solid black;">
+                                                                <span t-esc="sl_no"/>
+                                                            </td>
+                                                            <td style="border:1px solid black;">
+                                                                <span t-field="es.subject_id"/>
+                                                            </td>
+                                                            <td style="border:1px solid black;">
+                                                                <span t-field="es.maximum_marks"/>
+                                                            </td>
+                                                            <t t-if="o.board_standard == True">
+                                                                <td style="border:1px solid black;"></td>
+                                                            </t>
+                                                            <t t-if="o.without_ct == False">
+                                                                <td style="border:1px solid black;">
+                                                                    <span t-field="es.sba_marks"/>
+                                                                </td>
+                                                            </t>
+                                                            <t t-if="o.ssc_standard == True">
+                                                                <td style="border:1px solid black;">
+                                                                    <span t-field="es.cq_marks"/>
+                                                                </td>
+                                                            </t>
+                                                            <t t-if="o.ssc_standard == True">
+                                                                <td style="border:1px solid black;">
+                                                                    <span t-field="es.mcq_marks"/>
+                                                                </td>
+                                                            </t>
+                                                            <t t-if="o.ssc_standard == True">
+                                                                <td style="border:1px solid black;">
+                                                                    <span t-field="es.practical_marks"/>
+                                                                </td>
+                                                            </t>
+                                                            <td style="border:1px solid black;">
+                                                                <span t-field="es.ct_marks"/>
+                                                            </td>
+                                                            <td style="border:1px solid black;">
+                                                                <span t-field="es.terms"/>
+                                                            </td>
+                                                            <td style="border:1px solid black;">
+                                                                <span t-field="es.obtain_marks"/>
+                                                            </td>
+                                                            <td style="border:1px solid black;">
+                                                                <span t-field="es.highest_marks"/>
+                                                            </td>
+                                                            <td style="border:1px solid black;">
+                                                                <span t-field="es.grade_line_id"/>
+                                                            </td>
+                                                        </tr>
+                                                    </t>
+                                                    <!--                                                    here-->
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+
+                                    <div class="row mt-1">
+                                        <div class="col-12">
+                                            <table class="table table-sm table-bordered mb-1 border-left-0 border-right-0"
+                                                   style="width: 100%; font-size: small;">
+                                                <tr>
+                                                    <td style="width:25%; border:1px solid black;">
+                                                        <strong>Total Marks</strong>
+                                                    </td>
+                                                    <td style="width: 25%; border:1px solid black;">
+                                                        <strong>
+                                                            <span t-field="o.total"/>
+                                                        </strong>
+                                                    </td>
+                                                    <td style="width: 25%; border:1px solid black;">
+                                                        <strong>Total GP</strong>
+                                                    </td>
+                                                    <td style="width: 25%; border:1px solid black;">
+                                                        <strong>
+                                                            <t t-if="o.letter_grade">
+                                                                <span t-field="o.letter_grade"/>
+                                                            </t>
+                                                            <t t-else="">NICE</t>
+                                                        </strong>
+                                                    </td>
+                                                </tr>
+                                            </table>
+                                        </div>
+                                    </div>
+
+
+                                    <t t-if="o.student_id.medium_id.name!='English Medium'">
+                                        <div class="row">
+                                            <div class="col-12">
+                                                <table class="table table-sm table-bordered mb-1"
+                                                       style="width: 100%; font-size: small;">
+                                                    <thead style="border:1px solid black;">
+                                                        <tr style="border:1px solid black;">
+                                                            <th style="border:1px solid black;">Grade Point Average</th>
+                                                            <th style="border:1px solid black;">
+                                                                <span t-field="o.gpa"/>
+                                                            </th>
+                                                            <th style="border:1px solid black;" colspan="2"
+                                                                class="text-center">Attendance
+                                                            </th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody style="border:1px solid black;">
+                                                        <tr style="border:1px solid black;">
+                                                            <!--Letter Grade-->
+                                                            <td style="border:1px solid black;">Letter Grade</td>
+                                                            <td style="border:1px solid black;">
+                                                                <span t-field="o.letter_grade"/>
+                                                            </td>
+                                                            <td style="border:1px solid black;">Total Attendance</td>
+                                                            <td style="border:1px solid black;">
+                                                                <span t-if="o.total_attendance"
+                                                                      t-field="o.total_attendance"></span>
+                                                            </td>
+                                                        </tr>
+                                                        <tr style="border:1px solid black;">
+                                                            <td style="border:1px solid black;">Total Marks with
+                                                                Fraction
+                                                            </td>
+                                                            <td style="border:1px solid black;">
+                                                                <span t-field="o.total"/>
+                                                            </td>
+                                                            <td style="border:1px solid black;">Present</td>
+                                                            <td style="border:1px solid black;">
+                                                                <span t-if="o.present" t-field="o.present"></span>
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </t>
+
+                                    <t t-if="o.get_evaluation(o.student_id.id)">
+                                        <div class="row mt-1">
+                                            <div class="col-12 text-center">
+                                                <h4 class="bg-primary px-5">B: Co-Scholastics Head</h4>
+                                            </div>
+                                        </div>
+                                    </t>
+                                    <div class="row mt-1">
+                                        <t t-foreach="o.get_evaluation(o.student_id.id)" t-as="e">
+                                            <t t-set="total_eval" t-value="len(e.eval_line_ids)"/>
+                                            <t t-set="half_of_total_eval" t-value="int(len(e.eval_line_ids)/2)"/>
+                                            <t t-if="total_eval > 1">
+                                                <div class="col-6">
+                                                    <table class="table table-sm table-bordered"
+                                                           style="border:1px solid black; font-size:small;">
+                                                        <thead style="border:1px solid black;">
+                                                            <tr style="border:1px solid black;">
+                                                                <th style="border:1px solid black;">Co-Scholastics
+                                                                    Head
+                                                                </th>
+                                                                <th style="border:1px solid black;">Grade</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody style="border:1px solid black;">
+                                                            <t t-foreach="e.eval_line_ids[:half_of_total_eval]"
+                                                               t-as="el">
+                                                                <tr style="border:1px solid black;">
+                                                                    <td style="border:1px solid black;">
+                                                                        <span t-esc="el.stu_eval_id.desc"/>
+                                                                    </td>
+                                                                    <td style="border:1px solid black;">
+                                                                        <span t-esc="el.rating"/>
+                                                                    </td>
+                                                                </tr>
+                                                            </t>
+                                                            <t t-if="(total_eval % 2)!=0">
+                                                                <tr style="border:1px solid black;">
+                                                                    <td style="border:1px solid black;">
+                                                                        <span style="color:#FFF">Blank</span>
+                                                                    </td>
+                                                                    <td style="border:1px solid black;"></td>
+                                                                </tr>
+                                                            </t>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                                <div class="col-6">
+                                                    <table class="table table-sm table-bordered"
+                                                           style="border:1px solid black; font-size:small;">
+                                                        <thead>
+                                                            <tr style="border:1px solid black;">
+                                                                <th style="border:1px solid black;">Co-Scholastics
+                                                                    Head
+                                                                </th>
+                                                                <th style="border:1px solid black;">Grade</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody style="border:1px solid black;">
+                                                            <t t-foreach="e.eval_line_ids[half_of_total_eval:]"
+                                                               t-as="el">
+                                                                <tr style="border:1px solid black;">
+                                                                    <td style="border:1px solid black;">
+                                                                        <span t-esc="el.stu_eval_id.desc"/>
+                                                                    </td>
+                                                                    <td style="border:1px solid black;">
+                                                                        <span t-esc="el.rating"/>
+                                                                    </td>
+                                                                </tr>
+                                                            </t>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </t>
+                                            <t t-else="">
+                                                <div class="row mt-1">
+                                                    <div class="col-12">
+                                                        <table class="table table-sm table-bordered"
+                                                               style="border:1px solid black; font-size:small;">
+                                                            <thead style="border:1px solid black;">
+                                                                <tr style="border:1px solid black;">
+                                                                    <th style="border:1px solid black;">Co-Scholastics
+                                                                        Head
+                                                                    </th>
+                                                                    <th style="border:1px solid black;">Grade</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody style="border:1px solid black;">
+                                                                <t t-foreach="e.eval_line_ids" t-as="el">
+                                                                    <tr style="border:1px solid black;">
+                                                                        <td style="border:1px solid black;">
+                                                                            <span t-esc="el.stu_eval_id.desc"/>
+                                                                        </td>
+                                                                        <td style="border:1px solid black;">
+                                                                            <span t-esc="el.rating"/>
+                                                                        </td>
+                                                                    </tr>
+                                                                </t>
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                </div>
+                                            </t>
+                                        </t>
+                                    </div>
+                                    <!-- Attendance Box -->
+                                    <!-- Attendance Box -->
+                                    <div class="row mt-1">
+
+                                        <div class="col-12">
+                                            <table class="table table-sm table-bordered"
+                                                   style="width:100%; font-size:small; border:1px solid black;">
+                                                <tr>
+                                                    <td style="border:1px solid black; height:35px;">
+                                                        <strong>Attendance:</strong>
+                                                        <span style="margin-left:10px;">
+                                                            Total =
+                                                            <t t-esc="o.total_attendance or ''"/>
+                                                            ,
+                                                            Present =
+                                                            <t t-esc="o.present or ''"/>
+                                                        </span>
+                                                    </td>
+                                                </tr>
+                                            </table>
+                                        </div>
+                                    </div>
+
+                                    <div class="row mt-1">
+
+                                        <div class="col-12">
+                                            <!-- Comments -->
+                                            <div class="border border-dark rounded mb-1">
+                                                <table class="table borderless mb-1" style="font-size:small;">
+                                                    <tr>
+                                                        <td style="border-right: none; width: 100px;">
+                                                            <strong>Comments:</strong>
+                                                        </td>
+                                                        <td style="border-left: none;">
+                                                            <span t-field="o.remarks"/>
+                                                        </td>
+                                                    </tr>
+                                                </table>
+                                            </div>
+                                            <!-- Signature Section -->
+
+                                            <t t-set="vice_principal_signature" t-value="''"/>
+                                            <t t-set="founder_principal_signature" t-value="''"/>
+                                            <t t-set="principal_signature" t-value="''"/>
+
+                                            <t t-if="o.get_signature_data()">
+                                                <t t-foreach="o.get_signature_data()" t-as="sd">
+                                                    <t t-if="sd.signature_holder == 'vice_principal'">
+                                                        <t t-set="vice_principal_signature" t-value="sd.signature"/>
+                                                    </t>
+                                                    <t t-if="sd.signature_holder == 'founder_principal'">
+                                                        <t t-set="founder_principal_signature" t-value="sd.signature"/>
+                                                    </t>
+                                                    <t t-if="sd.signature_holder == 'principal'">
+                                                        <t t-set="principal_signature" t-value="sd.signature"/>
+                                                    </t>
+                                                </t>
+                                            </t>
+
+                                            <div class="row mt-1">
+                                                <div class="col-12">
+                                                    <table class="table table-sm table-bordered"
+                                                           style="width:100%; font-size:small; border:1px solid black;">
+                                                        <tbody>
+                                                            <tr>
+                                                                <td style="border:1px solid black; width:50%; height:45px;">
+                                                                    <strong>Class Teacher's Signature:</strong>
+                                                                </td>
+                                                                <td style="border:1px solid black; width:50%; height:45px; vertical-align: middle;">
+                                                                    <strong>Principal's Signature:</strong>
+                                                                    <!-- Principal's Signature Image -->
+                                                                    <img t-if="principal_signature"
+                                                                         t-att-src="'data:image/png;base64,%s' % to_text(principal_signature)"
+                                                                         style="max-width: 80%; height: 40px; object-fit: contain; margin-left: 10px;"/>
+                                                                </td>
+                                                            </tr>
+
+                                                            <tr>
+                                                                <td style="border:1px solid black; height:40px;">
+                                                                    <strong>Parent's Signature:</strong>
+                                                                </td>
+                                                                <td style="border:1px solid black;">
+                                                                    <strong>Date:</strong>
+                                                                </td>
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

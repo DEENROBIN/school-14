@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_op_student,access.op.student,model_op_student,base.group_user,1,0,0,0
+access_op_student_portal,access.op.student.portal,model_op_student,base.group_portal,1,0,0,0

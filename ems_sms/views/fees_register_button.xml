@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="fees_sms_view" model="ir.ui.view">
+            <field name="name">student.fees.register.form.inherited</field>
+            <field name="model">student.fees.register</field>
+            <field name="inherit_id" ref="ems.view_student_fees_register_form"/>
+            <field name="arch" type="xml">
+                <header>
+                    <button name="fees_sms" type="object" string="Sent fees register sms"
+                            class="oe_highlight"/>
+                </header>
+
+
+                <!--                <xpath expr="//header" position="inside">-->
+                <!--                    <button name="fees_sms" string="Sent fees register sms" type="object"-->
+                <!--                            class="oe_highlight" state="confirm"/>-->
+                <!--                </xpath>-->
+
+
+            </field>
+        </record>
+    </data>
+</odoo>

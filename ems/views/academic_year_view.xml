@@ -1,0 +1,77 @@
+<odoo>
+    <record id="act_academic_year" model="ir.actions.act_window">
+        <field name="name">Academic Years</field>
+        <field name="res_model">academic.year</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <menuitem id="menu_academic_year"
+              name="Academic Years"
+              parent="openeducat_core.menu_op_school_config_course"
+              sequence="20"
+              action="act_academic_year"
+              />
+    <!-- From View Of Academic Year's Information -->
+    <record id="view_academic_year_form" model="ir.ui.view">
+        <field name="name">acdemic.year.form</field>
+        <field name="model">academic.year</field>
+        <field name="arch" type="xml">
+            <form string="Academic Years">
+                <header>
+                    <button name="generate_academicmonth" type="object" string="Generate Months"/>
+                </header>
+                <sheet>
+                    <group col="4" colspan="4">
+                        <field name="name" placeholder="Name"/>
+                        <field name="code" placeholder="Code"/>
+                        <field name="date_start" placeholder="Start Date"/>
+                        <field name="date_stop" placeholder="Stop Date"/>
+                        <field name="sequence"/>
+                        <field name="current" widget="boolean_toggle"/>
+                        <field name="grade_id" placeholder="Grade System"
+                               options="{&quot;no_open&quot;: True, &quot;no_create&quot;: True}" invisible="1"/>
+                    </group>
+                    <notebook colspan="4">
+                        <page string="Months">
+                            <field name="month_ids" nolabel="1" colspan="4"
+                                   options="{&quot;no_open&quot;: True, &quot;no_create&quot;: True}">
+                                <tree string="Months">
+                                    <field name="name"/>
+                                    <field name="code"/>
+                                    <field name="date_start"/>
+                                    <field name="date_stop"/>
+                                </tree>
+                                <form string="Months">
+                                    <group col="4" colspan="4">
+                                        <field name="name" placeholder="Name"/>
+                                        <field name="code" placeholder="Code"/>
+                                        <field name="date_start" placeholder="Start Date"/>
+                                        <field name="date_stop" placeholder="Stop Date"/>
+                                        <field name="description" colspan="4" placeholder="Description"/>
+                                    </group>
+                                </form>
+                            </field>
+                        </page>
+                    </notebook>
+                    <newline/>
+                    <separator string="Description" colspan="4"/>
+                    <field name="description" colspan="4" placeholder="Description"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <!-- Tree View Of Academic Year's Information -->
+    <record id="view_academic_year_tree" model="ir.ui.view">
+        <field name="name">academic.year.tree</field>
+        <field name="model">academic.year</field>
+        <field name="arch" type="xml">
+            <tree string="Academic Years">
+                <field name="sequence"/>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="date_start"/>
+                <field name="date_stop"/>
+            </tree>
+        </field>
+    </record>
+    <!-- From View Of Academic Month's Information -->
+</odoo>

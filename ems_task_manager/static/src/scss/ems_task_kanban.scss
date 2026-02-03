@@ -1,0 +1,73 @@
+/* Rounded, elevated card */
+.o_kanban_view .ems-card {
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, .06);
+  overflow: hidden; /* so header radius clips */
+  border: none;
+  background: #fff;
+}
+
+/* Colored header bar (we set its background inline from QWeb) */
+.o_kanban_view .ems-card .ems-header {
+  color: #fff;
+  padding: 10px 12px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Small right badge (e.g., stage or class label) */
+.o_kanban_view .ems-pill {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .22);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* Body */
+.o_kanban_view .ems-card .ems-body {
+  padding: 10px 12px 8px;
+}
+
+.o_kanban_view .ems-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin: 6px 0;
+  color: #6b7280; /* gray-500 */
+  font-size: 12px;
+}
+
+.o_kanban_view .ems-row i {
+  width: 14px;
+  text-align: center;
+}
+
+/* Footer status badge (In Progress, etc.) */
+.o_kanban_view .ems-footer {
+  display: flex;
+  justify-content: flex-end;
+  padding: 8px 12px 10px;
+}
+
+.o_kanban_view .ems-status {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 6px;
+  color: #155e75;
+  background: #cffafe; /* cyan-100 */
+}
+
+/* Tag chips inside the card */
+.o_kanban_view .ems-tags .o_tag {
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 11px;
+}
+.o_kanban_view .ems-status.is-inprogress { color:#1f2937; background:#d1fae5; } /* green-100 */
+.o_kanban_view .ems-status.is-needsreview { color:#4c1d95; background:#ede9fe; } /* violet-100 */
+.o_kanban_view .ems-status.is-todo { color:#0c4a6e; background:#e0f2fe; }

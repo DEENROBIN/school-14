@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_op_course_tree_inherit" model="ir.ui.view">
+        <field name="name">op.course.tree.inherit</field>
+        <field name="model">op.course</field>
+        <field name="inherit_id" ref="openeducat_core.view_op_course_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//tree" position="attributes">
+                <attribute name="string">Academic year</attribute>
+            </xpath>
+            <xpath expr="//field[@name='subject_ids']" position="attributes">
+                <attribute name="string">Course(s)</attribute>
+            </xpath>
+            <xpath expr="//field[@name='parent_id']" position="replace"/>
+            <field name="fees_term_id" position="replace"/>
+        </field>
+    </record>
+
+    <record id="view_op_course_form_inherit" model="ir.ui.view">
+        <field name="name">op.course.form.inherit</field>
+        <field name="model">op.course</field>
+        <field name="inherit_id" ref="openeducat_core.view_op_course_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="attributes">
+                <attribute name="string">Academic Year</attribute>
+            </xpath>
+            <xpath expr="//field[@name='parent_id']" position="attributes">
+                <attribute name="string">Parent Semester</attribute>
+            </xpath>
+            <xpath expr="//field[@name='department_id']" position="replace">
+                <field name="faculty_id"/>
+                <field name="department_id" domain="[('faculty_id','=',faculty_id)]"/>
+            </xpath>
+            <xpath expr="//group[@name='subject']" position="attributes">
+                <attribute name="string">Courses</attribute>
+            </xpath>
+            <xpath expr="//field[@name='parent_id']" position="replace"/>
+            <field name="fees_term_id" position="replace"/>
+        </field>
+    </record>
+
+    <record id="view_op_course_search_inherit" model="ir.ui.view">
+        <field name="name">op.course.search.inherit</field>
+        <field name="model">op.course</field>
+        <field name="inherit_id" ref="openeducat_core.view_op_course_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="attributes">
+                <attribute name="string">Semester||Year</attribute>
+            </xpath>
+            <xpath expr="//filter[@name='group_by_partner_course']" position="attributes">
+                <attribute name="string">Parent Semester||Year</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_op_course_pivot_inherit" model="ir.ui.view">
+        <field name="name">op.course.pivot.inherit</field>
+        <field name="model">op.course</field>
+        <field name="inherit_id" ref="openeducat_core.view_op_course_pivot"/>
+        <field name="arch" type="xml">
+            <xpath expr="//pivot" position="attributes">
+                <attribute name="string">Semester||Year</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <!--    <record id="view_op_course_tree_pt_inherit_inherit" model="ir.ui.view">-->
+    <!--        <field name="name">op.course.tree.pt.inherit.inherit</field>-->
+    <!--        <field name="model">op.course</field>-->
+    <!--        <field name="inherit_id" ref="openeducat_fees.view_op_course_tree_pt_inherit_inherit"/>-->
+    <!--        <field name="priority" eval="9"/>-->
+    <!--        <field name="arch" type="xml">-->
+    <!--            <field name="fees_term_id" position="attributes">-->
+    <!--                <attribute name="required">0</attribute>-->
+    <!--                <attribute name="invisible">1</attribute>-->
+    <!--            </field>-->
+    <!--        </field>-->
+    <!--    </record>-->
+
+    <!--    <record id="view_op_course_form_pt_inherit_inherit" model="ir.ui.view">-->
+    <!--        <field name="name">op.course.form.pt.inherit.inherit</field>-->
+    <!--        <field name="model">op.course</field>-->
+    <!--        <field name="inherit_id" ref="openeducat_fees.view_op_course_form_pt_inherit_inherit"/>-->
+    <!--        <field name="priority" eval="9"/>-->
+    <!--        <field name="arch" type="xml">-->
+    <!--            <field name="fees_term_id" position="attributes">-->
+    <!--                <attribute name="required">0</attribute>-->
+    <!--                <attribute name="invisible">1</attribute>-->
+    <!--            </field>-->
+    <!--        </field>-->
+    <!--    </record>-->
+
+    <record model="ir.actions.act_window" id="openeducat_core.act_open_op_course_view">
+        <field name="name">Semesters||Years</field>
+    </record>
+</odoo>

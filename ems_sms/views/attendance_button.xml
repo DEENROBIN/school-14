@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_op_student_sms_view_inherit" model="ir.ui.view">
+            <field name="name">op.attendance.sheet.form.inherited</field>
+            <field name="model">op.attendance.sheet</field>
+            <field name="inherit_id" ref="openeducat_attendance.view_op_attendance_sheet_form"/>
+            <field name="arch" type="xml">
+                <header>
+                    <button name="send_sms" type="object" string="Send attendance sms"
+                            class="oe_highlight" />
+                </header>
+            </field>
+        </record>
+    </data>
+</odoo>

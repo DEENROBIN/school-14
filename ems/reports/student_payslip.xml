@@ -1,0 +1,442 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="student_payslip">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.basic_layout">
+                    <div class="page">
+                        <div class="oe_structure"/>
+                        <style>
+                            * {
+                                font-size: 70%;
+                                font-family: Arial;
+                            }
+                            .custom-border-1 th {
+                                border: 1px solid black;
+                            }
+                            .custom-border-1 td {
+                                border: 1px solid black;
+                            }
+                            .custom-border-2 th {
+                                border: 2px solid black;
+                            }
+                            .custom-border-2 td {
+                                border: 2px solid black;
+                            }
+                            body {
+                              background: rgb(204,204,204);
+                            }
+                            page {
+                                background: white;
+                                display: block;
+                                margin: 0 auto;
+                                margin-bottom: 0.5cm;
+                                box-shadow: 0 0 0.5cm rgba(0,0,0,0.5);
+                            }
+                            page[size="A4"] {
+                                width: 21cm;
+                                height: 29.7cm;
+                            }
+                            page[size="A4"][layout="landscape"] {
+                                width: 29.7cm;
+                                height: 21cm;
+                            }
+                            page[size="A3"] {
+                                width: 29.7cm;
+                                height: 42cm;
+                            }
+                            page[size="A3"][layout="landscape"] {
+                                width: 42cm;
+                                height: 29.7cm;
+                            }
+                            page[size="A5"] {
+                                width: 14.8cm;
+                                height: 21cm;
+                            }
+                            page[size="A5"][layout="landscape"] {
+                                width: 21cm;
+                                height: 14.8cm;
+                            }
+                            @media print {
+                                @page {
+                                    size: auto;
+                                }
+                            }
+
+                        </style>
+                                                    <!--@media print {-->
+                                <!--body, page {-->
+                                    <!--margin: 0;-->
+                                    <!--box-shadow: 0;-->
+                                <!--}-->
+                            <!--}-->
+                        <div class="row">
+                            <div class="col-6">
+                                <div class="row mb-4">
+                                    <div class="col-2 text-center align-self-center">
+                                        <img t-if="o.student_id.user_id.company_id.logo"
+                                             t-att-src="'data:image/png;base64,%s' % to_text(o.student_id.user_id.company_id.logo)"
+                                             class="img-fluid"/>
+                                    </div>
+                                    <div class="col-8 text-center">
+                                        <h4>
+                                            <span t-field="o.student_id.user_id.company_id.name"/>
+                                        </h4>
+                                        <h6>
+                                            <span>
+                                                <t t-if="o.student_id.user_id.company_id.street"
+                                                   t-esc="o.student_id.user_id.company_id.street"/>
+                                                <t t-if="o.student_id.user_id.company_id.street"
+                                                   t-esc="', %s' %(o.student_id.user_id.company_id.city)"/>
+                                                <t t-if="o.student_id.user_id.company_id.street"
+                                                   t-esc="', %s' %(o.student_id.user_id.company_id.zip)"/>
+                                                <t t-if="o.student_id.user_id.company_id.street"
+                                                   t-esc="', %s' %(o.student_id.user_id.company_id.country_id.name)"/>
+                                            </span>
+                                        </h6>
+                                        <h6 t-if="o.student_id.user_id.company_id.phone"
+                                            t-esc="'Phone: %s' %(o.student_id.user_id.company_id.phone)"/>
+                                        <h6>
+                                            <t t-if="o.student_id.user_id.company_id.email">
+                                                <span>
+                                                    <strong>Email:</strong>
+                                                    <a t-attf-href="mailto:{{ o.student_id.user_id.company_id.email }}"
+                                                       t-esc="o.student_id.user_id.company_id.email"/>
+                                                </span>
+                                            </t>
+                                            <t t-if="o.student_id.user_id.company_id.email">
+                                                <span>
+                                                    <strong>Web:</strong>
+                                                    <a t-attf-href="{{ o.student_id.user_id.company_id.website }}"
+                                                       t-esc="o.student_id.user_id.company_id.website"/>
+                                                </span>
+                                            </t>
+                                        </h6>
+                                    </div>
+                                    <div class="col-2 text-center align-self-center">
+                                        <img src="/nu_edu_fees/static/description/one_bank_logo.png"
+                                             class="img-fluid"/>
+                                    </div>
+                                </div>
+                                <div class="row mb-4">
+                                    <div class="col-2">
+
+                                    </div>
+                                    <div class="col-8 text-center px-4 bg-dark d-flex align-items-center justify-content-center" style="background-clip: content-box;">
+                                        <h4 class="py-0">RECEIPT OF FEES</h4>
+                                    </div>
+                                    <div class="col-2 text-center align-self-stretch bg-secondary d-flex align-items-center justify-content-center" style="background-clip: content-box;">
+                                        <h6 class="py-0">Bank Copy</h6>
+                                    </div>
+                                </div>
+                                <!--End Heading-->
+                                <div class="row mb-4">
+                                    <div class="col-8">
+                                        <table class="table table-bordered custom-border-1">
+                                            <tbody>
+                                                <tr>
+                                                    <th width="30%">Student ID:</th>
+                                                    <td>
+                                                        <t t-esc="o.student_id.id_number"/>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <div class="col-4">
+                                        <table class="table table-bordered custom-border-1">
+                                            <tbody>
+                                                <tr>
+                                                    <th width="20%">Date:</th>
+                                                    <td>
+                                                        <t t-esc="o.date"/>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                                <div class="row mb-4">
+                                    <div class="col-12">
+                                        <table class="table table-bordered custom-border-1">
+                                            <tbody>
+                                                <tr>
+                                                    <td>
+                                                        <span>
+                                                            <strong>Student Name:</strong>
+                                                            <t t-esc="o.student_id.name"/>
+                                                        </span>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                                <div class="row mb-4">
+                                    <div class="col-12">
+                                        <table class="table table-sm table-striped table-bordered custom-border-2">
+                                            <thead>
+                                                <tr>
+                                                    <th class="text-center" width="8%">Sl.#</th>
+                                                    <th width="75%">Description</th>
+                                                    <th class="text-center" width="17%">Taka</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <t t-set="sl" t-value="0"/>
+                                                <t t-foreach="o.line_ids" t-as="f">
+                                                    <t t-set="sl" t-value="sl+1"/>
+                                                    <tr>
+                                                        <td class="text-center">
+                                                            <t t-esc="sl"/>
+                                                        </td>
+                                                        <td>
+                                                            <t t-esc="f.name"/>
+                                                        </td>
+                                                        <td class="text-center">
+                                                            <t t-esc="f.amount"/>
+                                                        </td>
+                                                    </tr>
+                                                </t>
+                                            </tbody>
+                                            <tfoot>
+                                                <th></th>
+                                                <th class="text-right">Total</th>
+                                                <th class="text-center">
+                                                    <t t-esc="o.total"/>
+                                                </th>
+                                            </tfoot>
+                                        </table>
+                                    </div>
+                                </div>
+                                <div class="row my-2 pb-2">
+                                    <div class="col-12">
+                                        <span>
+                                            <strong>Received Taka (In Words):</strong>
+                                            <u t-esc="o.amount_in_text()"/>
+                                            <strong>Only</strong>
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="row my-2">
+                                    <div class="col-8 text-right py-2">
+                                        <span>Batch/Tracer #</span>
+                                    </div>
+                                    <div class="col-4">
+                                        <table class="table table-bordered custom-border-1">
+                                            <tbody>
+                                                <tr>
+                                                    <td class="py-2">
+                                                        <strong>A</strong>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                                <div class="row pt-5 mt-5">
+                                    <div class="col-6">
+                                        <span style="border-top:2px solid black;">Depositor's Signature</span>
+                                        <br/>
+                                        <span>Mobile No:</span>
+                                    </div>
+                                    <div class="col-6 text-right">
+                                        <span style="border-top:2px solid black;">Signature and seal of authority</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6" style="border-left: 2px dashed black;">
+                                <div class="row mb-4">
+                                    <div class="col-2 text-center align-self-center">
+                                        <img t-if="o.student_id.user_id.company_id.logo"
+                                             t-att-src="'data:image/png;base64,%s' % to_text(o.student_id.user_id.company_id.logo)"
+                                             class="img-fluid"/>
+                                    </div>
+                                    <div class="col-8 text-center px-4">
+                                        <h4>
+                                            <span t-field="o.student_id.user_id.company_id.name"/>
+                                        </h4>
+                                        <h6>
+                                            <span>
+                                                <t t-if="o.student_id.user_id.company_id.street"
+                                                   t-esc="o.student_id.user_id.company_id.street"/>
+                                                <t t-if="o.student_id.user_id.company_id.street"
+                                                   t-esc="', %s' %(o.student_id.user_id.company_id.city)"/>
+                                                <t t-if="o.student_id.user_id.company_id.street"
+                                                   t-esc="', %s' %(o.student_id.user_id.company_id.zip)"/>
+                                                <t t-if="o.student_id.user_id.company_id.street"
+                                                   t-esc="', %s' %(o.student_id.user_id.company_id.country_id.name)"/>
+                                            </span>
+                                        </h6>
+                                        <h6 t-if="o.student_id.user_id.company_id.phone"
+                                            t-esc="'Phone: %s' %(o.student_id.user_id.company_id.phone)"/>
+                                        <h6>
+                                            <t t-if="o.student_id.user_id.company_id.email">
+                                                <span>
+                                                    <strong>Email:</strong>
+                                                    <a t-attf-href="mailto:{{ o.student_id.user_id.company_id.email }}"
+                                                       t-esc="o.student_id.user_id.company_id.email"/>
+                                                </span>
+                                            </t>
+                                            <t t-if="o.student_id.user_id.company_id.email">
+                                                <span>
+                                                    <strong>Web:</strong>
+                                                    <a t-attf-href="{{ o.student_id.user_id.company_id.website }}"
+                                                       t-esc="o.student_id.user_id.company_id.website"/>
+                                                </span>
+                                            </t>
+                                        </h6>
+                                    </div>
+                                    <div class="col-2 text-center align-self-center">
+                                        <img src="/nu_edu_fees/static/description/one_bank_logo.png"
+                                             class="img-fluid"/>
+                                    </div>
+                                </div>
+                                <div class="row mb-4">
+                                    <div class="col-3 bg-secondary align-self-stretch" style="background-clip: content-box;">
+                                        Account No.
+                                        <table class="table table-sm table-bordered">
+                                            <tr>
+                                                <td></td>
+                                                <td></td>
+                                                <td></td>
+                                                <td></td>
+                                                <td></td>
+                                                <td></td>
+                                                <td></td>
+                                                <td></td>
+                                                <td></td>
+                                                <td></td>
+                                            </tr>
+                                        </table>
+                                    </div>
+                                    <div class="col-6 text-center px-2 bg-dark d-flex align-items-center justify-content-center" style="background-clip: content-box;">
+                                        <h4 class="py-0">RECEIPT OF FEES</h4>
+                                    </div>
+                                    <div class="col-3 text-center bg-secondary align-self-stretch d-flex align-items-center justify-content-center" style="background-clip: content-box;">
+                                        <h6 class="py-0">Office Copy</h6>
+                                    </div>
+                                </div>
+                                <!--End Heading-->
+                                <div class="row mb-4">
+                                    <div class="col-8">
+                                        <table class="table table-bordered custom-border-1">
+                                            <tbody>
+                                                <tr>
+                                                    <th width="30%">Student ID:</th>
+                                                    <td>
+                                                        <t t-esc="o.student_id.id_number"/>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <div class="col-4">
+                                        <table class="table table-bordered custom-border-1">
+                                            <tbody>
+                                                <tr>
+                                                    <th width="20%">Date:</th>
+                                                    <td>
+                                                        <t t-esc="o.date"/>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                                <div class="row mb-4">
+                                    <div class="col-12">
+                                        <table class="table table-bordered custom-border-1">
+                                            <tbody>
+                                                <tr>
+                                                    <td>
+                                                        <span>
+                                                            <strong>Student Name:</strong>
+                                                            <t t-esc="o.student_id.name"/>
+                                                        </span>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                                <div class="row mb-4">
+                                    <div class="col-12">
+                                        <table class="table table-sm table-striped table-bordered custom-border-2">
+                                            <thead>
+                                                <tr>
+                                                    <th class="text-center" width="8%">Sl.#</th>
+                                                    <th width="75%">Description</th>
+                                                    <th class="text-center" width="17%">Taka</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <t t-set="sl" t-value="0"/>
+                                                <t t-foreach="o.line_ids" t-as="f">
+                                                    <t t-set="sl" t-value="sl+1"/>
+                                                    <tr>
+                                                        <td class="text-center">
+                                                            <t t-esc="sl"/>
+                                                        </td>
+                                                        <td>
+                                                            <t t-esc="f.name"/>
+                                                        </td>
+                                                        <td class="text-center">
+                                                            <t t-esc="f.amount"/>
+                                                        </td>
+                                                    </tr>
+                                                </t>
+                                            </tbody>
+                                            <tfoot>
+                                                <th></th>
+                                                <th class="text-right">Total</th>
+                                                <th class="text-center">
+                                                    <t t-esc="o.total"/>
+                                                </th>
+                                            </tfoot>
+                                        </table>
+                                    </div>
+                                </div>
+                                <div class="row my-2 pb-2">
+                                    <div class="col-12">
+                                        <span>
+                                            <strong>Received Taka (In Words):</strong>
+                                            <u t-esc="o.amount_in_text()"/>
+                                            <strong>Only</strong>
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="row my-2">
+                                    <div class="col-8 text-right py-2">
+                                        <span>Batch/Tracer #</span>
+                                    </div>
+                                    <div class="col-4">
+                                        <table class="table table-bordered custom-border-1">
+                                            <tbody>
+                                                <tr>
+                                                    <td class="py-2">
+                                                        <strong>A</strong>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                                <div class="row pt-5 mt-5 d-flex align-items-end">
+                                    <div class="col-6">
+                                        <span style="border-top:2px solid black;">Depositor's Signature</span>
+                                        <br/>
+                                        <span>Mobile No:</span>
+                                    </div>
+                                    <div class="col-6 text-right">
+                                        <span style="border-top:2px solid black;">Signature and seal of authority</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

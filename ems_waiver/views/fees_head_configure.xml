@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_op_fees_head_waiver_inherit" model="ir.ui.view">
+        <field name="name">student.fees.structure.line.inherit</field>
+        <field name="model">student.fees.structure.line</field>
+        <field name="inherit_id" ref="ems.view_student_fees_structure_line_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='code']" position="after">
+                <field name="is_eligible_for_waiver"/>
+            </xpath>
+            <field name="is_eligible_for_waiver" position="after">
+                <field name="waiver_ems_id" attrs="{'invisible': [('is_eligible_for_waiver', '=', False)]}"/>
+            </field>
+        </field>
+    </record>
+</odoo>

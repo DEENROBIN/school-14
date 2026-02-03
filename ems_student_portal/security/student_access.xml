@@ -1,0 +1,54 @@
+<odoo>
+
+
+    <record id="student_portal_access" model="ir.rule">
+        <field name="name">Student Portal Access</field>
+        <field name="model_id" ref="ems.model_op_student"/>
+        <field name="domain_force">[('user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('base.group_portal'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+
+    <record id="rule_portal_invoice_access" model="ir.rule">
+        <field name="name">Portal Invoice Access</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="domain_force">[('partner_id', 'child_of', user.partner_id.id)]</field>
+        <field name="groups" eval="[(4, ref('base.group_portal'))]"/>
+    </record>
+
+    <!-- Let portal users read only their own assignment lines -->
+    <record id="wsm_assignment_line_portal_rule" model="ir.rule">
+        <field name="name">WSM Assignment Line - Portal</field>
+        <field name="model_id" ref="wsm_assignment.model_wsm_assignment_line"/>
+        <field name="groups" eval="[(4, ref('base.group_portal'))]"/>
+        <field name="domain_force">[('student_id.user_id', '=', user.id)]</field>
+    </record>
+
+    <!-- Optional: allow read access to parent assignment if it relates to the user -->
+    <record id="wsm_assignment_portal_rule" model="ir.rule">
+        <field name="name">WSM Assignment - Portal Link</field>
+        <field name="model_id" ref="wsm_assignment.model_wsm_assignment"/>
+        <field name="groups" eval="[(4, ref('base.group_portal'))]"/>
+        <field name="domain_force">[('student_assignment_ids.student_id.user_id', '=', user.id)]</field>
+    </record>
+
+
+    <!--    <record id="rule_student_portal" model="ir.rule">-->
+    <!--        <field name="name">Student Portal Access</field>-->
+    <!--        <field name="model_id" ref="custom_portal.model_op_student"/>-->
+    <!--        <field name="domain_force">[('user_id', '=', user.id)]</field>-->
+    <!--        <field name="groups" eval="[(4, ref('base.group_portal'))]"/>-->
+    <!--    </record>-->
+
+    <!--    <record id="rule_invoice_portal" model="ir.rule">-->
+    <!--        <field name="name">Invoice Portal Access</field>-->
+    <!--        <field name="model_id" ref="account.model_account_move"/>-->
+    <!--        <field name="domain_force">[('partner_id', '=', user.partner_id.id)]</field>-->
+    <!--        <field name="groups" eval="[(4, ref('base.group_portal'))]"/>-->
+    <!--    </record>-->
+
+</odoo>

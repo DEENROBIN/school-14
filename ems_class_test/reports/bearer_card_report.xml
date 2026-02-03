@@ -1,0 +1,281 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- FRONT SIDE -->
+    <template id="report_bearer_card_front_body">
+        <div style="width:100%; padding:10px;">
+
+            <div style="
+            border:1px solid #ccc;
+            padding:20px 30px;
+            width:95%;
+            margin:auto;
+            font-family:'Arial';
+            font-size:14px;
+            page-break-inside: avoid;
+        ">
+
+                <!-- HEADER -->
+                <table style="width:100%; border-collapse:collapse;">
+                    <tr>
+
+                        <!-- LOGO -->
+                        <td style="width:30%; vertical-align:middle;">
+                            <img t-if="user.company_id.logo"
+                                 t-att-src="'/web/image/res.company/%s/logo' % user.company_id.id"
+                                 style="max-height:80px; max-width:100%; object-fit:contain;"/>
+                        </td>
+
+                        <!-- TITLE -->
+                        <td style="width:40%; text-align:center; vertical-align:middle;">
+                            <div style="font-size:22px; font-weight:bold;">
+                                GUARDIAN/ BEARER CARD
+                            </div>
+                        </td>
+
+                        <!-- Empty -->
+                        <td style="width:30%;"></td>
+                    </tr>
+                </table>
+
+                <br/>
+
+                <!-- STUDENT DETAILS + PHOTO ON RIGHT -->
+                <table style="width:100%; border-collapse:collapse; font-size:15px;">
+                    <tr>
+
+                        <!-- LEFT SIDE TEXT -->
+                        <td style="width:65%; vertical-align:top; padding-right:20px;">
+
+                            <strong>Student's Name</strong>
+                            .................................................................
+                            <br/>
+                            <br/>
+
+                            <strong>ID No</strong>
+                            ....................................................................................
+                            <br/>
+                            <br/>
+
+                            <strong>Class</strong>
+                            .....................................................................................
+                            <br/>
+                            <br/>
+
+                            <strong>Session</strong>
+                            .....................................................
+                            <strong style="margin-left:25px;">Branch</strong>
+                            .....................................................
+
+                        </td>
+
+                        <!-- RIGHT SIDE PHOTO -->
+                        <td style="width:35%; text-align:center; vertical-align:top;">
+                            <div style="
+                            width:160px;
+                            height:165px;
+                            border:1px dashed #444;
+                            display:inline-block;
+                            text-align:center;
+                            font-size:13px;
+                            padding-top:55px;
+                        ">
+                                Student's photograph
+                                <br/>
+                                please attach with glue
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+
+                <!-- BOTTOM CONTACT INFORMATION -->
+                <div style="margin-top:40px; font-size:12px;">
+
+                    <b>DIS-EM-Dhanmondi :</b>
+                    House # 11, Road # 14, Dhanmondi, Dhaka. Phone : 9135499, 9135455,
+                    Cell : 01713493224, 01713493226, E-mail: info@dis.edu.bd
+                    <br/>
+                    <br/>
+
+                    <b>DIS-EM-Uttara :</b>
+                    Rupayan City, Adjacent to Sector 12, Khalpar, Uttara, Dhaka-1230.
+                    Phone: 55086608, 8931869, Cell: 01847027534, 01713493292
+                    <br/>
+                    <br/>
+
+                    <b>DIS-EV-Dhanmondi :</b>
+                    House #9 (Old 374), Road # 14 (old 29), Dhanmondi R/A, Dhaka.
+                    Tel: 9136467, 9136468, Cell: 01847334774, 01713493148
+
+                </div>
+
+                <!-- PRINCIPAL SIGNATURE -->
+                <div style="margin-top:30px; text-align:right; font-size:14px;">
+                    ___________________________
+                    <br/>
+                    Principal
+                </div>
+
+                <!-- NAVIGATION COLOR BAR -->
+                <div style="
+                width:100%;
+                height:25px;
+                margin-top:20px;
+                background: linear-gradient(to right, #0054A6 40%, #8CC63F 80%);
+            "></div>
+
+                <!-- WEBSITE -->
+                <div style="text-align:right; font-size:14px; margin-top:5px;">
+                    <b>
+                        <a href="http://www.dis.edu.bd" style="text-decoration:none; color:#0054A6;">www.dis.edu.bd</a>
+                    </b>
+                </div>
+
+            </div>
+
+        </div>
+    </template>
+
+
+    <!-- BACK SIDE -->
+    <template id="report_bearer_card_back_body">
+        <div style="width:100%; padding:10px; page-break-before: always;">
+
+            <div style="
+                border:2px solid #1A73E8;
+                border-radius:8px;
+                padding:25px 35px;
+                width:95%;
+                margin:auto;
+                font-family:'Arial';
+                font-size:14px;
+                page-break-inside: avoid;
+            ">
+
+                <h3 style="text-align:center; margin:0 0 25px 0;">
+                    Photographs of the authorized person
+                </h3>
+
+                <!-- Photo Boxes -->
+                <table style="width:100%; text-align:center;">
+                    <tr>
+                        <td>
+                            <div style="
+                                width:130px;
+                                height:150px;
+                                border:1px dashed #444;
+                                display:inline-block;
+                                text-align:center;
+                                padding-top:45px;
+                            ">
+                                Parent's/Guardian's photograph<br/>please attach with glue
+                            </div>
+                        </td>
+
+                        <td>
+                            <div style="
+                                width:130px;
+                                height:150px;
+                                border:1px dashed #444;
+                                display:inline-block;
+                                text-align:center;
+                                padding-top:45px;
+                            ">
+                                Any other authorized person's<br/>photograph<br/>attach with glue
+                            </div>
+                        </td>
+
+                        <td>
+                            <div style="
+                                width:130px;
+                                height:150px;
+                                border:1px dashed #444;
+                                display:inline-block;
+                                text-align:center;
+                                padding-top:45px;
+                            ">
+                                Any other authorized person's<br/>photograph<br/>attach with glue
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+
+                <!-- Guardian Info -->
+                <table style="width:100%; margin-top:30px;">
+                    <tr>
+                        <td style="width:55%;">
+                            <strong>Guardian's Name</strong>
+                            .........................................................
+                            <br/>
+                            <br/>
+
+                            <strong>Address</strong>
+                            <br/>
+                            ......................................................................................
+                            <br/>
+                            ......................................................................................
+                            <br/>
+                            <br/>
+
+                            <strong>Phone</strong>
+                            ...................................................................
+                        </td>
+
+                        <td style="width:45%; vertical-align:top;">
+                            <strong>1. Name</strong>
+                            .........................................................
+                            <br/>
+                            <strong>Relation</strong>
+                            .................................................
+                            <br/>
+                            <br/>
+
+                            <strong>2. Name</strong>
+                            .........................................................
+                            <br/>
+                            <strong>Relation</strong>
+                            .................................................
+                        </td>
+                    </tr>
+                </table>
+
+                <div style="margin-top:25px; font-size:12px;">
+                    <i>Note: Any person whose name and photo is not on this card will not be allowed to collect the
+                        child.
+                    </i>
+                </div>
+
+                <div style="margin-top:30px; text-align:right; font-size:14px;">
+                    _______________________________
+                    <br/>
+                    Parent's Signature
+                </div>
+
+            </div>
+        </div>
+    </template>
+
+    <!-- WRAPPER TEMPLATE -->
+    <template id="report_bearer_card">
+        <t t-call="web.basic_layout">
+            <div class="page">
+                <t t-call="ems_class_test.report_bearer_card_front_body"/>
+            </div>
+            <div class="page">
+                <t t-call="ems_class_test.report_bearer_card_back_body"/>
+            </div>
+        </t>
+    </template>
+
+    <!-- REPORT ACTION -->
+    <report
+            id="action_report_bearer_card"
+            model="student.admit.card"
+            string="Bearer Card"
+            name="ems_class_test.report_bearer_card"
+            file="ems_class_test.report_bearer_card"
+            report_type="qweb-pdf"
+            print_report_name="'Bearer_Card'"
+    />
+
+</odoo>

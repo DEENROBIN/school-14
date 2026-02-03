@@ -1,0 +1,35 @@
+<odoo>
+    <data>
+
+        <record model="ir.ui.view" id="view_ems_waiver_tree">
+            <field name="name">waiver.ems.tree</field>
+            <field name="model">waiver.ems</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="name"/>
+                    <field name="percentage"/>
+                    <field name="amount"/>
+                </tree>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="view_ems_waiver_form">
+            <field name="name">waiver.ems.form</field>
+            <field name="model">waiver.ems</field>
+            <field name="arch" type="xml">
+                <form string="Waiver">
+                    <sheet>
+                        <group string="Student Information" col="4" colspan="4">
+                            <field name="name"/>
+                            <field name="type"/>
+                            <field name="percentage"/>
+                            <field name="amount"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+    </data>
+</odoo>
+

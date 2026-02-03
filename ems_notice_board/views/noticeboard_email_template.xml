@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="email_template_op_notice_board" model="mail.template">
+            <field name="name">Notice Board Notification</field>
+            <field name="model_id" ref="model_op_notice"/>
+            <field name="subject">${object.subject}</field>
+            <field name="body_html">
+                <![CDATA[
+                    ${object.description_id | safe}
+                    <p>Regards,<br/>${object.env.user.company_id.name}</p>
+                    <p><a href="/web/content/op.notice/${object.id}/attachment">${object.attachment}</a></p>
+                ]]>
+            </field>
+        </record>
+    </data>
+</odoo>
+
+
+
+        <!--<odoo>-->
+        <!--    <data>-->
+        <!--        <record id="email_template_op_notice_board" model="mail.template">-->
+        <!--            <field name="name">Notice Board Notification</field>-->
+        <!--            <field name="model_id" ref="model_op_notice_board"/>-->
+        <!--            <field name="subject">${object.pre_header}</field>-->
+        <!--            <field name="body_html">-->
+        <!--                <![CDATA[-->
+        <!--                <style>-->
+        <!--                    .title {-->
+        <!--                        font-weight: bold;-->
+        <!--                    }-->
+        <!--                </style>-->
+        <!--                <p class="title">${object.pre_header}</p>-->
+        <!--                <p>${object.description}</p>-->
+        <!--                <p>Regards,<br/>${object.env.user.company_id.name}</p>-->
+        <!--                ]]>-->
+
+        <!--            </field>-->
+        <!--        </record>-->
+        <!--    </data>-->
+        <!--</odoo>-->
+

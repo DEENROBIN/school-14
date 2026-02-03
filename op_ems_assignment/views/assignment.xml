@@ -1,0 +1,31 @@
+<odoo>
+    <record id="view_op_assignment_form_inherit" model="ir.ui.view">
+        <field name="name">op.assignment.form.inherit</field>
+        <field name="model">op.assignment</field>
+        <field name="priority" eval="8"/>
+        <field name="inherit_id" ref="openeducat_assignment.view_op_assignment_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='course_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='batch_id']" position="attributes">
+                 <attribute name="invisible">1</attribute>
+<!--                <attribute name="string">Division</attribute>-->
+            </xpath>
+            <xpath expr="//field[@name='faculty_id']" position="attributes">
+                <attribute name="string">Teacher</attribute>
+            </xpath>
+             <field name="subject_id" position="before">
+                <field name="class_id"/>
+            </field>
+             <xpath expr="//field[@name='allocation_ids']" position="replace">
+                <field name="allocation_ids"
+                                       domain="[('class_id','=',class_id)]"
+                                       colspan="4" nolabel="1">
+            </field>
+            </xpath>
+        </field>
+    </record>
+</odoo>
+
+

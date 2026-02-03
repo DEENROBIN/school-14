@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+
+        <!--Wizard Form-->
+        <record id="generate_attendance_report_form_wizard" model="ir.ui.view">
+            <field name="name">wizard.generate.attendance.report.form</field>
+            <field name="model">op.generate.attendance.report.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Generate Student Attendance Report">
+                    <group col="4">
+                        <field name="faculty_id"/>
+                        <field name="course_id"/>
+                        <field name="batch_id"/>
+                        <field name="start_date"/>
+                        <field name="end_date"/>
+                    </group>
+                    <footer>
+<!--                        Put a print-report button here-->
+                        <button name="print_report" type="object" string="Print" class="oe_highlight"/>
+                        <button string="Cancel" special="cancel" class="btn btn-secondary"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <!--Wizard Action-->
+        <record model="ir.actions.act_window" id="generate_attendance_report_action_wizard">
+            <field name="name">Generate Attendance Report</field>
+            <field name="res_model">op.generate.attendance.report.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+
+    </data>
+</odoo>

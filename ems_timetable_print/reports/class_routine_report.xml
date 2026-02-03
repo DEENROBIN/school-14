@@ -1,0 +1,127 @@
+<!--<odoo>-->
+<!--    <data>-->
+<!--        <template id="class_routine_template">-->
+<!--            <t t-call="web.html_container">-->
+<!--                <t t-call="web.basic_layout">-->
+<!--                    <div class="page">-->
+<!--                        <div class="row">-->
+<!--                            <div class="col-xs-12">-->
+<!--                                <h2>Session Report</h2>-->
+<!--                                <p>Faculty:-->
+<!--                                    <span t-esc="data['faculty_id']"/>-->
+<!--                                </p>-->
+<!--                                <p>Class:-->
+<!--                                    &lt;!&ndash;                                 <span t-field="doc.class_id.name"/>&ndash;&gt;-->
+<!--                                </p>-->
+<!--                                <p>From Date:-->
+<!--                                    <span t-esc="data['start_date']"/>-->
+<!--                                </p>-->
+<!--                                <p>To Date:-->
+<!--                                    <span t-esc="data['end_date']"/>-->
+<!--                                </p>-->
+<!--                            </div>-->
+<!--                        </div>-->
+<!--                        <table class="table table-striped">-->
+<!--                            <thead>-->
+<!--                                <tr>-->
+<!--                                    <th>Timing Id</th>-->
+<!--                                    <th>Subject Name</th>-->
+<!--                                    <th>Class Name</th>-->
+<!--                                    <th>Start Time</th>-->
+<!--                                    <th>End Time</th>-->
+<!--                                </tr>-->
+<!--                            </thead>-->
+<!--                            <tbody>-->
+
+<!--                                <t t-foreach="report_lines" t-as="invoice_line_item">-->
+<!--                                    <t t-set="schedules"-->
+<!--                                       t-value="request.env['op.faculty'].search([('name','=',data['faculty_id'])])"/>-->
+<!--                                    <t t-foreach="schedules" t-as="schedule">-->
+<!--                                        <t t-if="schedule.name == invoice_line_item['faculty_id']">-->
+<!--                                            <td>-->
+<!--                                                <t t-esc="invoice_line_item['timing_id']"/>-->
+<!--                                            </td>-->
+<!--                                            <td>-->
+<!--                                                <t t-esc="invoice_line_item['subject_id']"/>-->
+<!--                                            </td>-->
+<!--                                            <td>-->
+<!--                                                <t t-esc="invoice_line_item['class_id']"/>-->
+<!--                                            </td>-->
+<!--                                            <td>-->
+<!--                                                <t t-esc="invoice_line_item['start_datetime']"/>-->
+<!--                                            </td>-->
+<!--                                            <td>-->
+<!--                                                <t t-esc="invoice_line_item['end_datetime']"/>-->
+<!--                                            </td>-->
+<!--                                        </t>-->
+<!--                                    </t>-->
+<!--                                </t>-->
+<!--                            </tbody>-->
+<!--                        </table>-->
+<!--                    </div>-->
+<!--                </t>-->
+<!--            </t>-->
+<!--        </template>-->
+<!--    </data>-->
+<!--</odoo>-->
+<odoo>
+    <data>
+        <template id="class_routine_template">
+            <t t-call="web.html_container">
+                <t t-call="web.basic_layout">
+                    <div class="page">
+                        <div class="row">
+                            <div class="col-xs-12">
+                                <h2>Session Report</h2>
+                                <p>Faculty:
+                                    <span t-esc="data['faculty_id']"/>
+                                </p>
+                                <p>Class:
+                                    <span t-esc="data['class_id']"/>
+                                </p>
+                                <p>From Date:
+                                    <span t-esc="data['start_date']"/>
+                                </p>
+                                <p>To Date:
+                                    <span t-esc="data['end_date']"/>
+                                </p>
+                            </div>
+                        </div>
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Timing Id</th>
+                                    <th>Subject Name</th>
+                                    <th>Class Name</th>
+                                    <th>Start Time</th>
+                                    <th>End Time</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="report_lines" t-as="invoice_line_item">
+                                    <tr>
+                                        <td>
+                                            <t t-esc="invoice_line_item['timing_id']"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="invoice_line_item['subject_id']"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="invoice_line_item['class_id']"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="invoice_line_item['start_datetime']"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="invoice_line_item['end_datetime']"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </template>
+    </data>
+</odoo>

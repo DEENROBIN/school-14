@@ -1,0 +1,15 @@
+<odoo>
+    <data>
+        <menuitem id="menu_ems_assessment"
+                  name="Assessments"
+                  sequence="30"
+                  parent="openeducat_core.menu_op_school_config_subject"
+                  action="action_ems_assessment"/>
+
+        <menuitem id="menu_ems_assessment_result"
+                  name="Assessments Results"
+                  sequence="40"
+                  parent="openeducat_core.menu_op_school_config_subject"
+                  action="action_ems_assessment_result"/>
+    </data>
+</odoo>

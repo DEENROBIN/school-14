@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<template id="attendance_sheet_report_template">
+    <t t-call="web.html_container">
+        <t t-foreach="docs" t-as="doc">
+            <t t-call="web.internal_layout">
+                <div class="page">
+<!--                    <h1>Book Rent for <t t-esc="doc.name"/></h1>-->
+<!--                    <h1>Student Attendance Percentage <t t-esc="doc.faculty_id"/></h1>-->
+                    <h1>Student Attendance Percentage</h1>
+                    <table class="table table-condensed">
+                        <thead>
+                            <tr>
+                                <th>Batch</th>
+                                <th>Course</th>
+                                <th>Session</th>
+                                <th>Attendance</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+<!--                            <tr t-foreach="doc.register_id" t-as="register" >-->
+<!--                                <td><t t-esc="register.batch_id.name" /></td>-->
+<!--                                <td><t t-esc="register.course_id.name" /></td>-->
+<!--                                <td><t t-esc="register.session_id.name" /></td>-->
+<!--                                <td><t t-esc="register.percentage" /></td>-->
+<!--                            </tr>-->
+                        </tbody>
+                    </table>
+                </div>
+            </t>
+        </t>
+    </t>
+</template>
+</odoo>

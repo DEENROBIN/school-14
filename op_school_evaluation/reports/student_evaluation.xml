@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="student_evaluation_card">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.basic_layout">
+                    <div class="page">
+                        <div class="oe_structure"/>
+
+                        <!-- ================= HEADER ================= -->
+                        <div class="row" style="margin-bottom: 15px;">
+                            <div class="col-12" style="text-align: center;">
+                                <img src="/op_school_evaluation/static/image/school.png"
+                                     style="width: 120px; height: auto; display: block; margin: 0 auto 8px auto;"/>
+
+                                <div style="display: inline-block; text-align: center;">
+                                    <h2 style="font-size: 26px; font-weight: 700; margin: 0;">
+                                        Daffodil International School
+                                    </h2>
+
+                                    <h3 style="font-size: 16px; font-weight: bold; margin: 0;">
+                                        Session:
+                                        <t t-esc="doc.academic_year_id.name"/>
+                                    </h3>
+
+                                    <h3 style="font-size: 18px; font-weight: 600; margin: 4px 0;">
+                                        <t t-esc="doc.exam_name"/>
+                                    </h3>
+
+                                    <h3 style="font-size: 16px; font-weight: bold; margin: 0;">
+                                        Grade:
+                                        <t t-esc="doc.class_id.display_name"/>
+                                    </h3>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ================= STUDENT INFO ================= -->
+                        <div class="row" style="margin-bottom: 10px;">
+                            <div class="col-12">
+                                <table width="100%" style="font-size: 16px;">
+                                    <tr>
+                                        <td>
+                                            <strong>Name of the Student:</strong>
+                                            <t t-esc="doc.student_id.first_name"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <strong>Teacher’s Name:</strong>
+                                            <t t-esc="doc.teacher_id.name"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <strong>Date:</strong>
+                                            <span t-field="doc.date" t-options='{"format": "dd.MM.yy"}'/>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- ================= REMARKS + ATTENDANCE ================= -->
+                        <div style="margin: 20px auto; width: 70%;">
+
+                            <table class="table table-bordered text-center"
+                                   style="font-size: 16px; border: 2px solid black;">
+                                <thead style="background-color: #e6f0ff;">
+                                    <tr>
+                                        <th>Remarks</th>
+                                        <th>Abbreviation</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Exceeds Expectations</td>
+                                        <td>EE</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Meet Expectations</td>
+                                        <td>ME</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Working Towards Expectations</td>
+                                        <td>WTE</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <br/>
+
+                            <table style="width: 100%; border: 2px solid black; font-size: 16px;">
+                                <tr>
+                                    <td style="padding: 10px;">
+                                        <strong>Attendance:</strong>
+                                        <br/>
+                                        <t t-if="doc.attendance">
+                                            <t t-raw="doc.attendance.replace('\n', '&lt;br/&gt;')"/>
+                                        </t>
+                                        <t t-if="not doc.attendance">
+                                            <em>No attendance record provided.</em>
+                                        </t>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+
+                        <!-- ================= EVALUATION TABLE ================= -->
+
+                        <!-- SORTED LINES (BY TEMPLATE SEQUENCE) -->
+
+
+                        <!-- ================= EVALUATION TABLE ================= -->
+
+                        <t t-set="eval_data" t-value="get_eval_data(doc)"/>
+                        <t t-set="categories" t-value="eval_data['categories']"/>
+                        <t t-set="category_map" t-value="eval_data['category_map']"/>
+
+                        <div style="margin-left: 40px; margin-top: 20px; width: 90%;">
+                            <table class="table table-bordered" style="font-size: 16px; width:100%;">
+
+                                <t t-set="cat_index" t-value="1"/>
+
+                                <t t-foreach="categories" t-as="category">
+
+                                    <!-- CATEGORY HEADER -->
+                                    <tr style="background-color:#f2f2f2;">
+                                        <td colspan="2"
+                                            style="font-weight:bold; font-size:18px; border:1px solid black;">
+                                            <t t-esc="cat_index"/>.
+                                            <t t-esc="category.category_name"/>
+                                        </td>
+                                    </tr>
+
+                                    <t t-set="cat_index" t-value="cat_index + 1"/>
+
+                                    <!-- SUBCATEGORIES -->
+                                    <t t-foreach="category_map[category].items()" t-as="sub_block">
+                                        <t t-set="subcategory" t-value="sub_block[0]"/>
+                                        <t t-set="lines" t-value="sub_block[1]"/>
+
+                                        <!-- SUBCATEGORY HEADER -->
+                                        <tr>
+                                            <td colspan="2"
+                                                style="font-weight:bold; padding-left:15px;">
+                                                <t t-if="subcategory">
+                                                    <t t-esc="subcategory.name"/>
+                                                </t>
+                                            </td>
+                                        </tr>
+
+                                        <!-- QUESTIONS -->
+                                        <t t-foreach="lines" t-as="line">
+                                            <tr>
+                                                <td style="padding-left:30px;">
+                                                    <t t-esc="line.stu_eval_id.desc"/>
+                                                </td>
+                                                <td style="text-align:center;">
+                                                    <t t-esc="line.rating"/>
+                                                </td>
+                                            </tr>
+                                        </t>
+
+                                    </t>
+
+                                </t>
+
+                            </table>
+                        </div>
+
+
+                        <!-- ================= COMMENTS ================= -->
+                        <div style="margin-left: 40px; margin-top: 20px; width: 90%;">
+                            <table style="width: 100%; border: 1px solid black; font-size: 16px;">
+                                <tr>
+                                    <td style="padding: 10px;">
+                                        <strong>Overall Comment:</strong>
+                                        <br/>
+                                        <t t-if="doc.teacher_comment">
+                                            <t t-raw="doc.teacher_comment.replace('\n', '&lt;br/&gt;')"/>
+                                        </t>
+                                        <t t-if="not doc.teacher_comment">
+                                            <em>No teacher comment provided.</em>
+                                        </t>
+                                    </td>
+                                </tr>
+                            </table>
+
+                            <br/>
+
+                            <table width="100%" style="font-size: 16px;">
+                                <tr>
+                                    <td>Class teacher’s signature: ____________________</td>
+                                    <td>Parent’s signature: ____________________</td>
+                                </tr>
+                            </table>
+                        </div>
+
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <report
+            id="action_student_evaluation_report"
+            model="school.evaluation"
+            string="Student Evaluation"
+            report_type="qweb-html"
+            name="op_school_evaluation.student_evaluation_card"
+            file="op_school_evaluation.student_evaluation_card"
+    />
+
+    <!-- ================= PAPER FORMAT ================= -->
+    <record id="paperformat_portrait_custom" model="report.paperformat">
+        <field name="name">Evaluation A4</field>
+        <field name="default" eval="True"/>
+        <field name="format">A4</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">10</field>
+        <field name="margin_bottom">13</field>
+        <field name="margin_left">5</field>
+        <field name="margin_right">5</field>
+        <field name="dpi">90</field>
+    </record>
+</odoo>

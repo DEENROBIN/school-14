@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_hr_applicant_form_inherit" model="ir.ui.view">
+        <field name="name">hr.applicant.form.inherit.create.teacher</field>
+        <field name="model">hr.applicant</field>
+        <field name="inherit_id" ref="hr_recruitment.hr_applicant_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_create_employee']" position="replace">
+                <button name="create_employee_with_popup" type="object" class="btn-primary" string="Create Employee"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

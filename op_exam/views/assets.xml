@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="assets_backend" inherit_id="web.assets_backend" name="Exam Result Toolbar Button">
+        <xpath expr="." position="inside">
+            <script type="text/javascript" src="/op_exam/static/src/js/exam_result_buttons.js"/>
+        </xpath>
+    </template>
+</odoo>

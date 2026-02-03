@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+
+
+    <record id="rule_student_only_my_classes_or_subjects" model="ir.rule">
+        <field name="name">Students: Profile access rule</field>
+        <field name="model_id" ref="openeducat_core.model_op_student"/>
+        <field name="domain_force">[('allowed_for_user', '=', True)]</field>
+    </record>
+
+    <!-- its working for class teacher and subject teacher-->
+
+    <!--    <record id="rule_student_only_my_classes" model="ir.rule">-->
+    <!--        <field name="name">Students: only my classes</field>-->
+    <!--        <field name="model_id" ref="openeducat_core.model_op_student"/>-->
+    <!--        <field name="domain_force">-->
+    <!--            ['|',-->
+    <!--            ('class_id.teacher_user_id', '=', user.id),-->
+    <!--            ('class_id.subject_teacher_line_ids.faculty_id.user_id', '=', user.id)-->
+    <!--            ]-->
+    <!--        </field>-->
+    <!--    </record>-->
+
+</odoo>

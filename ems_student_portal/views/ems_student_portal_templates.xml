@@ -1,0 +1,2250 @@
+<odoo>
+    <template id="student_portal_nav" name="Student Portal Sidebar">
+        <t t-set="path" t-value="path or request.httprequest.path or ''"/>
+
+        <aside id="sp-sidebar" class="sp-sidebar">
+
+            <!-- Student Info -->
+            <t t-if="student and student.partner_id">
+                <t t-set="partner" t-value="student.partner_id.sudo()"/>
+
+                <div class="sp-student-card">
+                    <div class="d-flex align-items-center" style="gap:12px;">
+
+                        <t t-set="has_image" t-value="bool(partner.image_1920)"/>
+
+                        <div class="sp-avatar">
+                            <t t-if="has_image">
+                                <img t-att-src="'/web/image?model=res.partner&amp;id=%s&amp;field=image_1920' % partner.id"
+                                     class="sp-avatar-img"
+                                     alt="student"/>
+                            </t>
+                            <t t-else="">
+                                <i class="fa fa-user-circle sp-avatar-icon"></i>
+                            </t>
+                        </div>
+
+                        <div class="sp-name fw-semibold">
+                            <t t-esc="student.name"/>
+                        </div>
+
+                    </div>
+                </div>
+            </t>
+
+
+            <!-- Navigation -->
+            <nav class="sp-nav">
+
+                <a t-attf-class="sp-link #{'active' if path == '/student/portal' else ''}"
+                   href="/student/portal">
+                    <i class="fa fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+
+                <a t-attf-class="sp-link #{'active' if path.startswith('/student/notifications') else ''}"
+                   href="/student/notifications">
+                    <i class="fa fa-bell"></i>
+                    <span>Notifications</span>
+
+                    <!-- 🔴 GLOBAL BADGE -->
+                    <span id="student_notification_badge"
+                          class="badge bg-danger ms-2 d-none">
+                        0
+                    </span>
+                </a>
+
+
+                <a t-attf-class="sp-link #{'active' if path.startswith('/student/materials') else ''}"
+                   href="/student/materials">
+                    <i class="fa fa-folder-open"></i>
+                    <span>Class Materials</span>
+                </a>
+
+                <a t-attf-class="sp-link #{'active' if path.startswith('/student/timetable') else ''}"
+                   href="/student/timetable">
+                    <i class="fa fa-calendar"></i>
+                    <span>Routine</span>
+                </a>
+
+                <a t-attf-class="sp-link #{'active' if path.startswith('/student/assignments') else ''}"
+                   href="/student/assignments">
+                    <i class="fa fa-book"></i>
+                    <span>Assignments</span>
+                </a>
+
+                <a t-attf-class="sp-link #{'active' if path.startswith('/student/pre-evaluations') else ''}"
+                   href="/student/pre-evaluations">
+                    <i class="fa fa-clipboard"></i>
+                    <span>Assessments</span>
+                </a>
+
+
+                <a t-attf-class="sp-link #{'active' if path.startswith('/student/announcements') else ''}"
+                   href="/student/announcements">
+                    <i class="fa fa-bullhorn"></i>
+                    <span>Announcements</span>
+                </a>
+
+                <a t-attf-class="sp-link #{'active' if path.startswith('/student/events') else ''}"
+                   href="/student/events">
+                    <i class="fa fa-calendar-check-o"></i>
+                    <span>Events</span>
+                </a>
+
+                <a t-attf-class="sp-link #{'active' if path.startswith('/student/attendance') else ''}"
+                   href="/student/attendance">
+                    <i class="fa fa-check-square-o"></i>
+                    <span>Attendance</span>
+                </a>
+
+                <a t-attf-class="sp-link #{'active' if path.startswith('/student/leave') else ''}"
+                   href="/student/leave">
+                    <i class="fa fa-paper-plane-o"></i>
+                    <span>Apply Leave</span>
+                </a>
+
+            </nav>
+
+            <div class="mt-auto pt-3">
+                <a href="/web/session/logout" class="sp-link text-white">
+                    <i class="fa fa-sign-out"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+
+        </aside>
+    </template>
+
+
+    <!-- Assignment page-->
+    <template id="student_assignments_page" name="Student Assignments">
+        <t t-call="website.layout">
+            <t t-set="no_header" t-value="True"/>
+            <div class="sp-shell">
+                <!-- Mobile topbar -->
+                <div class="sp-topbar d-lg-none">
+                    <button id="sp-toggle" class="sp-hamburger">&#9776;</button>
+                    <div class="flex-grow-1 fw-bold">Student Portal</div>
+                </div>
+                <div id="sp-backdrop" class="sp-backdrop d-lg-none"></div>
+
+                <!-- Sidebar -->
+                <t t-call="ems_student_portal.student_portal_nav"/>
+
+                <!-- Main -->
+                <div class="sp-main">
+                    <div class="sp-main-inner">
+                        <h3 class="fw-bold mb-4">
+                            <i class="fa fa-tasks text-primary me-2"></i>Assignments
+                        </h3>
+
+                        <t t-if="grouped_assignments">
+                            <div class="row g-4">
+                                <t t-foreach="grouped_assignments.items()" t-as="grp" t-key="grp[0]">
+                                    <t t-set="subject_name" t-value="grp[0]"/>
+                                    <t t-set="assignments" t-value="grp[1]"/>
+                                    <t t-set="color" t-value="(subject_colors or {}).get(subject_name, '#007bff')"/>
+
+                                    <!-- Extract class and teacher -->
+                                    <t t-set="class_name"
+                                       t-value="assignments[0].student_id.class_id.name if assignments and assignments[0].student_id.class_id else '-'"/>
+                                    <t t-set="teacher_name"
+                                       t-value="assignments[0].teacher_id.name if assignments and assignments[0].teacher_id else '-'"/>
+
+                                    <!-- Card -->
+                                    <div class="col-sm-6 col-md-4 col-lg-3">
+                                        <a t-att-href="'/student/assignments/subject/' + subject_name.replace(' ', '_')"
+                                           class="card shadow-sm border-0 rounded-3 overflow-hidden text-decoration-none h-100"
+                                           style="cursor:pointer; transition:transform 0.2s;">
+                                            <!-- Header -->
+                                            <div t-att-style="'background-color:' + color + '; color:white; padding:15px;'">
+                                                <div class="fw-bold fs-6">
+                                                    <i class="fa fa-book me-2"></i>
+                                                    <t t-esc="subject_name"/>
+                                                </div>
+                                            </div>
+
+                                            <!-- Body -->
+                                            <div class="bg-white p-3 text-center">
+                                                <!--                                                <p class="mb-1 text-muted small">Class</p>-->
+                                                <!--                                                <h6 class="fw-bold text-dark mb-2" t-esc="class_name"/>-->
+                                                <p class="mb-1 text-muted small">Teacher</p>
+                                                <h6 class="fw-bold text-dark mb-3" t-esc="teacher_name"/>
+                                                <span class="badge bg-primary">
+                                                    <i class="fa fa-eye me-1"></i>View Assignments
+                                                </span>
+                                            </div>
+                                        </a>
+                                    </div>
+                                </t>
+                            </div>
+                        </t>
+                        <t t-else="">
+                            <div class="alert alert-info text-center">No assignments available.</div>
+                        </t>
+
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+    <!--assignment submit page-->
+    <template id="student_assignments_subject_page" name="Assignments by Subject">
+        <t t-call="website.layout">
+            <t t-set="no_header" t-value="True"/>
+            <div class="sp-shell">
+                <!-- Sidebar -->
+                <t t-call="ems_student_portal.student_portal_nav"/>
+
+                <!-- Main -->
+                <div class="sp-main">
+                    <div class="sp-main-inner">
+
+                        <!-- Back Button -->
+                        <a href="/student/assignments" class="btn btn-link mb-3">
+                            &#8592; Back
+                        </a>
+
+                        <!-- Title -->
+                        <div class="d-flex align-items-center mb-4">
+                            <div class="me-2 bg-primary d-flex align-items-center justify-content-center rounded"
+                                 style="width:32px;height:32px;">
+                                <i class="fa fa-book text-white"></i>
+                            </div>
+                            <h4 class="fw-bold mb-0">
+                                <t t-esc="subject_name"/>
+                                – Assignments
+                            </h4>
+                        </div>
+
+                        <!-- Table Section -->
+                        <t t-if="assignments">
+                            <div class="card shadow-sm border-0 rounded">
+                                <div class="card-body p-0">
+                                    <div class="table-responsive">
+                                        <table class="table table-hover mb-0 align-middle">
+                                            <thead class="table-light">
+                                                <tr>
+                                                    <th style="width:40%;">Title</th>
+                                                    <th style="width:20%;">Start</th>
+                                                    <th style="width:20%;">End</th>
+                                                    <th style="width:20%;">State</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <t t-foreach="assignments" t-as="l" t-key="l.id">
+                                                    <tr style="cursor:pointer;"
+                                                        t-attf-data-href="/student/assignments/{{ l.id }}">
+                                                        <td>
+                                                            <span class="fw-semibold text-dark">
+                                                                <t t-esc="(l.name or (l.wsm_assignment_id and l.wsm_assignment_id.name) or '-')"/>
+                                                            </span>
+                                                        </td>
+                                                        <td>
+                                                            <span class="text-muted small">
+                                                                <t t-esc="l.start_date or '-'"/>
+                                                            </span>
+                                                        </td>
+                                                        <td>
+                                                            <span class="text-muted small">
+                                                                <t t-esc="l.end_date or '-'"/>
+                                                            </span>
+                                                        </td>
+                                                        <td>
+                                                            <t t-set="state_label"
+                                                               t-value="{'draft':'Not Submitted','submit':'Submitted','evaluate':'Evaluated'}.get(l.state, l.state)"/>
+                                                            <t t-set="state_class"
+                                                               t-value="{'draft':'secondary','submit':'info','evaluate':'success'}.get(l.state, 'secondary')"/>
+                                                            <span t-attf-class="badge bg-{{ state_class }}">
+                                                                <t t-esc="state_label"/>
+                                                            </span>
+                                                        </td>
+                                                    </tr>
+                                                </t>
+
+                                                <!-- Empty Row -->
+                                                <t t-if="not assignments or len(assignments)==0">
+                                                    <tr>
+                                                        <td colspan="4" class="text-center text-muted py-4">
+                                                            No assignments found for this subject.
+                                                        </td>
+                                                    </tr>
+                                                </t>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+
+                        <t t-else="">
+                            <div class="alert alert-info text-center shadow-sm mt-4">
+                                No assignments for this subject.
+                            </div>
+                        </t>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Row click JS -->
+            <script type="text/javascript">
+                document.addEventListener('DOMContentLoaded', function () {
+                document.querySelectorAll('tr[data-href]').forEach(function (row) {
+                row.addEventListener('click', function (e) {
+                if (!e.target.closest('a,button,input,textarea,select,label')) {
+                window.location = row.getAttribute('data-href');
+                }
+                });
+                });
+                });
+            </script>
+
+            <!-- Style -->
+            <style>
+                .table-hover tbody tr:hover {
+                background-color: #f8f9fa !important;
+                }
+                .table th, .table td {
+                vertical-align: middle;
+                padding: 0.75rem 1rem;
+                }
+                .card {
+                border-radius: 0.75rem !important;
+                }
+            </style>
+        </t>
+    </template>
+
+
+    <!-- ===============================
+           Student Assignment (detail)
+     =============================== -->
+    <template id="student_assignment_detail_page" name="Student Assignment Detail">
+        <t t-call="website.layout">
+            <t t-set="no_header" t-value="True"/>
+            <div class="sp-shell">
+                <!-- Mobile topbar & backdrop -->
+                <div class="sp-topbar d-lg-none">
+                    <button id="sp-toggle" class="sp-hamburger" aria-label="Open Menu">&#9776;</button>
+                    <div class="flex-grow-1 fw-bold">Student Portal</div>
+                </div>
+                <div id="sp-backdrop" class="sp-backdrop d-lg-none"></div>
+
+                <!-- Sidebar -->
+                <t t-call="ems_student_portal.student_portal_nav"/>
+
+                <!-- Main -->
+                <div class="sp-main">
+                    <div class="sp-main-inner">
+
+                        <a href="/student/assignments" class="btn btn-link">&#8592; Back</a>
+                        <h2 class="mb-3">
+                            Assignments /
+                            <t t-esc="line.name"/>
+                        </h2>
+
+                        <div class="d-flex justify-content-end mb-2">
+                            <a class="btn btn-primary" href="#" data-toggle="modal" data-target="#submitModal"
+                               t-if="can_submit">
+                                Submit Assignment
+                            </a>
+                            <a class="btn btn-warning ml-2" href="#" data-toggle="modal" data-target="#submitModal"
+                               t-if="can_resubmit and not can_submit">
+                                Re-submit
+                            </a>
+                        </div>
+
+                        <!-- Scoped styles for this page -->
+                        <style>
+                            .kv {width:100%}
+                            .kv .row-kv {display:flex;gap:1rem;padding:.65rem 0;border-top:1px solid #eef1f4}
+                            .kv .row-kv:first-child{border-top:0}
+                            .kv .key{width:200px;flex:0 0 200px;color:#6b7280;font-weight:600}
+                            .kv .val{flex:1;min-width:0}
+                            .desc-box{background:#f8f9fa;border:1px solid #e9ecef;border-radius:.375rem;
+                            padding:.75rem;white-space:pre-wrap;word-break:break-word}
+                            .file-card{display:flex;align-items:center;border:1px solid #e9ecef;border-radius:.5rem;
+                            padding:.6rem .75rem;background:#fff;gap:.75rem}
+                            .file-thumb{width:48px;height:48px;border-radius:.375rem;background:#f3f4f6;
+                            display:flex;align-items:center;justify-content:center;overflow:hidden}
+                            .file-name{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+                            .file-meta{font-size:.8rem;color:#6b7280}
+                            .file-actions .btn{padding:.125rem .5rem;font-size:.75rem}
+                            .eval th{width:220px;white-space:nowrap;color:#6c757d;font-weight:600;vertical-align:top}
+                            .eval td{vertical-align:top}
+                            @media (max-width:576px){ .kv .key{width:130px;flex-basis:130px} }
+                        </style>
+
+                        <div class="row">
+                            <!-- LEFT -->
+                            <div class="col-12 col-lg-6">
+                                <div class="card">
+                                    <div class="card-header fw-bold">Student Assignment</div>
+                                    <div class="card-body">
+                                        <span class="badge badge-secondary"
+                                              t-esc="dict(draft='Not Submitted', submit='Submitted', evaluate='Evaluated').get(line.state, line.state)"/>
+                                        <div class="kv mt-2">
+                                            <div class="row-kv">
+                                                <div class="key">Assignment</div>
+                                                <div class="val">
+                                                    <t t-esc="line.name"/>
+                                                </div>
+                                            </div>
+                                            <div class="row-kv">
+                                                <div class="key">Teacher Name</div>
+                                                <div class="val">
+                                                    <t t-esc="line.teacher_id and line.teacher_id.name or '-'"/>
+                                                </div>
+                                            </div>
+                                            <div class="row-kv">
+                                                <div class="key">Start Date</div>
+                                                <div class="val">
+                                                    <t t-esc="line.start_date or '-'"/>
+                                                </div>
+                                            </div>
+                                            <div class="row-kv">
+                                                <div class="key">End Date</div>
+                                                <div class="val">
+                                                    <t t-esc="line.end_date or '-'"/>
+                                                </div>
+                                            </div>
+
+                                            <div class="row-kv">
+                                                <div class="key">Description</div>
+                                                <div class="val">
+                                                    <div class="desc-box">
+                                                        <t t-esc="desc_text or '-'"/>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <!-- Assignment Files (multiple) -->
+                                            <t t-if="assign_files">
+                                                <div class="row-kv">
+                                                    <div class="key">Assignment Files</div>
+                                                    <div class="val">
+                                                        <div class="row">
+                                                            <t t-foreach="assign_files" t-as="a" t-key="a.id">
+                                                                <div class="col-12 col-md-6 mb-2">
+                                                                    <t t-set="is_img"
+                                                                       t-value="(a.mimetype or '').startswith('image/')"/>
+                                                                    <div class="file-card">
+                                                                        <div class="file-thumb">
+                                                                            <t t-if="is_img">
+                                                                                <a t-att-href="'/assignment/file/%d' % a.id"
+                                                                                   target="_blank"
+                                                                                   aria-label="Open file">
+                                                                                    <img t-att-src="'/assignment/file/%d' % a.id"
+                                                                                         alt=""
+                                                                                         style="max-width:100%;max-height:100%"/>
+                                                                                </a>
+                                                                            </t>
+                                                                            <t t-else="">
+                                                                                <i class="fa fa-file-o fa-lg text-muted"
+                                                                                   aria-hidden="true"></i>
+                                                                            </t>
+                                                                        </div>
+                                                                        <div class="flex-grow-1 min-w-0">
+                                                                            <div class="file-name" t-esc="a.name"/>
+                                                                            <div class="file-meta"
+                                                                                 t-esc="a.mimetype or ''"/>
+                                                                        </div>
+                                                                        <div class="file-actions d-flex gap-2">
+                                                                            <a t-att-href="'/assignment/file/%d' % a.id"
+                                                                               target="_blank"
+                                                                               class="btn btn-outline-primary btn-sm">
+                                                                                View
+                                                                            </a>
+                                                                            <a t-att-href="'/assignment/file/%d?download=1' % a.id"
+                                                                               class="btn btn-outline-secondary btn-sm">
+                                                                                Download
+                                                                            </a>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </t>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </t>
+
+                                            <div class="row-kv">
+                                                <div class="key">Attachments</div>
+                                                <div class="val">
+                                                    <i class="fa fa-paperclip" aria-hidden="true"></i>
+                                                    <t t-esc="line.attachment_count"/>
+                                                    Files
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- RIGHT -->
+                            <div class="col-12 col-lg-6">
+                                <div class="card">
+                                    <div class="card-header fw-bold">Submitted Assignment</div>
+                                    <div class="card-body text-center">
+                                        <t t-if="line.state in ('submit','evaluate')">
+                                            <p class="text-success mb-0">
+                                                You submitted this assignment on<t t-esc="line.submitted_at or ''"/>.
+                                            </p>
+                                        </t>
+                                        <t t-else="">
+                                            <p class="mt-2 text-muted mb-0">You have not submitted the assignment yet!
+                                            </p>
+                                        </t>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Teacher Resources (optional) -->
+                        <t t-if="parent_atts">
+                            <div class="card mt-3">
+                                <div class="card-header fw-bold">Teacher Resources</div>
+                                <div class="card-body">
+                                    <div class="row g-3">
+                                        <t t-foreach="parent_atts" t-as="a" t-key="a.id">
+                                            <div class="col-12 col-md-6">
+                                                <t t-set="is_img" t-value="(a.mimetype or '').startswith('image/')"/>
+                                                <div class="border rounded p-2 d-flex align-items-center">
+                                                    <div class="me-2">
+                                                        <t t-if="is_img">
+                                                            <img t-att-src="'/attachment/view/%d' % a.id" alt=""
+                                                                 style="max-height:60px;" class="img-fluid"/>
+                                                        </t>
+                                                        <t t-else="">
+                                                            <i class="fa fa-file-o"></i>
+                                                        </t>
+                                                    </div>
+                                                    <div class="flex-grow-1">
+                                                        <div class="text-truncate" t-esc="a.name"/>
+                                                        <div class="text-muted small" t-esc="a.mimetype or ''"/>
+                                                    </div>
+                                                    <div class="ms-2 d-flex gap-2">
+                                                        <a t-att-href="'/attachment/view/%d' % a.id" target="_blank"
+                                                           class="btn btn-sm btn-outline-primary">View
+                                                        </a>
+                                                        <a t-att-href="'/attachment/download/%d' % a.id"
+                                                           class="btn btn-sm btn-outline-secondary">Download
+                                                        </a>
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </t>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+
+                        <!-- Your Submitted Files -->
+                        <t t-if="student_files">
+                            <div class="card mt-3">
+                                <div class="card-header fw-bold">Your Submitted Files</div>
+                                <div class="card-body">
+                                    <div class="row">
+                                        <t t-foreach="student_files" t-as="a" t-key="a.id">
+                                            <div class="col-12 col-md-6 mb-3">
+                                                <t t-set="is_img" t-value="(a.mimetype or '').startswith('image/')"/>
+                                                <div class="file-card">
+                                                    <div class="file-thumb">
+                                                        <t t-if="is_img">
+                                                            <img t-att-src="'/attachment/view/%d' % a.id" alt=""
+                                                                 style="max-width:100%;max-height:100%"/>
+                                                        </t>
+                                                        <t t-else="">
+                                                            <i class="fa fa-file-o fa-lg text-muted"></i>
+                                                        </t>
+                                                    </div>
+                                                    <div class="flex-grow-1 min-w-0">
+                                                        <div class="file-name" t-esc="a.name"/>
+                                                        <div class="file-meta" t-esc="a.mimetype or ''"/>
+                                                    </div>
+                                                    <div class="file-actions d-flex gap-2">
+                                                        <a t-att-href="'/attachment/view/%d' % a.id" target="_blank"
+                                                           class="btn btn-outline-primary btn-sm">View
+                                                        </a>
+                                                        <a t-att-href="'/attachment/download/%d' % a.id"
+                                                           class="btn btn-outline-secondary btn-sm">Download
+                                                        </a>
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </t>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+
+                        <!-- Teacher Evaluation -->
+                        <div class="card mt-3">
+                            <div class="card-header fw-bold">Teacher Evaluation</div>
+                            <div class="card-body">
+                                <t t-set="has_eval"
+                                   t-value="(line.state == 'evaluate') or bool(line.remarks) or (line.obtained_marks not in (None, False))"/>
+                                <t t-if="has_eval">
+                                    <table class="table table-sm mb-0 eval">
+                                        <tbody>
+                                            <tr>
+                                                <th scope="row">Obtained Marks</th>
+                                                <td>
+                                                    <t t-esc="line.obtained_marks if line.obtained_marks not in (None, False) else '-'"/>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <th scope="row">Teacher Remarks</th>
+                                                <td>
+                                                    <div class="desc-box">
+                                                        <t t-esc="line.remarks or '-'"/>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </t>
+
+                                <t t-if="line.attachment">
+                                    <tr>
+                                        <th scope="row">Teacher Feedback File</th>
+                                        <td>
+                                            <div class="d-flex align-items-center gap-2">
+                                                <i class="fa fa-paperclip text-muted"></i>
+                                                <a t-att-href="'/teacher/feedback/view/%d' % line.id"
+                                                   class="btn btn-outline-primary btn-sm" target="_blank">
+                                                    View
+                                                </a>
+                                                <a t-att-href="'/teacher/feedback/download/%d' % line.id"
+                                                   class="btn btn-outline-secondary btn-sm">
+                                                    Download
+                                                </a>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </t>
+
+
+                                <t t-else="">
+                                    <p class="text-muted mb-0">Not evaluated yet.</p>
+                                </t>
+                            </div>
+                        </div>
+
+                        <!-- Submit / Re-submit Modal -->
+                        <div class="modal fade" id="submitModal" tabindex="-1" role="dialog" aria-hidden="true">
+                            <div class="modal-dialog modal-lg" role="document">
+                                <div class="modal-content">
+                                    <form t-att-action="'/student/assignments/%d/submit' % line.id"
+                                          method="post" enctype="multipart/form-data">
+                                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+
+                                        <div class="modal-header">
+                                            <h5 class="modal-title">
+                                                <t t-if="can_submit">Submit Your Assignment</t>
+                                                <t t-else="">Re-submit Your Assignment</t>
+                                            </h5>
+                                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                                <span aria-hidden="true">×</span>
+                                            </button>
+                                        </div>
+
+                                        <div class="modal-body">
+                                            <div class="form-group">
+                                                <label class="form-label d-block">Add Description</label>
+                                                <textarea class="form-control" name="submission_text"
+                                                          placeholder="Add description"></textarea>
+                                            </div>
+
+                                            <div class="form-group">
+                                                <label class="form-label d-block">Select Attachment Type</label>
+                                                <div id="attTypeGroup">
+                                                    <label class="mr-3">
+                                                        <input type="radio" name="attachment_type" value="pdf"/>
+                                                        PDF
+                                                    </label>
+                                                    <label class="mr-3">
+                                                        <input type="radio" name="attachment_type" value="image"
+                                                               checked="checked"/>
+                                                        Image
+                                                    </label>
+                                                    <label class="mr-3">
+                                                        <input type="radio" name="attachment_type" value="doc"/>
+                                                        DOC
+                                                    </label>
+                                                    <label class="mr-3">
+                                                        <input type="radio" name="attachment_type" value="zip"/>
+                                                        ZIP
+                                                    </label>
+                                                </div>
+                                            </div>
+
+                                            <div class="form-group">
+                                                <label class="form-label d-block">Add Attachment</label>
+                                                <input type="file" class="form-control" id="submission_file"
+                                                       name="submission_file"/>
+                                                <small class="form-text text-muted">Images (multiple), PDF, DOC, or ZIP
+                                                    (≤ 10 MB)
+                                                </small>
+                                            </div>
+
+                                            <div class="form-group mb-0" t-if="line.state == 'submit'">
+                                                <label class="form-label d-block">Re-submit Options</label>
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="checkbox" id="replace_all"
+                                                           name="replace_all" value="1"/>
+                                                    <label class="form-check-label" for="replace_all">Replace previous
+                                                        files (delete and upload new)
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                                                Cancel
+                                            </button>
+                                            <button type="submit" class="btn btn-primary">
+                                                <t t-if="can_submit">Submit</t>
+                                                <t t-else="">Re-submit</t>
+                                            </button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- File input behavior -->
+                        <script type="text/javascript">
+                            (function () {
+                            function setFileInputFor(type) {
+                            var input = document.getElementById('submission_file');
+                            if (!input) return;
+                            input.value = '';
+                            input.removeAttribute('multiple');
+                            input.removeAttribute('accept');
+                            if (type === 'image') {
+                            input.setAttribute('multiple', 'multiple');
+                            input.setAttribute('accept', 'image/*');
+                            } else if (type === 'pdf') {
+                            input.setAttribute('accept', '.pdf,application/pdf');
+                            } else if (type === 'doc') {
+                            input.setAttribute('accept',
+                            '.doc,.docx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document');
+                            } else if (type === 'zip') {
+                            input.setAttribute('accept', '.zip,application/zip,application/x-zip-compressed');
+                            }
+                            }
+                            setFileInputFor('image');
+                            var grp = document.getElementById('attTypeGroup');
+                            if (grp) {
+                            grp.addEventListener('change', function (e) {
+                            if (e.target &amp;&amp; e.target.name === 'attachment_type') {
+                            setFileInputFor(e.target.value);
+                            }
+                            });
+                            }
+                            })();
+                        </script>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+
+    <!-- Routine page-->
+    <template id="student_timetable_page" name="Student Timetable">
+        <t t-call="website.layout">
+            <t t-set="no_header" t-value="True"/>
+            <div class="sp-shell">
+
+                <!-- topbar -->
+                <div class="sp-topbar d-lg-none">
+                    <button id="sp-toggle" class="sp-hamburger" aria-label="Open Menu">&#9776;</button>
+                    <div class="flex-grow-1 fw-bold">Student Portal</div>
+                </div>
+                <div id="sp-backdrop" class="sp-backdrop d-lg-none"></div>
+
+                <!-- sidebar -->
+                <t t-call="ems_student_portal.student_portal_nav"/>
+
+                <div class="sp-main">
+                    <div class="sp-main-inner">
+
+                        <h3 class="mb-3">Routine</h3>
+
+                        <t t-if="routines">
+                            <div class="row g-3">
+                                <t t-foreach="routines" t-as="r" t-key="r.id">
+
+                                    <!-- Version Token -->
+                                    <t t-set="r_ver"
+                                       t-value="(r.write_date or r.create_date) and (r.write_date or r.create_date).strftime('%Y%m%d%H%M%S') or ''"/>
+
+                                    <div class="col-12">
+                                        <div class="card">
+                                            <div class="card-body">
+
+                                                <!-- ⭐ Dynamic Title From Controller -->
+                                                <h5 class="mb-1">
+                                                    <t t-esc="routine_info[r.id]['label']"/>
+                                                </h5>
+
+                                                <!-- ⭐ Badge -->
+                                                <t t-if="r.routine_type == 'exam'">
+                                                    <span class="badge bg-danger mb-3">Exam Routine</span>
+                                                </t>
+                                                <t t-if="r.routine_type == 'class'">
+                                                    <span class="badge bg-primary mb-3">Class Routine</span>
+                                                </t>
+
+                                                <div class="row g-4 align-items-start">
+
+                                                    <!-- LEFT: Routine Image -->
+                                                    <div class="col-12 col-lg-6">
+                                                        <t t-if="r.image">
+
+                                                            <img
+                                                                    t-att-src="'/student/timetable/image/%d?v=%s' % (r.id, r_ver)"
+                                                                    t-att-alt="routine_info[r.id]['label']"
+                                                                    class="img-fluid rounded border mb-2"
+                                                            />
+
+                                                            <div class="d-flex flex-wrap gap-2">
+                                                                <a t-att-href="'/student/timetable/image/%d?v=%s' % (r.id, r_ver)"
+                                                                   class="btn btn-sm btn-outline-primary"
+                                                                   target="_blank">View
+                                                                </a>
+
+                                                                <a t-att-href="'/student/timetable/image/%d?download=1&amp;v=%s' % (r.id, r_ver)"
+                                                                   class="btn btn-sm btn-outline-secondary">Download
+                                                                </a>
+                                                            </div>
+
+                                                        </t>
+                                                        <t t-else="">
+                                                            <div class="alert alert-info mb-0">
+                                                                No cover image uploaded for this class yet.
+                                                            </div>
+                                                        </t>
+                                                    </div>
+
+                                                    <!-- RIGHT: Attached Files -->
+                                                    <div class="col-12 col-lg-6">
+                                                        <h6 class="mb-3">Files</h6>
+
+                                                        <t t-if="r.attachment_ids">
+                                                            <div class="row g-3">
+
+                                                                <t t-foreach="r.attachment_ids" t-as="a" t-key="a.id">
+
+                                                                    <!-- Attachment Version Token -->
+                                                                    <t t-set="a_ver"
+                                                                       t-value="(a.write_date or a.create_date) and (a.write_date or a.create_date).strftime('%Y%m%d%H%M%S') or ''"/>
+
+                                                                    <div class="col-12">
+
+                                                                        <t t-set="is_img"
+                                                                           t-value="(a.mimetype or '').startswith('image/')"/>
+
+                                                                        <!-- IMAGE TYPE FILE -->
+                                                                        <t t-if="is_img">
+                                                                            <div class="border rounded p-2 text-center">
+
+                                                                                <a t-att-href="'/student/timetable/file/%d?v=%s' % (a.id, a_ver)"
+                                                                                   target="_blank">
+                                                                                    <img t-att-src="'/student/timetable/file/%d?v=%s' % (a.id, a_ver)"
+                                                                                         alt=""
+                                                                                         class="img-fluid"
+                                                                                         style="max-height:220px"/>
+                                                                                </a>
+
+                                                                                <div class="small mt-2 text-truncate"
+                                                                                     t-esc="a.name"/>
+
+                                                                                <div class="mt-2 d-flex gap-2 justify-content-center">
+                                                                                    <a t-att-href="'/student/timetable/file/%d?v=%s' % (a.id, a_ver)"
+                                                                                       class="btn btn-sm btn-outline-primary"
+                                                                                       target="_blank">View
+                                                                                    </a>
+
+                                                                                    <a t-att-href="'/student/timetable/file/%d?download=1&amp;v=%s' % (a.id, a_ver)"
+                                                                                       class="btn btn-sm btn-outline-secondary">
+                                                                                        Download
+                                                                                    </a>
+                                                                                </div>
+                                                                            </div>
+                                                                        </t>
+
+                                                                        <!-- NON-IMAGE FILE -->
+                                                                        <t t-else="">
+                                                                            <div class="border rounded p-2 d-flex align-items-center justify-content-between">
+
+                                                                                <div class="me-2 text-truncate"
+                                                                                     t-esc="a.name"/>
+
+                                                                                <div class="d-flex gap-2">
+
+                                                                                    <a t-att-href="'/student/timetable/file/%d?v=%s' % (a.id, a_ver)"
+                                                                                       class="btn btn-sm btn-outline-primary"
+                                                                                       target="_blank">View
+                                                                                    </a>
+
+                                                                                    <a t-att-href="'/student/timetable/file/%d?download=1&amp;v=%s' % (a.id, a_ver)"
+                                                                                       class="btn btn-sm btn-outline-secondary">
+                                                                                        Download
+                                                                                    </a>
+
+                                                                                </div>
+                                                                            </div>
+                                                                        </t>
+
+                                                                    </div>
+
+                                                                </t>
+                                                            </div>
+                                                        </t>
+
+                                                        <t t-else="">
+                                                            <div class="text-muted">No files uploaded.</div>
+                                                        </t>
+
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </t>
+                            </div>
+                        </t>
+
+                        <t t-else="">
+                            <div class="alert alert-info">No timetable found for your class.</div>
+                        </t>
+
+                    </div>
+                </div>
+
+            </div>
+        </t>
+    </template>
+
+
+    <!--Announcement Template-->
+    <!-- notice board-->
+    <template id="student_announcements_page" name="Student Announcements">
+        <t t-set="no_header" t-value="True"/>
+        <t t-call="website.layout">
+            <div class="sp-shell">
+                <!-- Mobile topbar -->
+                <div class="sp-topbar d-lg-none">
+                    <button id="sp-toggle" class="sp-hamburger" aria-label="Open Menu">&#9776;</button>
+                    <div class="flex-grow-1 fw-bold">Student Portal</div>
+                </div>
+                <div id="sp-backdrop" class="sp-backdrop d-lg-none"></div>
+
+                <!-- Sidebar -->
+                <t t-call="ems_student_portal.student_portal_nav"/>
+
+                <!-- Main -->
+                <div class="sp-main">
+                    <div class="sp-main-inner">
+                        <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between mb-4">
+                            <h3 class="fw-bold mb-3 mb-md-0">
+                                <i class="fa fa-bullhorn text-primary me-2"></i>Announcements
+                            </h3>
+                        </div>
+
+                        <!-- 🔍 Filter Section -->
+                        <div class="card shadow-sm border-0 mb-4">
+                            <div class="card-body">
+                                <form method="get" class="row gy-3 gx-3 align-items-end">
+                                    <div class="col-sm-6 col-md-4">
+                                        <label for="date_from" class="form-label fw-semibold">From Date</label>
+                                        <input type="date" id="date_from" name="date_from" class="form-control"
+                                               t-att-value="date_from or ''"/>
+                                    </div>
+                                    <div class="col-sm-6 col-md-4">
+                                        <label for="date_to" class="form-label fw-semibold">To Date</label>
+                                        <input type="date" id="date_to" name="date_to" class="form-control"
+                                               t-att-value="date_to or ''"/>
+                                    </div>
+                                    <div class="col-sm-12 col-md-4 d-flex gap-2">
+                                        <button type="submit" class="btn btn-primary w-50">
+                                            <i class="fa fa-filter me-1"></i>
+                                            Apply Filter
+                                        </button>
+                                        <a href="/student/announcements" class="btn btn-outline-secondary w-50">
+                                            <i class="fa fa-times me-1"></i>
+                                            Clear
+                                        </a>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+
+                        <!-- 📋 Announcements List -->
+                        <t t-if="notices">
+                            <!-- Split into Today / Earlier -->
+                            <t t-set="today_announcements"
+                               t-value="notices.filtered(lambda n: n.date and n.date.date() == today)"/>
+                            <t t-set="old_announcements"
+                               t-value="notices.filtered(lambda n: not (n.date and n.date.date() == today))"/>
+
+                            <!-- 🟢 Today Section -->
+                            <t t-if="today_announcements">
+                                <h5 class="fw-semibold mb-2 text-success">
+                                    <i class="fa fa-calendar-day me-1"></i>
+                                    Today
+                                </h5>
+                                <div class="list-group shadow-sm rounded mb-4">
+                                    <t t-foreach="today_announcements" t-as="n" t-key="n.id">
+                                        <a t-att-href="'/student/announcements/%d' % n.id"
+                                           class="list-group-item list-group-item-action py-3 d-flex justify-content-between align-items-center border-0 border-bottom bg-light border-primary">
+                                            <div class="me-3">
+                                                <h6 class="fw-bold mb-1 text-dark" t-esc="n.subject"/>
+                                                <p class="small text-muted mb-0">
+                                                    <i class="fa fa-users me-1 text-secondary"></i>
+                                                    <t t-esc="n.class_id and n.class_id.name or (n.general and 'All Students' or '')"/>
+                                                </p>
+                                            </div>
+                                            <div class="text-muted small text-end">
+                                                <i class="fa fa-clock me-1"></i>
+                                                <t t-esc="n.date and n.date.strftime('%H:%M') or ''"/>
+                                            </div>
+                                        </a>
+                                    </t>
+                                </div>
+                            </t>
+
+                            <!-- 🔵 Earlier Announcements -->
+                            <t t-if="old_announcements">
+                                <h5 class="fw-semibold mb-2 text-secondary">
+                                    <i class="fa fa-history me-1"></i>
+                                    Earlier
+                                </h5>
+                                <div class="list-group shadow-sm rounded">
+                                    <t t-foreach="old_announcements" t-as="n" t-key="n.id">
+                                        <a t-att-href="'/student/announcements/%d' % n.id"
+                                           class="list-group-item list-group-item-action py-3 d-flex justify-content-between align-items-center border-0 border-bottom">
+                                            <div class="me-3">
+                                                <h6 class="fw-bold mb-1 text-dark" t-esc="n.subject"/>
+                                                <p class="small text-muted mb-0">
+                                                    <i class="fa fa-users me-1 text-secondary"></i>
+                                                    <t t-esc="n.class_id and n.class_id.name or (n.general and 'All Students' or '')"/>
+                                                </p>
+                                            </div>
+                                            <div class="text-muted small text-end">
+                                                <i class="fa fa-calendar-alt me-1"></i>
+                                                <t t-esc="n.date and n.date.strftime('%Y-%m-%d') or ''"/>
+                                            </div>
+                                        </a>
+                                    </t>
+                                </div>
+                            </t>
+                        </t>
+
+                        <!-- 🚫 No Announcements -->
+                        <t t-else="">
+                            <div class="alert alert-info text-center p-4 shadow-sm">
+                                <i class="fa fa-info-circle me-2"></i>
+                                No announcements found for the selected date(s).
+                            </div>
+                        </t>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+
+    <!-- announcement Detail Page -->
+    <template id="student_announcement_detail_page" name="Student Announcement Detail">
+        <t t-call="website.layout">
+            <t t-set="no_header" t-value="True"/>
+            <div class="sp-shell">
+                <!-- Mobile topbar & backdrop -->
+                <div class="sp-topbar d-lg-none">
+                    <button id="sp-toggle" class="sp-hamburger" aria-label="Open Menu">&#9776;</button>
+                    <div class="flex-grow-1 fw-bold">Student Portal</div>
+                </div>
+                <div id="sp-backdrop" class="sp-backdrop d-lg-none"></div>
+
+                <!-- Sidebar -->
+                <t t-call="ems_student_portal.student_portal_nav"/>
+
+                <!-- Main -->
+                <div class="sp-main">
+                    <div class="sp-main-inner">
+                        <a href="/student/announcements" class="btn btn-link">&#8592; Back</a>
+
+                        <div class="card">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <div class="fw-bold" t-esc="notice.subject"/>
+                                <div class="small text-muted"
+                                     t-esc="notice.date and notice.date.strftime('%Y-%m-%d %H:%M') or ''"/>
+                            </div>
+                            <div class="card-body">
+                                <!-- HTML description (render safely) -->
+                                <div t-if="notice.description_id">
+                                    <t t-raw="notice.description_id"/>
+                                </div>
+                                <div t-else="" class="text-muted">No description.</div>
+
+                                <!-- Attachment (optional) -->
+                                <t t-if="notice.attachment">
+                                    <div class="card shadow-sm border-0 mt-4">
+                                        <div class="card-body d-flex align-items-center justify-content-between flex-wrap">
+                                            <div class="d-flex align-items-center">
+                                                <i class="fa fa-paperclip text-primary me-2 fs-5"></i>
+                                                <h6 class="mb-0 fw-bold">Attachment</h6>
+                                            </div>
+
+                                            <div class="d-flex align-items-center mt-2 mt-sm-0">
+                                                <a t-att-href="'/student/announcements/view/%d' % notice.id"
+                                                   target="_blank"
+                                                   class="btn btn-sm btn-outline-primary me-2">
+                                                    <i class="fa fa-eye me-1"></i>
+                                                    View
+                                                </a>
+                                                <a t-att-href="'/student/announcements/download/%d' % notice.id"
+                                                   class="btn btn-sm btn-outline-secondary">
+                                                    <i class="fa fa-download me-1"></i>
+                                                    Download
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </t>
+
+
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!--    portal Event management -->
+    <template id="student_events_page" name="Student Events">
+        <t t-call="website.layout">
+            <t t-set="no_header" t-value="True"/>
+            <div class="sp-shell">
+
+                <!-- Mobile topbar -->
+                <div class="sp-topbar d-lg-none">
+                    <button id="sp-toggle" class="sp-hamburger">&#9776;</button>
+                    <div class="flex-grow-1 fw-bold">Student Portal</div>
+                </div>
+                <div id="sp-backdrop" class="sp-backdrop d-lg-none"></div>
+
+                <!-- Sidebar -->
+                <t t-call="ems_student_portal.student_portal_nav"/>
+
+                <!-- Main -->
+                <div class="sp-main">
+                    <div class="sp-main-inner">
+                        <div class="d-flex align-items-center justify-content-between mb-4">
+                            <h3 class="fw-bold mb-0">
+                                <i class="fa fa-calendar text-primary me-2"></i>Events
+                            </h3>
+                        </div>
+
+                        <!-- 🔍 Filter Section -->
+                        <div class="card shadow-sm border-0 mb-4">
+                            <div class="card-body">
+                                <form method="get" class="row gy-3 gx-3 align-items-end">
+                                    <div class="col-sm-6 col-md-4">
+                                        <label for="date_from" class="form-label fw-semibold">From Date</label>
+                                        <input type="date" id="date_from" name="date_from" class="form-control"
+                                               t-att-value="date_from or ''"/>
+                                    </div>
+                                    <div class="col-sm-6 col-md-4">
+                                        <label for="date_to" class="form-label fw-semibold">To Date</label>
+                                        <input type="date" id="date_to" name="date_to" class="form-control"
+                                               t-att-value="date_to or ''"/>
+                                    </div>
+                                    <div class="col-sm-12 col-md-4 d-flex gap-2">
+                                        <button type="submit" class="btn btn-primary w-50">
+                                            <i class="fa fa-filter me-1"></i>
+                                            Apply Filter
+                                        </button>
+                                        <a href="/student/events" class="btn btn-outline-secondary w-50">
+                                            <i class="fa fa-times me-1"></i>
+                                            Clear
+                                        </a>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+
+                        <!-- 📅 Events List -->
+                        <t t-if="events">
+                            <!-- Split into Today / Earlier -->
+                            <t t-set="today_events"
+                               t-value="events.filtered(lambda e: e.start_date and e.start_date.date() == today)"/>
+                            <t t-set="old_events"
+                               t-value="events.filtered(lambda e: not (e.start_date and e.start_date.date() == today))"/>
+
+                            <!-- 🟢 Today Events -->
+                            <t t-if="today_events">
+                                <h5 class="fw-semibold mb-2 text-success">
+                                    <i class="fa fa-calendar-day me-1"></i>
+                                    Today
+                                </h5>
+                                <div class="list-group shadow-sm rounded mb-4">
+                                    <t t-foreach="today_events" t-as="e" t-key="e.id">
+                                        <a t-att-href="'/student/events/%d' % e.id"
+                                           class="list-group-item list-group-item-action py-3 border-0 border-bottom bg-light border-primary d-flex justify-content-between align-items-center">
+                                            <div>
+                                                <h6 class="fw-bold mb-1 text-dark" t-esc="e.title"/>
+                                                <p class="small text-muted mb-0">
+                                                    <i class="fa fa-tag me-1 text-secondary"></i>
+                                                    <t t-esc="e.event_type"/>
+                                                    <span class="mx-2">|</span>
+                                                    <i class="fa fa-flag me-1 text-secondary"></i>
+                                                    <t t-esc="e.priority"/>
+                                                </p>
+                                            </div>
+                                            <div class="text-muted small text-end">
+                                                <i class="fa fa-clock me-1"></i>
+                                                <t t-esc="e.start_date.strftime('%H:%M')"/>
+                                                -
+                                                <t t-esc="e.end_date.strftime('%H:%M')"/>
+                                            </div>
+                                        </a>
+                                    </t>
+                                </div>
+                            </t>
+
+                            <!-- 🔵 Earlier Events -->
+                            <t t-if="old_events">
+                                <h5 class="fw-semibold mb-2 text-secondary">
+                                    <i class="fa fa-history me-1"></i>
+                                    Earlier
+                                </h5>
+                                <div class="list-group shadow-sm rounded">
+                                    <t t-foreach="old_events" t-as="e" t-key="e.id">
+                                        <a t-att-href="'/student/events/%d' % e.id"
+                                           class="list-group-item list-group-item-action py-3 border-0 border-bottom d-flex justify-content-between align-items-center">
+                                            <div>
+                                                <h6 class="fw-bold mb-1 text-dark" t-esc="e.title"/>
+                                                <p class="small text-muted mb-0">
+                                                    <i class="fa fa-tag me-1 text-secondary"></i>
+                                                    <t t-esc="e.event_type"/>
+                                                    <span class="mx-2">|</span>
+                                                    <i class="fa fa-flag me-1 text-secondary"></i>
+                                                    <t t-esc="e.priority"/>
+                                                </p>
+                                            </div>
+                                            <div class="text-muted small text-end">
+                                                <i class="fa fa-calendar me-1"></i>
+                                                <t t-esc="e.start_date.strftime('%Y-%m-%d')"/>
+                                            </div>
+                                        </a>
+                                    </t>
+                                </div>
+                            </t>
+                        </t>
+
+                        <!-- 🚫 No Events -->
+                        <t t-else="">
+                            <div class="alert alert-info text-center p-4 shadow-sm">
+                                <i class="fa fa-info-circle me-2"></i>
+                                No events found for the selected date(s).
+                            </div>
+                        </t>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!--Event details page-->
+    <template id="student_event_detail_page" name="Student Event Detail">
+        <t t-call="website.layout">
+            <t t-set="no_header" t-value="True"/>
+            <div class="sp-shell">
+                <div class="sp-topbar d-lg-none">
+                    <button id="sp-toggle" class="sp-hamburger">&#9776;</button>
+                    <div class="flex-grow-1 fw-bold">Student Portal</div>
+                </div>
+                <div id="sp-backdrop" class="sp-backdrop d-lg-none"></div>
+
+                <t t-call="ems_student_portal.student_portal_nav"/>
+
+                <div class="sp-main">
+                    <div class="sp-main-inner">
+                        <a href="/student/events" class="btn btn-link mb-3">&#8592; Back</a>
+
+                        <div class="card shadow-sm border-0">
+                            <div class="card-header bg-primary text-white fw-bold">
+                                <t t-esc="event.title"/>
+                            </div>
+                            <div class="card-body">
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        <strong>Start:</strong>
+                                        <t t-esc="event.start_date"/>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <strong>End:</strong>
+                                        <t t-esc="event.end_date"/>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <strong>Type:</strong>
+                                        <t t-esc="event.event_type"/>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <strong>Priority:</strong>
+                                        <t t-esc="event.priority"/>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <strong>State:</strong>
+                                        <t t-esc="event.state"/>
+                                    </div>
+                                </div>
+
+                                <!-- Agenda -->
+                                <div class="mt-3">
+                                    <h5>Agenda</h5>
+                                    <div class="border p-3 rounded bg-light">
+                                        <t t-if="event.agenda">
+                                            <t t-raw="event.agenda"/>
+                                        </t>
+                                        <t t-else="">
+                                            <p class="text-muted">No agenda provided.</p>
+                                        </t>
+                                    </div>
+                                </div>
+
+                                <!-- Attachments -->
+                                <t t-if="attachments">
+                                    <div class="mt-4">
+                                        <h5>Attachments</h5>
+                                        <ul class="list-group">
+                                            <t t-foreach="attachments" t-as="a" t-key="a.id">
+                                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                                    <span>
+                                                        <i class="fa fa-paperclip me-2"></i>
+                                                        <t t-esc="a.name"/>
+                                                    </span>
+                                                    <div>
+                                                        <a t-att-href="'/web/content/%d?download=false' % a.id"
+                                                           target="_blank"
+                                                           class="btn btn-sm btn-outline-primary me-2">
+                                                            <i class="fa fa-eye"></i>
+                                                            View
+                                                        </a>
+                                                        <a t-att-href="'/student/events/download/%d' % a.id"
+                                                           class="btn btn-sm btn-outline-secondary">
+                                                            <i class="fa fa-download"></i>
+                                                            Download
+                                                        </a>
+                                                    </div>
+                                                </li>
+                                            </t>
+                                        </ul>
+                                    </div>
+                                </t>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+
+    <!--  notification page-->
+    <template id="student_notifications_page" name="Student Notifications">
+        <t t-call="website.layout">
+            <t t-set="no_header" t-value="True"/>
+            <div class="sp-shell">
+
+                <!-- Mobile topbar -->
+                <div class="sp-topbar d-lg-none">
+                    <button id="sp-toggle" class="sp-hamburger">&#9776;</button>
+                    <div class="flex-grow-1 fw-bold">Student Portal</div>
+                </div>
+                <div id="sp-backdrop" class="sp-backdrop d-lg-none"></div>
+
+                <!-- Sidebar -->
+                <t t-call="ems_student_portal.student_portal_nav"/>
+
+                <!-- Main -->
+                <div class="sp-main">
+                    <div class="sp-main-inner">
+                        <div class="d-flex align-items-center justify-content-between mb-4">
+                            <h3 class="fw-bold mb-0">
+                                <i class="fa fa-bell text-primary me-2"></i>
+                                Notifications
+                            </h3>
+
+
+                            <t t-if="notifications and notifications.filtered(lambda n: not n.is_read)">
+                                <a href="/student/notifications/mark_all_read"
+                                   class="btn btn-sm btn-outline-secondary">
+                                    <i class="fa fa-check me-1"></i>
+                                    Mark all as read
+                                </a>
+                            </t>
+                        </div>
+
+                        <t t-if="deleted_flag">
+                            <div class="alert alert-warning shadow-sm mb-4">
+                                <i class="fa fa-exclamation-triangle me-2"></i>
+                                This record has been deleted or is no longer available.
+                            </div>
+                        </t>
+
+                        <!-- TODAY'S NOTIFICATIONS -->
+                        <t t-set="today_notifications"
+                           t-value="notifications.filtered(lambda n: n.create_date.date() == today)"/>
+                        <t t-set="old_notifications"
+                           t-value="notifications.filtered(lambda n: n.create_date.date() != today)"/>
+
+
+                        <t t-if="today_notifications">
+                            <h5 class="fw-semibold mb-2 text-success">
+                                <i class="fa fa-calendar-day me-1"></i>
+                                Today
+                            </h5>
+                            <ul class="list-group shadow-sm mb-4">
+                                <t t-foreach="today_notifications" t-as="n" t-key="n.id">
+                                    <a t-attf-href="/student/notifications/open/{{ n.id }}"
+                                       t-attf-class="list-group-item list-group-item-action d-flex justify-content-between align-items-center rounded-0 #{'bg-light border-primary fw-bold' if not n.is_read else 'bg-white text-muted'}"
+                                       style="text-decoration:none;">
+                                        <div class="d-flex align-items-center">
+                                            <i t-att-class="{
+    'fa fa-bullhorn me-2 fs-5 text-primary': n.type == 'announcement',
+    'fa fa-book me-2 fs-5 text-primary': n.type == 'assignment',
+    'fa fa-calendar me-2 fs-5 text-primary': n.type == 'event',
+    'fa fa-clock-o me-2 fs-5 text-primary': n.type == 'routine',
+    'fa fa-folder-open me-2 fs-5 text-primary': n.type == 'material',
+    'fa fa-clipboard me-2 fs-5 text-primary': n.type == 'pre_evaluation',
+}"/>
+
+                                            <div>
+                                                <div t-esc="n.name"/>
+                                                <small class="text-muted" t-esc="n.type.capitalize()"/>
+                                            </div>
+                                        </div>
+                                        <small class="text-muted" t-esc="n.create_date.strftime('%H:%M')"/>
+                                    </a>
+                                </t>
+                            </ul>
+                        </t>
+
+                        <!-- EARLIER NOTIFICATIONS -->
+                        <t t-if="old_notifications">
+                            <h5 class="fw-semibold mb-2 text-secondary">
+                                <i class="fa fa-history me-1"></i>
+                                Earlier
+                            </h5>
+                            <ul class="list-group shadow-sm">
+                                <t t-foreach="old_notifications" t-as="n" t-key="n.id">
+                                    <a t-attf-href="/student/notifications/open/{{ n.id }}"
+                                       t-attf-class="list-group-item list-group-item-action d-flex justify-content-between align-items-center rounded-0 #{'bg-light border-primary fw-bold' if not n.is_read else 'bg-white text-muted'}"
+                                       style="text-decoration:none;">
+                                        <div class="d-flex align-items-center">
+                                            <i t-attf-class="fa me-2 fs-5 text-primary fa-#{'bullhorn' if n.type=='announcement' else 'book' if n.type=='assignment' else 'calendar' if n.type=='event' else 'clock-o'}"></i>
+                                            <div>
+                                                <div t-esc="n.name"/>
+                                                <small class="text-muted" t-esc="n.type.capitalize()"/>
+                                            </div>
+                                        </div>
+                                        <small class="text-muted" t-esc="n.create_date.strftime('%Y-%m-%d')"/>
+                                    </a>
+                                </t>
+                            </ul>
+                        </t>
+
+                        <t t-if="not notifications">
+                            <div class="alert alert-info text-center p-4 shadow-sm mt-4">
+                                <i class="fa fa-info-circle me-1"></i>
+                                No notifications yet.
+                            </div>
+                        </t>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+
+    <!--class material page-->
+    <template id="student_materials_page" name="Student Materials">
+        <t t-call="website.layout">
+            <t t-set="no_header" t-value="True"/>
+            <div class="sp-shell">
+                <!-- Mobile Topbar -->
+                <div class="sp-topbar d-lg-none">
+                    <button id="sp-toggle" class="sp-hamburger">&#9776;</button>
+                    <div class="flex-grow-1 fw-bold">Student Portal</div>
+                </div>
+                <div id="sp-backdrop" class="sp-backdrop d-lg-none"></div>
+
+                <!-- Sidebar -->
+                <t t-call="ems_student_portal.student_portal_nav"/>
+
+                <!-- Main -->
+                <div class="sp-main">
+                    <div class="sp-main-inner">
+                        <h3 class="fw-bold mb-4">
+                            <i class="fa fa-folder-open text-primary me-2"></i>Lecture Materials
+                        </h3>
+
+                        <t t-if="grouped">
+                            <div class="row g-4">
+                                <t t-foreach="grouped.items()" t-as="grp" t-key="grp[0]">
+                                    <t t-set="subject" t-value="grp[0]"/>
+                                    <t t-set="materials" t-value="grp[1]"/>
+                                    <!-- Fallback keeps color non-empty even if mapping missed -->
+                                    <t t-set="color" t-value="subject_colors.get(subject) or 'hsl(260,64%,46%)'"/>
+
+                                    <div class="col-sm-6 col-md-4">
+                                        <a t-att-href="'/student/materials/%d' % materials[0].id"
+                                           class="text-decoration-none d-block h-100">
+                                            <div class="card shadow-sm border-0 rounded-3 overflow-hidden h-100">
+
+                                                <!-- Colored header -->
+                                                <div class="p-3"
+                                                     t-attf-style="background-color: {{ color }}; color: #fff;">
+                                                    <h5 class="fw-bold mb-1" t-esc="subject"/>
+                                                    <p class="mb-0 small">
+                                                        <i class="fa fa-user me-1"></i>
+                                                        <t t-esc="materials[0].teacher_id.name or ''"/>
+                                                    </p>
+                                                </div>
+
+                                                <!-- White body -->
+                                                <div class="card-body bg-white text-center">
+                                                    <i class="fa fa-eye me-1 text-primary"></i>
+                                                    <span class="text-primary fw-semibold">View Materials</span>
+                                                </div>
+                                            </div>
+                                        </a>
+                                    </div>
+
+
+                                </t>
+                            </div>
+                        </t>
+                        <t t-else="">
+                            <div class="alert alert-info text-center">No materials available yet.</div>
+                        </t>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!--material details page-->
+    <template id="student_material_detail_page" name="Student Material Detail">
+        <t t-call="website.layout">
+            <t t-set="no_header" t-value="True"/>
+            <div class="sp-shell">
+                <div class="sp-topbar d-lg-none">
+                    <button id="sp-toggle" class="sp-hamburger">&#9776;</button>
+                    <div class="flex-grow-1 fw-bold">Student Portal</div>
+                </div>
+                <div id="sp-backdrop" class="sp-backdrop d-lg-none"></div>
+
+                <t t-call="ems_student_portal.student_portal_nav"/>
+
+                <div class="sp-main">
+                    <div class="sp-main-inner">
+                        <a href="/student/materials" class="btn btn-link mb-3">
+                            <i class="fa fa-arrow-left"></i>
+                            Back to Materials
+                        </a>
+
+                        <div class="card shadow-sm border-0 mb-4">
+                            <div class="card-header bg-primary text-white fw-bold">
+                                <t t-esc="material.subject_id.name"/>
+                                -
+                                <t t-esc="material.class_id.name"/>
+                            </div>
+                            <div class="card-body bg-light">
+                                <t t-if="material_lines">
+                                    <div class="list-group">
+                                        <t t-foreach="material_lines" t-as="line" t-key="line.id">
+                                            <div class="list-group-item d-flex justify-content-between align-items-center">
+                                                <div>
+                                                    <i class="fa fa-file-alt text-primary me-2"></i>
+                                                    <strong t-esc="line.topic"/>
+                                                    <t t-if="line.file_url">
+                                                        <div class="mt-1">
+                                                            <a t-att-href="line.file_url" target="_blank"
+                                                               class="text-decoration-none text-info">
+                                                                <i class="fa fa-link me-1"></i>
+                                                                Open Link
+                                                            </a>
+                                                        </div>
+                                                    </t>
+                                                </div>
+                                                <t t-if="line.attachment">
+                                                    <div>
+                                                        <a t-att-href="'/student/materials/view/%d' % line.id"
+                                                           target="_blank"
+                                                           class="btn btn-sm btn-outline-primary me-2">
+                                                            <i class="fa fa-eye"></i>
+                                                            View
+                                                        </a>
+                                                        <a t-att-href="'/student/materials/download/%d' % line.id"
+                                                           class="btn btn-sm btn-outline-secondary">
+                                                            <i class="fa fa-download"></i>
+                                                            Download
+                                                        </a>
+                                                    </div>
+                                                </t>
+                                                <t t-if="not line.attachment and line.file_url">
+                                                    <a t-att-href="line.file_url"
+                                                       target="_blank"
+                                                       class="btn btn-sm btn-outline-success">
+                                                        <i class="fa fa-external-link-alt"></i>
+                                                        Open Link
+                                                    </a>
+                                                </t>
+                                            </div>
+                                        </t>
+                                    </div>
+                                </t>
+                                <t t-else="">
+                                    <div class="alert alert-info text-center p-4">
+                                        No materials have been added yet.
+                                    </div>
+                                </t>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- -->
+    <!--student attendance page-->
+    <template id="student_attendance_page" name="Student Attendance">
+        <!-- Use Odoo's main layout, but hide its header -->
+        <t t-set="no_header" t-value="True"/>
+        <t t-call="website.layout">
+
+            <!-- This is the main shell from your example -->
+            <div class="sp-shell">
+
+                <!-- Mobile topbar & backdrop (from your example) -->
+                <div class="sp-topbar d-lg-none">
+                    <button id="sp-toggle" class="sp-hamburger" aria-label="Open Menu">&#9776;</button>
+                    <div class="flex-grow-1 fw-bold">Student Portal</div>
+                </div>
+                <div id="sp-backdrop" class="sp-backdrop d-lg-none"></div>
+
+                <!-- Sidebar (called just like your example) -->
+                <t t-call="ems_student_portal.student_portal_nav"/>
+
+                <!-- Main Content -->
+                <div class="sp-main">
+                    <div class="sp-main-inner">
+
+                        <!-- This is your specific content for the Attendance page -->
+                        <h3 class="mb-3">My Attendance</h3>
+
+                        <h4 class="mb-3" style="font-weight: 300;">
+                            Yearly Statistics (<span t-esc="stats_year"/>)
+                        </h4>
+
+                        <div class="row mb-3">
+                            <div class="col-lg-3 col-6 mb-3">
+                                <div class="card h-100">
+                                    <div class="card-body text-center">
+                                        <h5 class="card-title text-success">Present</h5>
+                                        <h2 class="display-4 fw-bold">
+                                            <t t-esc="a_stats.get('present', 0)"/>
+                                        </h2>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-6 mb-3">
+                                <div class="card h-100">
+                                    <div class="card-body text-center">
+                                        <h5 class="card-title text-danger">Absent</h5>
+                                        <h2 class="display-4 fw-bold">
+                                            <t t-esc="a_stats.get('absent', 0)"/>
+                                        </h2>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-6 mb-3">
+                                <div class="card h-100">
+                                    <div class="card-body text-center">
+                                        <h5 class="card-title text-info">On Leave</h5>
+                                        <h2 class="display-4 fw-bold">
+                                            <t t-esc="a_stats.get('leave', 0)"/>
+                                        </h2>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-6 mb-3">
+                                <div class="card h-100 bg-light">
+                                    <div class="card-body text-center">
+                                        <h5 class="card-title text-dark">Presence %</h5>
+                                        <h2 class="display-4 fw-bold">
+                                            <t t-esc="a_stats.get('presence_percent', 0)"/>%
+                                        </h2>
+                                        <!--                                        <small class="text-muted d-none d-lg-block">(Excl. leave)</small>-->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card mb-3">
+                            <div class="card-body">
+                                <h5 class="card-title">Filter Attendance Table</h5>
+                                <div class="row g-3">
+
+                                    <form class="col-md-7" method="get" action="/student/attendance">
+                                        <div class="row g-2">
+                                            <div class="col-sm-5">
+                                                <label for="select_month" class="form-label small">Month</label>
+                                                <select name="month" id="select_month"
+                                                        class="form-select form-select-sm">
+                                                    <t t-foreach="month_list" t-as="month_item">
+                                                        <option t-att-value="month_item[0]"
+                                                                t-att-selected="month_item[0] == current_month">
+                                                            <t t-esc="month_item[1]"/>
+                                                        </option>
+                                                    </t>
+                                                </select>
+                                            </div>
+                                            <div class="col-sm-4">
+                                                <label for="select_year" class="form-label small">Year</label>
+                                                <select name="year" id="select_year" class="form-select form-select-sm">
+                                                    <t t-foreach="year_list" t-as="year_item">
+                                                        <option t-att-value="year_item"
+                                                                t-att-selected="year_item == current_year">
+                                                            <t t-esc="year_item"/>
+                                                        </option>
+                                                    </t>
+                                                </select>
+                                                <button type="submit" class="btn btn-primary btn-sm w-50">Find Month
+                                                </button>
+                                            </div>
+                                            <!--                                            <div class="col-sm-3 d-flex align-items-end">-->
+                                            <!--                                                <button type="submit" class="btn btn-primary btn-sm w-50">Go</button>-->
+                                            <!--                                            </div>-->
+                                        </div>
+                                    </form>
+
+                                    <form class="col-md-5" method="get" action="/student/attendance">
+                                        <div class="row g-2">
+                                            <div class="col-sm-8">
+                                                <label for="filter_date" class="form-label small">Specific Date</label>
+                                                <input type="date" name="filter_date" id="filter_date"
+                                                       class="form-control form-control-sm"/>
+                                            </div>
+                                            <div class="col-sm-4 d-flex align-items-end">
+                                                <button type="submit" class="btn btn-secondary btn-sm w-50">Find
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+
+                                <t t-if="filter_mode == 'date'">
+                                    <a href="/student/attendance" class="btn btn-secondary btn-sm mt-2">Clear filter</a>
+                                </t>
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                        </div>
+
+                        <t t-if="filter_mode == 'month'">
+                            <div class="d-flex justify-content-between align-items-center mb-3 p-3 bg-light rounded">
+                                <a t-attf-href="/student/attendance?year=#{prev_month_params['year']}&amp;month=#{prev_month_params['month']}"
+                                   class="btn btn-outline-secondary">
+                                    <i class="fa fa-chevron-left" aria-hidden="true"/>
+                                    Previous
+                                </a>
+
+                                <h4 class="mb-0 text-center" style="color:#34495e; font-weight:bold;">
+                                    <span>
+                                        <t t-esc="display_date_str"/>
+                                    </span>
+
+                                    <div t-if="m_stats" class="small fw-normal mt-1">
+                                        <span class="badge badge-pill badge-success me-1">
+                                            Present:
+                                            <t t-esc="m_stats.get('present', 0)"/>
+                                        </span>
+                                        <span class="badge badge-pill badge-danger me-1">
+                                            Absent:
+                                            <t t-esc="m_stats.get('absent', 0)"/>
+                                        </span>
+                                        <span class="badge badge-pill badge-info">
+                                            Leave:
+                                            <t t-esc="m_stats.get('leave', 0)"/>
+                                        </span>
+                                        <span class="badge badge-pill badge-secondary">
+                                            Presence:<t t-esc="m_stats.get('presence_percent', 0)"/>%
+                                        </span>
+                                    </div>
+                                </h4>
+
+                                <a t-attf-href="/student/attendance?year=#{next_month_params['year']}&amp;month=#{next_month_params['month']}"
+                                   t-attf-class="btn btn-outline-secondary #{'disabled' if disable_next else ''}">
+                                    Next
+                                    <i class="fa fa-chevron-right" aria-hidden="true"/>
+                                </a>
+                            </div>
+                        </t>
+                        <t t-if="filter_mode == 'date'">
+                            <h4 class="mb-3 text-center" style="color:#34495e; font-weight:bold;">
+
+                                <span t-esc="display_date_str"/>
+                            </h4>
+                        </t>
+
+                        <div class="card">
+                            <div class="card-header fw-bold">Attendance History</div>
+                            <div class="table-responsive">
+                                <table class="table table-striped table-hover mb-0">
+                                    <thead class="thead-light">
+                                        <tr>
+                                            <th>Date</th>
+                                            <th>Status</th>
+                                            <th class="d-none d-md-table-cell">Teacher</th>
+                                            <th class="d-none d-md-table-cell">Remark</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-if="attendance_lines and len(attendance_lines) > 0">
+                                            <t t-foreach="attendance_lines" t-as="line">
+                                                <tr>
+                                                    <td>
+                                                        <span t-field="line.sheet_id.date"
+                                                              t-options="{'widget': 'date'}"/>
+                                                    </td>
+                                                    <td>
+                                                        <t t-if="line.status == 'present'">
+                                                            <span class="badge badge-pill badge-success">Present</span>
+                                                        </t>
+                                                        <t t-if="line.status == 'absent'">
+                                                            <span class="badge badge-pill badge-danger">Absent</span>
+                                                        </t>
+                                                        <t t-if="line.status == 'leave'">
+                                                            <span class="badge badge-pill badge-info">On Leave</span>
+                                                        </t>
+                                                    </td>
+                                                    <td class="d-none d-md-table-cell">
+                                                        <span t-esc="line.sheet_id.teacher_id.name or '-'"/>
+                                                    </td>
+                                                    <td class="d-none d-md-table-cell">
+                                                        <span t-esc="line.remark or '-'"/>
+                                                    </td>
+                                                </tr>
+                                            </t>
+                                        </t>
+                                        <t t-else="">
+                                            <tr>
+                                                <td colspan="4" class="text-center text-muted p-4">
+                                                    No attendance records found for this period.
+                                                </td>
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!--  student leave-->
+    <template id="student_leave_list_page" name="Student Leave List">
+        <t t-set="no_header" t-value="True"/>
+        <t t-call="website.layout">
+            <div class="sp-shell">
+                <div class="sp-topbar d-lg-none">
+                    <button id="sp-toggle" class="sp-hamburger" aria-label="Open Menu">&#9776;</button>
+                    <div class="flex-grow-1 fw-bold">Student Portal</div>
+                </div>
+                <div id="sp-backdrop" class="sp-backdrop d-lg-none"></div>
+
+                <t t-call="ems_student_portal.student_portal_nav"/>
+
+                <div class="sp-main">
+                    <div class="sp-main-inner">
+
+                        <div class="d-flex justify-content-between align-itemsV-center mb-3">
+                            <h3 class="mb-0">My Leave Requests</h3>
+                            <a href="/student/leave/apply" class="btn btn-primary">
+                                <i class="fa fa-plus"/>
+                                Apply for Leave
+                            </a>
+                        </div>
+
+                        <div class="card">
+                            <div class="table-responsive">
+                                <table class="table table-striped table-hover mb-0">
+                                    <thead class="thead-light">
+                                        <tr>
+                                            <th>Leave Type</th>
+                                            <th>From Date</th>
+                                            <th>To Date</th>
+                                            <th class="d-none d-md-table-cell">Reason</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-if="leaves and len(leaves) > 0">
+                                            <t t-foreach="leaves" t-as="leave">
+                                                <tr>
+                                                    <td>
+                                                        <span t-esc="leave.leave_type.name or '-'"/>
+                                                    </td>
+                                                    <td>
+                                                        <span t-field="leave.from_date" t-options="{'widget': 'date'}"/>
+                                                    </td>
+                                                    <td>
+                                                        <span t-field="leave.to_date" t-options="{'widget': 'date'}"/>
+                                                    </td>
+                                                    <td class="d-none d-md-table-cell">
+                                                        <span t-esc="leave.reason or '-'"/>
+                                                    </td>
+                                                    <td>
+                                                        <t t-if="leave.state == 'draft'">
+                                                            <span class="badge badge-pill badge-secondary">Draft</span>
+                                                        </t>
+                                                        <t t-if="leave.state == 'approved'">
+                                                            <span class="badge badge-pill badge-success">Approved</span>
+                                                        </t>
+                                                        <t t-if="leave.state == 'rejected'">
+                                                            <span class="badge badge-pill badge-danger">Rejected</span>
+                                                        </t>
+                                                    </td>
+                                                </tr>
+                                            </t>
+                                        </t>
+                                        <t t-else="">
+                                            <tr>
+                                                <td colspan="5" class="text-center text-muted p-4">
+                                                    You have not applied for any leave yet.
+                                                </td>
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+    <!-- leave apply template-->
+    <template id="student_leave_apply_page" name="Apply for Leave">
+        <t t-set="no_header" t-value="True"/>
+        <t t-call="website.layout">
+            <div class="sp-shell">
+                <div class="sp-topbar d-lg-none">
+                    <button id="sp-toggle" class="sp-hamburger" aria-label="Open Menu">&#9776;</button>
+                    <div class="flex-grow-1 fw-bold">Student Portal</div>
+                </div>
+                <div id="sp-backdrop" class="sp-backdrop d-lg-none"></div>
+
+                <t t-call="ems_student_portal.student_portal_nav"/>
+
+                <div class="sp-main">
+                    <div class="sp-main-inner">
+
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h3 class="mb-0">Apply for Leave</h3>
+                            <a href="/student/leave" class="btn btn-light border">
+                                <i class="fa fa-chevron-left small"/>
+                                Back to List
+                            </a>
+                        </div>
+
+                        <div id="form-error-placeholder"/>
+
+                        <t t-if="error">
+                            <div class="alert alert-danger" role="alert">
+                                <t t-esc="error"/>
+                            </div>
+                        </t>
+
+                        <div class="card">
+                            <div class="card-body">
+                                <form id="leave_apply_form" action="/student/leave/apply" method="post"
+                                      enctype="multipart/form-data">
+                                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="form-label" for="leave_type_id">Leave Type</label>
+                                                <select class="form-control" name="leave_type_id" id="leave_type_id"
+                                                        required="required">
+                                                    <option value="">Select a leave type...</option>
+                                                    <t t-foreach="leave_types" t-as="lt">
+                                                        <option t-att-value="lt.id">
+                                                            <t t-esc="lt.name"/>
+                                                        </option>
+                                                    </t>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="form-label" for="faculty_id">Assigned Teacher</label>
+                                                <select class="form-control" name="faculty_id" id="faculty_id"
+                                                        required="required">
+                                                    <option value="">Select a teacher...</option>
+                                                    <t t-foreach="all_teachers" t-as="teacher">
+                                                        <option t-att-value="teacher.id">
+                                                            <t t-esc="teacher.name"/>
+                                                        </option>
+                                                    </t>
+                                                </select>
+                                                <small class="form-text text-muted">Your leave request will be sent to
+                                                    this teacher.
+                                                </small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="form-label" for="from_date">From Date</label>
+                                                <input type="date" class="form-control" name="from_date" id="from_date"
+                                                       required="required"/>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="form-label" for="to_date">To Date</label>
+                                                <input type="date" class="form-control" name="to_date" id="to_date"
+                                                       required="required"/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label" for="reason">Reason</label>
+                                        <textarea class="form-control" name="reason" id="reason" rows="4"
+                                                  placeholder="Please specify the reason for your leave..."></textarea>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label" for="supporting_document">
+                                            Supporting Document
+                                            <span id="doc_required_text" class="text-danger" style="display: none;">
+                                                (Required)
+                                            </span>
+                                        </label>
+                                        <input type="file" class="form-control-file" name="supporting_document"
+                                               id="supporting_document"/>
+                                        <small class="form-text text-muted">You can attach a medical certificate or
+                                            other supporting file.
+                                        </small>
+                                    </div>
+                                    <div class="mt-4">
+                                        <button type="submit" class="btn btn-primary">Submit Request</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <script type="text/javascript">
+                $(document).ready(function () {
+                var $leaveTypeSelect = $('#leave_type_id');
+                var $fileInput = $('#supporting_document');
+                var $requiredText = $('#doc_required_text');
+                var $form = $('#leave_apply_form');
+                var $errorPlaceholder = $('#form-error-placeholder');
+
+                function checkLeaveType() {
+                // Get the TEXT of the selected option
+                var selectedText = $leaveTypeSelect.find('option:selected').text().trim().toLowerCase();
+
+                if (selectedText.includes('sick')) {
+                $requiredText.show();
+                // Add HTML5 required attribute for browser validation
+                $fileInput.attr('required', true);
+                } else {
+                $requiredText.hide();
+                // Remove HTML5 required attribute
+                $fileInput.removeAttr('required');
+                }
+                }
+
+                // Check when the page loads (in case of form re-load with error)
+                checkLeaveType();
+
+                // Check again every time the leave type is changed
+                $leaveTypeSelect.on('change', function() {
+                checkLeaveType();
+                });
+
+                // Also, add a final check on form submit for better UX
+                $form.on('submit', function(e) {
+                var selectedText = $leaveTypeSelect.find('option:selected').text().trim().toLowerCase();
+                var fileIsMissing = $fileInput[0].files.length === 0;
+
+                if (selectedText.includes('sick') &amp;&amp; fileIsMissing) {
+                // 1. Stop the form from submitting
+                e.preventDefault();
+
+                // 2. Remove any old errors
+                $errorPlaceholder.empty();
+                $('.alert-danger').remove(); // Remove server-side error if it exists
+
+                // 3. Show a new error
+                var errorMsg = 'A supporting document is required for sick leave. Please attach a file.';
+                $errorPlaceholder.html('');
+
+                // 4. Focus the file input
+                $fileInput.focus();
+                }
+                });
+                });
+            </script>
+        </t>
+    </template>
+
+    <template id="student_pre_evaluation_page">
+        <t t-call="website.layout">
+            <t t-set="no_header" t-value="True"/>
+
+            <div class="sp-shell">
+                <div class="sp-topbar d-lg-none">
+                    <button id="sp-toggle" class="sp-hamburger">&#9776;</button>
+                    <div class="flex-grow-1 fw-bold">Student Portal</div>
+                </div>
+
+                <!-- ✅ BACKDROP -->
+                <div id="sp-backdrop" class="sp-backdrop d-lg-none"></div>
+                <t t-call="ems_student_portal.student_portal_nav"/>
+
+                <div class="sp-main">
+                    <div class="sp-main-inner">
+                        <h3 class="fw-bold mb-4">
+                            <i class="fa fa-clipboard-check text-primary me-2"></i>
+                            Assessments
+                        </h3>
+
+                        <div class="row g-4">
+                            <t t-foreach="evaluations" t-as="ev">
+                                <div class="col-md-4">
+                                    <a t-att-href="'/student/pre-evaluations/%d' % ev.id"
+                                       class="text-decoration-none">
+                                        <div class="card shadow-sm border-0 h-100">
+                                            <div class="card-header bg-primary text-white">
+                                                <strong t-esc="ev.title"/>
+                                            </div>
+                                            <div class="card-body">
+                                                <p class="mb-1">
+                                                    <i class="fa fa-book me-1"></i>
+                                                    <t t-esc="ev.subject_id.name"/>
+                                                </p>
+                                                <p class="mb-1">
+                                                    <i class="fa fa-user me-1"></i>
+                                                    <t t-esc="ev.teacher_id.name"/>
+                                                </p>
+                                                <p class="mb-0 text-muted">
+                                                    <i class="fa fa-calendar me-1"></i>
+                                                    <t t-esc="ev.academic_year_id.name"/>
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </div>
+                            </t>
+                        </div>
+
+                        <t t-if="not evaluations">
+                            <div class="alert alert-info text-center">
+                                No assessments available.
+                            </div>
+                        </t>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="student_pre_evaluation_detail_page">
+        <t t-call="website.layout">
+            <t t-set="no_header" t-value="True"/>
+
+            <div class="sp-shell">
+                <t t-call="ems_student_portal.student_portal_nav"/>
+
+                <div class="sp-main">
+                    <div class="sp-main-inner">
+                        <a href="/student/pre-evaluations" class="btn btn-link mb-3">
+                            <i class="fa fa-arrow-left"></i>
+                            Back
+                        </a>
+
+                        <div class="card shadow-sm border-0">
+                            <div class="card-header bg-primary text-white">
+                                <t t-esc="evaluation.title"/>
+                            </div>
+
+                            <div class="card-body">
+                                <p>
+                                    <strong>Subject:</strong>
+                                    <t t-esc="evaluation.subject_id.name"/>
+                                </p>
+                                <p>
+                                    <strong>Teacher:</strong>
+                                    <t t-esc="evaluation.teacher_id.name"/>
+                                </p>
+
+                                <t t-if="line and line.attachment_id">
+                                    <a t-att-href="'/student/pre-evaluations/view/%d' % line.id"
+                                       target="_blank"
+                                       class="btn btn-outline-primary me-2">
+                                        <i class="fa fa-eye"></i>
+                                        View
+                                    </a>
+
+                                    <a t-att-href="'/student/pre-evaluations/download/%d' % line.id"
+                                       class="btn btn-outline-secondary">
+                                        <i class="fa fa-download"></i>
+                                        Download
+                                    </a>
+                                </t>
+
+                                <t t-if="not line or not line.attachment_id">
+                                    <div class="alert alert-warning mt-3">
+                                        No evaluation file uploaded yet.
+                                    </div>
+                                </t>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+
+</odoo>

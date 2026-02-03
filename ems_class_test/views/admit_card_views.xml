@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Admit Card list/form -->
+    <record id="view_student_admit_card_tree" model="ir.ui.view">
+        <field name="name">student.admit.card.tree</field>
+        <field name="model">student.admit.card</field>
+        <field name="arch" type="xml">
+            <tree string="Admit Cards">
+                <field name="name"/>
+                <field name="class_id"/>
+                <field name="student_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_student_admit_card_form" model="ir.ui.view">
+        <field name="name">student.admit.card.form</field>
+        <field name="model">student.admit.card</field>
+        <field name="arch" type="xml">
+            <form string="Admit Card">
+                <header>
+                    <button name="action_print_card" type="object"
+                            string="Print Admit Card" class="btn-primary"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="class_id" required="1"/>
+                        <field name="student_id"
+                               domain="[('class_id','=', class_id)]"
+                               options="{'no_create': True}"/>
+                        <field name="exam_name" placeholder="e.g. Final Term Examination 2022–2023" required="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+    <record id="action_student_admit_card" model="ir.actions.act_window">
+        <field name="name">Admit Card</field>
+        <field name="res_model">student.admit.card</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_student_admit_card"
+              name="Admit Card"
+              parent="openeducat_core.menu_op_school_config_activity"
+              action="action_student_admit_card"
+              sequence="12"/>
+
+    <!-- Popup (wizard) -->
+    <record id="view_student_admit_card_override_wizard" model="ir.ui.view">
+        <field name="name">student.admit.card.override.wizard.form</field>
+        <field name="model">student.admit.card.override.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Due Confirmation">
+                <group>
+                    <!-- Use o_form_label so no 'for' is required -->
+                    <div class="o_form_label">This student has an outstanding due amount.</div>
+                    <group>
+                        <field name="admit_id" invisible="1"/>
+                        <field name="currency_id" invisible="1"/>
+                        <field name="due_amount" readonly="1"/>
+                        <field name="reason"
+                               placeholder="Why are you issuing the admit card despite dues? (Shown on card)"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_confirm_issue" type="object" class="btn-primary" string="Issue &amp; Print"/>
+                    <button name="action_cancel" special="cancel" string="Cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

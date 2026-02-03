@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_school_pre_evaluation" model="ir.actions.act_window">
+        <field name="name">Pre Evaluation</field>
+        <field name="res_model">school.pre.evaluation</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_pre_evaluation"
+              name="Pre Evaluation"
+              parent="openeducat_core.menu_op_evaluation_config_activity"
+              action="action_school_pre_evaluation"
+              sequence="13"/>
+
+
+    <record id="view_school_pre_evaluation_form" model="ir.ui.view">
+        <field name="name">school.pre.evaluation.form</field>
+        <field name="model">school.pre.evaluation</field>
+        <field name="arch" type="xml">
+            <form string="Pre Evaluation">
+                <header>
+                    <button name="action_get_students"
+                            string="Get Students"
+                            type="object"
+                            class="btn-primary"/>
+                </header>
+
+                <sheet>
+                    <group col="4">
+                        <field name="title"/>
+                        <field name="class_id"/>
+                        <field name="teacher_id"/>
+                        <field name="subject_id"/>
+                        <field name="academic_year_id"/>
+                    </group>
+
+                    <separator string="Students"/>
+                    <field name="line_ids">
+                        <tree>
+                            <field name="student_id"/>
+
+                            <!-- REQUIRED: invisible field for attrs -->
+                            <field name="attachment_id" invisible="1"/>
+
+                            <button name="action_open_upload_wizard"
+                                    type="object"
+                                    string="Upload"
+                                    icon="fa-upload"/>
+
+                            <button name="action_view_attachment"
+                                    type="object"
+                                    string="View"
+                                    icon="fa-eye"
+                                    attrs="{'invisible': [('attachment_id','=',False)]}"/>
+
+                            <button name="action_download_attachment"
+                                    type="object"
+                                    string="Download"
+                                    icon="fa-download"
+                                    attrs="{'invisible': [('attachment_id','=',False)]}"/>
+                        </tree>
+                    </field>
+
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+    <record id="view_school_pre_evaluation_tree" model="ir.ui.view">
+        <field name="name">school.pre.evaluation.tree</field>
+        <field name="model">school.pre.evaluation</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="class_id"/>
+                <field name="subject_id"/>
+                <field name="academic_year_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_pre_eval_upload_wizard_form" model="ir.ui.view">
+        <field name="name">pre.eval.upload.wizard.form</field>
+        <field name="model">pre.eval.upload.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Upload File">
+                <group>
+                    <!-- 🔥 filename attribute is REQUIRED -->
+                    <field name="attachment" filename="filename"/>
+                </group>
+                <footer>
+                    <button name="action_upload"
+                            type="object"
+                            string="Upload"
+                            class="btn-primary"/>
+                    <button string="Cancel"
+                            special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+
+</odoo>

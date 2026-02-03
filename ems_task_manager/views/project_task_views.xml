@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Inherit the standard task form -->
+    <record id="view_task_form_add_checklist_log" model="ir.ui.view">
+        <field name="name">project.task.form.add.checklist.log</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_form2"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//sheet/notebook" position="inside">
+                <page string="Checklist">
+                    <group>
+                        <field name="checklist_progress" widget="progressbar" readonly="1"/>
+                    </group>
+                    <field name="checklist_ids" context="{'default_task_id': active_id}">
+                        <tree editable="bottom">
+                            <field name="sequence" widget="handle"/>
+                            <field name="name"/>
+                            <field name="is_done"/>
+                        </tree>
+                    </field>
+                </page>
+
+                <page string="Assignee Log">
+                    <field name="assignee_log" widget="html"
+                           placeholder="Drop notes, links, meeting minutes, etc."/>
+                </page>
+            </xpath>
+
+        </field>
+    </record>
+
+    <record id="project_task_form_multi_users" model="ir.ui.view">
+        <field name="name">project.task.form.multi.users</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_form2"/>
+        <field name="arch" type="xml">
+
+            <!-- Keep user_id (required by context), but hide it -->
+            <xpath expr="//field[@name='user_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+
+            <!-- Add multi-employee field after user_id -->
+            <xpath expr="//field[@name='user_id']" position="after">
+                <field name="assigned_user_ids" widget="many2many_tags"/>
+            </xpath>
+
+        </field>
+    </record>
+
+    <record id="view_task_quick_create_add_deadline" model="ir.ui.view">
+        <field name="name">project.task.quick.create.add.deadline</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.quick_create_task_form"/>
+
+        <field name="arch" type="xml">
+
+            <!-- Insert date_deadline after project_id -->
+            <xpath expr="//field[@name='project_id']" position="after">
+                <field name="date_deadline" placeholder="Deadline"/>
+            </xpath>
+
+        </field>
+    </record>
+
+
+    <record id="view_task_kanban_header_like_ems" model="ir.ui.view">
+        <field name="name">project.task.kanban.header.like.ems</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_kanban"/>
+        <field name="arch" type="xml">
+
+            <!-- Insert palette just before the top block INSIDE rendered template -->
+            <xpath expr="//div[@class='o_kanban_record_top']" position="before">
+
+                <t t-set="palette"
+                   t-value="['#00BCD4','#8BC34A','#FF9800','#9C27B0',
+                                     '#03A9F4','#FF5722','#607D8B','#795548',
+                                     '#4CAF50','#E91E63']"/>
+                <t t-set="idx" t-value="(record.stage_id.raw_value or 0) % palette.length"/>
+                <t t-set="stage_color" t-value="palette[idx]"/>
+
+            </xpath>
+
+            <xpath expr="//div[@class='o_kanban_record_top']" position="replace">
+
+                <div class="o_kanban_record_top"
+                     t-att-style="'background:'+stage_color+
+                      '; color:white; padding:10px;' +
+                      'border-top-left-radius:6px;' +
+                      'border-top-right-radius:6px;' +
+                      'border-left:6px solid ' + stage_color +
+                      '; display:flex; flex-direction:column; align-items:flex-start;'">
+
+                    <!-- TITLE -->
+                    <div style="margin-bottom:6px; width:100%;">
+                        <strong style="font-size:15px; display:block;">
+                            <field name="name"/>
+                        </strong>
+                    </div>
+
+                    <!-- STAGE BADGE -->
+                    <div style="margin-bottom:6px; width:100%;">
+                        <span class="badge badge-light"
+                              style="color:#333; background:white;
+                         padding:3px 8px; border-radius:4px;
+                         display:inline-block;">
+                            <field name="stage_id"/>
+                        </span>
+                    </div>
+
+                    <!-- PROJECT -->
+                    <div style="font-size:12px; margin-bottom:4px; width:100%;">
+                        <i class="fa fa-folder-open" style="margin-right:4px;"/>
+                        <field name="project_id"/>
+
+                        <!-- Show general task label if exists -->
+                        <t t-if="record.general_task and record.general_task.value">
+                            <span>—</span>
+                            <span>
+                                <t t-esc="record.general_task.value[1]"/>
+                            </span>
+                        </t>
+                    </div>
+
+
+                    <!-- USER -->
+                    <div style="font-size:12px; margin-bottom:4px; width:100%;">
+                        <i class="fa fa-user" style="margin-right:4px;"/>
+                        <field name="user_id"/>
+                    </div>
+
+                    <xpath expr="//kanban" position="inside">
+                        <field name="assigned_user_ids"/>
+                    </xpath>
+
+                    <!-- Multiple users -->
+                    <div t-if="record.assigned_user_ids.value"
+                         style="font-size:12px; width:100%; display:flex; flex-wrap:wrap; gap:4px; align-items:center;">
+
+                        <i class="fa fa-users" style="margin-right:4px;"/>
+
+                        <t t-foreach="record.assigned_user_ids.value" t-as="u">
+                            <span style="
+            background:white;
+            color:#333;
+            padding:2px 6px;
+            border-radius:4px;
+            font-size:11px;
+            display:inline-block;">
+                                <t t-esc="u[1]"/>
+                            </span>
+                        </t>
+
+                    </div>
+
+                    <!-- DEADLINE -->
+                    <div t-if="record.date_deadline.raw_value"
+                         style="font-size:12px; width:100%;">
+                        <i class="fa fa-clock-o" style="margin-right:4px;"/>
+                        <field name="date_deadline"/>
+                    </div>
+
+                </div>
+
+            </xpath>
+
+
+            <!-- Replace the default header -->
+            <!--                    <xpath expr="//div[@class='o_kanban_record_top']" position="replace">-->
+
+            <!--                        <div class="o_kanban_record_top"-->
+            <!--                             t-att-style="'background:' + stage_color +-->
+            <!--                                          '; color:white; padding:10px;' +-->
+            <!--                                          'border-top-left-radius:6px;' +-->
+            <!--                                          'border-top-right-radius:6px;' +-->
+            <!--                                          'border-left:6px solid ' + stage_color">-->
+
+            <!--                            <div style="display:flex; justify-content:space-between; align-items:center;">-->
+            <!--                                <strong style="font-size:15px;">-->
+            <!--                                    <field name="name"/>-->
+            <!--                                </strong>-->
+            <!--                                <span class="badge badge-light" style="color:#333;">-->
+            <!--                                    <field name="stage_id"/>-->
+            <!--                                </span>-->
+            <!--                            </div>-->
+
+            <!--                            <div style="font-size:12px; margin-top:4px;">-->
+            <!--                                <i class="fa fa-folder-open" style="margin-right:4px;"></i>-->
+            <!--                                <field name="project_id"/>-->
+            <!--                            </div>-->
+
+            <!--                            <div style="font-size:12px;">-->
+            <!--                                <i class="fa fa-user" style="margin-right:4px;"></i>-->
+            <!--                                <field name="user_id"/>-->
+            <!--                            </div>-->
+
+            <!--                            <div t-if="record.date_deadline.raw_value" style="font-size:12px;">-->
+            <!--                                <i class="fa fa-clock-o" style="margin-right:4px;"></i>-->
+            <!--                                <field name="date_deadline"/>-->
+            <!--                            </div>-->
+
+            <!--                        </div>-->
+
+            <!--                    </xpath>-->
+
+        </field>
+    </record>
+
+
+</odoo>

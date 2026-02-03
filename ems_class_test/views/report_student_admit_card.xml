@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--reports-->
+<odoo>
+    <!-- BODY (no layout here) -->
+    <template id="report_student_admit_card_body">
+        <div style="width:100%; padding:10px;">
+
+            <!-- Outer rounded border box for each card -->
+            <div style="
+            border:2px solid #00AEEF;
+            border-radius:15px;
+            padding:25px 35px;
+            width:95%;
+            margin:auto;
+            font-family:'Arial';
+            font-size:13px;
+            page-break-inside: avoid;
+            box-sizing: border-box;
+        ">
+
+                <!-- Header -->
+                <table style="width:100%; border-collapse:collapse;">
+                    <tr>
+                        <!-- Logo -->
+                        <td style="width:25%; vertical-align:middle;">
+                            <img t-if="user and user.company_id and user.company_id.logo"
+                                 t-att-src="'/web/image/res.company/%s/logo' % user.company_id.id"
+                                 style="max-height:70px; max-width:100%; object-fit:contain;"/>
+                        </td>
+
+                        <!-- School Title -->
+                        <td style="width:50%; text-align:center; vertical-align:middle;">
+                            <div style="
+                            white-space:nowrap;
+                            font-size:20px;
+                            font-weight:bold;
+                            text-transform:uppercase;
+                            letter-spacing:0.5px;
+                        ">
+                                DAFFODIL INTERNATIONAL SCHOOL
+                            </div>
+
+                            <div style="font-size:13px; margin-top:3px;">
+                                Branch:
+                                <t t-esc="o.class_id.branch or ''"/>
+                            </div>
+
+                            <div style="font-size:13px; margin-top:3px;">
+                                <t t-esc="o.exam_name"/>
+                            </div>
+
+                            <!-- "ADMIT CARD" box -->
+                            <div style="margin-top:5px;">
+                                <span style="
+                                display:inline-block;
+                                border:2px solid #000;
+                                padding:3px 12px;
+                                font-weight:bold;
+                                font-size:13px;
+                                border-radius:4px;
+                                white-space:nowrap;
+                            ">
+                                    ADMIT CARD
+                                </span>
+                            </div>
+                        </td>
+
+                        <td style="width:25%;"></td>
+                    </tr>
+                </table>
+
+                <!-- Student Info -->
+                <table style="width:100%; margin-top:25px; font-size:14px; border-collapse:collapse;">
+                    <tbody>
+                        <tr>
+                            <td style="width:100%; padding:6px 0;">
+                                <strong>Name of the Student:</strong>
+                                <span t-esc="o.student_id.name or ''"/>
+                            </td>
+                        </tr>
+                        <!-- Grade & ID in same row -->
+                        <tr>
+                            <td style="width:50%; padding:6px 0; text-align:left; white-space:nowrap;">
+                                <strong>Grade:</strong>
+                                <span t-esc="o.class_id.display_name or ''"/>
+                            </td>
+
+                            <td style="width:50%; padding:6px 0; text-align:right; white-space:nowrap;">
+                                <strong>ID:</strong>
+                                <span t-esc="o.student_id.pid or ''"/>
+                            </td>
+                        </tr>
+
+                    </tbody>
+                </table>
+
+                <!-- Signature Section -->
+                <table style="width:100%; margin-top:45px; font-size:13px; border-collapse:collapse;">
+                    <tr>
+                        <td style="width:50%; text-align:left;">
+                            <div style="height:25px;"></div>
+                            ___________________________
+                            <br/>
+                            Account
+                        </td>
+                        <td style="width:50%; text-align:right;">
+                            <div style="height:25px;"></div>
+                            ___________________________
+                            <br/>
+                            VP/ Principal
+                        </td>
+                    </tr>
+                </table>
+
+                <!-- NB Note -->
+                <div style="margin-top:25px; text-align:left; font-size:12px;">
+                    <p style="margin:0;">
+                        <strong>NB:</strong>
+                        Student is instructed to keep Admit Card while appearing at Examination.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Gap between cards -->
+            <div style="margin-top:20px;"></div>
+        </div>
+    </template>
+
+    <!--     WRAPPER (guarantees a <main>) -->
+    <template id="report_student_admit_card">
+        <t t-call="web.basic_layout">
+            <t t-foreach="docs" t-as="o">
+                <div class="page">
+                    <t t-call="ems_class_test.report_student_admit_card_body"/>
+                </div>
+            </t>
+        </t>
+    </template>
+
+    <!-- Action MUST reference the WRAPPER above -->
+    <report
+            id="action_report_student_admit_card"
+            model="student.admit.card"
+            string="Admit Card (PDF)"
+            name="ems_class_test.report_student_admit_card"
+            file="ems_class_test.report_student_admit_card"
+            report_type="qweb-pdf"
+            print_report_name="'Admit_%s_%s' % ((object.class_id.display_name or '').replace('/','-'), (object.student_id.display_name or '').replace('/','-'))"
+    />
+
+</odoo>

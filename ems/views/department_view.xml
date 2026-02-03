@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+     <record model="ir.actions.act_window" id="openeducat_core.act_open_op_department_view">
+            <field name="name">Medium</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">op.department</field>
+            <field name="binding_view_types">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[]</field>
+            <field name="context">{}</field>
+        </record>
+    <record id="view_op_department_form_inherit" model="ir.ui.view">
+        <field name="name">op.department.form.inherit</field>
+        <field name="model">op.department</field>
+        <field name="inherit_id" ref="openeducat_core.view_op_department_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="before">
+                <field name="sequence"/>
+            </xpath>
+<!--            <xpath expr="//field[@name='code']" position="after">-->
+<!--                <field name="faculty_id"/>-->
+<!--            </xpath>-->
+            <xpath expr="//field[@name='parent_id']" position="replace"/>
+        </field>
+    </record>
+
+    <record id="view_op_department_tree_inherit" model="ir.ui.view">
+        <field name="name">op.department.tree.inherit</field>
+        <field name="model">op.department</field>
+        <field name="inherit_id" ref="openeducat_core.view_op_department_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='code']" position="after">
+                <field name="faculty_id"/>
+            </xpath>
+             <xpath expr="//field[@name='name']" position="before">
+                <field name="sequence"/>
+            </xpath>
+            <xpath expr="//field[@name='parent_id']" position="replace"/>
+            <xpath expr="//field[@name='faculty_id']" position="replace"/>
+        </field>
+    </record>
+</odoo>

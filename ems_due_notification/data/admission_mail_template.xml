@@ -1,0 +1,35 @@
+<odoo>
+    <data>
+        <record id="admission_confirmation_mail" model="mail.template">
+            <field name="name">Admission Confirmation Mail</field>
+            <field name="model_id" ref="openeducat_admission.model_op_admission"/>
+            <field name="subject">New Admission: ${object.first_name}</field>
+<!--            <field name="email_from">${(object.company_id.email or 'admin@example.com')}</field>-->
+            <field name="email_to">principal.dhk@dis.edu.bd</field>
+            <field name="auto_delete" eval="True"/>
+            <field name="body_html">
+                <![CDATA[
+                <p>Dear Principal,</p>
+
+                <p>
+                    We are pleased to inform you that <b>${object.first_name} ${object.last_name or ''}</b>
+                    has been successfully admitted.
+                </p>
+
+                <p><b>Admission Details:</b></p>
+                <ul>
+                    <li><b>Class:</b> ${object.class_id.name}</li>
+                    <li><b>Medium:</b> ${object.medium_id.name}</li>
+                    <li><b>Division:</b> ${object.division_id.name}</li>
+                    <li><b>Academic Year:</b> ${object.year.name}</li>
+<!--                    <li><b>Roll No:</b> ${object.roll_no}</li>-->
+                    <li><b>PID:</b> ${object.pid}</li>
+                </ul>
+
+                <p>Regards, <br/>
+                Admission Department</p>
+                ]]>
+            </field>
+        </record>
+    </data>
+</odoo>

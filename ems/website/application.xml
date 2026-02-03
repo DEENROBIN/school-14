@@ -1,0 +1,651 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>>
+    <template id="template_application">
+        <t t-call="website.layout">
+            <div id="wrap">
+                <div class="oe_structure">
+                    <div class="container">
+                        <!--action="/create/application"-->
+                        <form id="application_form" action="" method="POST" enctype="multipart/form-data">
+                            <input type="hidden" name="csrf_token" id="csrf_token" t-att-value="request.csrf_token()"/>
+                            <div class="card">
+                                <h5 class="card-header text-center bg-primary">
+                                    <strong>Application Form</strong>
+                                </h5>
+                                <div class="card-body">
+                                    <div class="row d-flex">
+                                        <div class="col-4 align-self-center">
+                                            <div class="form-group row">
+                                                <label for="title" class="col-sm-4 col-form-label">Title</label>
+                                                <div class="col-sm-8">
+                                                    <select name="title" id="title" class="form-control">
+                                                        <option value=""></option>
+                                                        <t t-foreach="titles" t-as="title">
+                                                            <option t-att-value="title.id">
+                                                                <t t-esc="title.name"/>
+                                                            </option>
+                                                        </t>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-6 align-self-center">
+                                            <div class="form-group row">
+                                                <label for="first_name" class="col-sm-4 col-form-label">First Name
+                                                    <span class="text-danger">*</span>
+                                                </label>
+                                                <div class="col-sm-8">
+                                                    <input type="text" name="first_name" id="first_name"
+                                                           class="form-control"
+                                                           placeholder="First Name" required="true"/>
+                                                </div>
+                                            </div>
+                                            <div class="form-group row">
+                                                <label for="middle_name" class="col-sm-4 col-form-label">Middle Name
+                                                </label>
+                                                <div class="col-sm-8">
+                                                    <input type="text" name="middle_name" id="middle_name"
+                                                           class="form-control"
+                                                           placeholder="Middle Name"/>
+                                                </div>
+                                            </div>
+                                            <div class="form-group row">
+                                                <label for="last_name" class="col-sm-4 col-form-label">Last Name
+                                                    <span class="text-danger">*</span>
+                                                </label>
+                                                <div class="col-sm-8">
+                                                    <input type="text" name="last_name" id="last_name"
+                                                           class="form-control"
+                                                           placeholder="Last Name" required="true"/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-2">
+                                            <div class="form-group">
+                                                <input type="file" name="image" id="image" class="dropify form-control"
+                                                       data-height="150" data-allowed-file-extensions="jpg jpeg png"
+                                                       required="true"/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <h5 class="card-title bg-dark text-light py-2">
+                                        <strong>Admission Details</strong>
+                                    </h5>
+                                    <hr/>
+                                    <div class="row">
+                                        <div class="col">
+                                            <div class="form-group row">
+                                                <label for="faculty_id" class="col-sm-4 col-form-label">Faculty
+                                                    <span class="text-danger">*</span>
+                                                </label>
+                                                <div class="col-sm-8">
+                                                    <select name="faculty_id" id="faculty_id" class="form-control"
+                                                            required="true">
+                                                        <option value="">Choose Faculty</option>
+                                                        <t t-foreach="faculties" t-as="faculty">
+                                                            <option t-att-value="faculty.id">
+                                                                <t t-esc="faculty.name"/>
+                                                            </option>
+                                                        </t>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col">
+                                            <div class="form-group row">
+                                                <label for="department_id" class="col-sm-4 col-form-label">Department
+                                                    <span class="text-danger">*</span>
+                                                </label>
+                                                <div class="col-sm-8">
+                                                    <select name="department_id" id="department_id"
+                                                            class="form-control" required="true">
+                                                        <option value="">Choose Department</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <h5 class="card-title bg-dark text-light py-2">
+                                        <strong>Educational Details</strong>
+                                    </h5>
+                                    <div class="col-md-12 table-responsive">
+                                        <table class="table table-sm table-striped">
+                                            <tbody>
+                                                <tr>
+                                                    <th>Qualification</th>
+                                                    <th>Board</th>
+                                                    <th>Group</th>
+                                                    <th>Roll No</th>
+                                                    <th>Passing Year</th>
+                                                    <th>Result</th>
+                                                </tr>
+                                                <tr>
+                                                    <td>
+                                                        <select name="qualification_id" id="qualification_id"
+                                                                class="form-control"
+                                                                required="true">
+                                                            <option value="">Select Qualification</option>
+                                                            <t t-foreach="qualifications" t-as="qualification">
+                                                                <option t-att-value="qualification.id">
+                                                                    <t t-esc="qualification.name"/>
+                                                                </option>
+                                                            </t>
+                                                        </select>
+                                                    </td>
+                                                    <td>
+                                                        <select name="board_id" id="board_id" class="form-control"
+                                                                required="true">
+                                                            <option value="">Select Board</option>
+                                                            <t t-foreach="boards" t-as="board">
+                                                                <option t-att-value="board.id">
+                                                                    <t t-esc="board.name"/>
+                                                                </option>
+                                                            </t>
+                                                        </select>
+                                                        <!--<input type="text" name="ssc_board" id="ssc_board"-->
+                                                        <!--class="form-control"/>-->
+                                                    </td>
+                                                    <td>
+                                                        <select name="group_id" id="group_id" class="form-control"
+                                                                required="true">
+                                                            <option value="">Select Group</option>
+                                                            <t t-foreach="groups" t-as="group">
+                                                                <option t-att-value="group.id">
+                                                                    <t t-esc="group.name"/>
+                                                                </option>
+                                                            </t>
+                                                        </select>
+                                                        <!--<input type="text" name="ssc_group" id="ssc_group"-->
+                                                        <!--class="form-control"/>-->
+                                                    </td>
+                                                    <td>
+                                                        <input type="number" name="roll_no"
+                                                               id="roll_no" class="form-control"
+                                                               required="true"/>
+                                                    </td>
+                                                    <td>
+                                                        <input type="number" name="passing_year"
+                                                               id="passing_year" class="form-control"
+                                                               required="true"/>
+                                                    </td>
+                                                    <td>
+                                                        <input type="number" name="result" id="result"
+                                                               class="form-control" min="0" step="0.01" max="5"
+                                                               placeholder="0.00" required="true"/>
+                                                    </td>
+                                                </tr>
+                                                <!--                                                <tr>-->
+                                                <!--                                                    <td>HSC/Equivalent-->
+                                                <!--                                                        <span class="text-danger">*</span>-->
+                                                <!--                                                    </td>-->
+                                                <!--                                                    <td>-->
+                                                <!--                                                        <select name="hsc_board" id="hsc_board" class="form-control"-->
+                                                <!--                                                                required="true">-->
+                                                <!--                                                            <option value="">Select Board</option>-->
+                                                <!--                                                            <t t-foreach="boards" t-as="board">-->
+                                                <!--                                                                <option t-att-value="board.id">-->
+                                                <!--                                                                    <t t-esc="board.name"/>-->
+                                                <!--                                                                </option>-->
+                                                <!--                                                            </t>-->
+                                                <!--                                                        </select>-->
+                                                <!--                                                        &lt;!&ndash;<input type="text" name="hsc_board" id="hsc_board"&ndash;&gt;-->
+                                                <!--                                                        &lt;!&ndash;class="form-control"/>&ndash;&gt;-->
+                                                <!--                                                    </td>-->
+                                                <!--                                                    <td>-->
+                                                <!--                                                        <select name="hsc_group" id="hsc_group" class="form-control"-->
+                                                <!--                                                                required="true">-->
+                                                <!--                                                            <option value="">Select Group</option>-->
+                                                <!--                                                            <option value="science">Science</option>-->
+                                                <!--                                                            <option value="business_studies">Business Studies</option>-->
+                                                <!--                                                            <option value="humanities">Humanities</option>-->
+                                                <!--                                                        </select>-->
+                                                <!--                                                        &lt;!&ndash;<input type="text" name="hsc_group" id="hsc_group"&ndash;&gt;-->
+                                                <!--                                                        &lt;!&ndash;class="form-control"/>&ndash;&gt;-->
+                                                <!--                                                    </td>-->
+                                                <!--                                                    <td>-->
+                                                <!--                                                        <input type="number" name="hsc_roll"-->
+                                                <!--                                                               id="hsc_roll" class="form-control"-->
+                                                <!--                                                               required="true"/>-->
+                                                <!--                                                    </td>-->
+                                                <!--                                                    <td>-->
+                                                <!--                                                        <input type="number" name="hsc_passing_year"-->
+                                                <!--                                                               id="hsc_passing_year" class="form-control"-->
+                                                <!--                                                               required="true"/>-->
+                                                <!--                                                    </td>-->
+                                                <!--                                                    <td>-->
+                                                <!--                                                        <input type="number" name="hsc_result" id="hsc_result"-->
+                                                <!--                                                               class="form-control" required="true"/>-->
+                                                <!--                                                    </td>-->
+                                                <!--                                                </tr>-->
+                                                <!--                                                <tr id="bsc_tr">-->
+                                                <!--                                                    <td>BSc/BCom/Equivalent</td>-->
+                                                <!--                                                    <td>-->
+                                                <!--                                                        <select name="bsc_board" id="bsc_board" class="form-control">-->
+                                                <!--                                                            <option value="">Select Board</option>-->
+                                                <!--                                                            <t t-foreach="boards" t-as="board">-->
+                                                <!--                                                                <option t-att-value="board.id">-->
+                                                <!--                                                                    <t t-esc="board.name"/>-->
+                                                <!--                                                                </option>-->
+                                                <!--                                                            </t>-->
+                                                <!--                                                        </select>-->
+                                                <!--                                                        &lt;!&ndash;<input type="text" name="bsc_board" id="bsc_board"&ndash;&gt;-->
+                                                <!--                                                        &lt;!&ndash;class="form-control"/>&ndash;&gt;-->
+                                                <!--                                                    </td>-->
+                                                <!--                                                    <td>-->
+                                                <!--                                                        <select name="bsc_group" id="bsc_group" class="form-control">-->
+                                                <!--                                                            <option value="">Select Group</option>-->
+                                                <!--                                                            <option value="science">Science</option>-->
+                                                <!--                                                            <option value="business_studies">Business Studies</option>-->
+                                                <!--                                                            <option value="humanities">Humanities</option>-->
+                                                <!--                                                        </select>-->
+                                                <!--                                                        &lt;!&ndash;<input type="text" name="bsc_group" id="bsc_group"&ndash;&gt;-->
+                                                <!--                                                        &lt;!&ndash;class="form-control"/>&ndash;&gt;-->
+                                                <!--                                                    </td>-->
+                                                <!--                                                    <td>-->
+
+                                                <!--                                                    </td>-->
+                                                <!--                                                    <td>-->
+                                                <!--                                                        <input type="number" name="bsc_passing_year"-->
+                                                <!--                                                               id="bsc_passing_year" class="form-control"/>-->
+                                                <!--                                                    </td>-->
+                                                <!--                                                    <td>-->
+                                                <!--                                                        <input type="number" name="bsc_result" id="bsc_result"-->
+                                                <!--                                                               class="form-control"/>-->
+                                                <!--                                                    </td>-->
+                                                <!--                                                </tr>-->
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <h5 class="card-title bg-dark text-light py-2">
+                                        <strong>Personal Details</strong>
+                                    </h5>
+                                    <hr/>
+                                    <div class="row">
+                                        <div class="col">
+                                            <div class="form-group row">
+                                                <label for="gender" class="col-sm-4 col-form-label">Gender
+                                                    <span class="text-danger">*</span>
+                                                </label>
+                                                <div class="col-sm-8">
+                                                    <select name="gender" id="gender" class="form-control"
+                                                            required="true">
+                                                        <option value="m">Male</option>
+                                                        <option value="f">Female</option>
+                                                        <option value="o">Other</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <div class="form-group row">
+                                                <label for="email" class="col-sm-4 col-form-label">Email
+                                                    <span class="text-danger">*</span>
+                                                </label>
+                                                <div class="col-sm-8">
+                                                    <input type="email" name="email" id="email"
+                                                           class="form-control" required="true"/>
+                                                </div>
+                                            </div>
+                                            <div class="form-group row">
+                                                <label for="mobile" class="col-sm-4 col-form-label">Mobile
+                                                    <span class="text-danger">*</span>
+                                                </label>
+                                                <div class="col-sm-8">
+                                                    <input type="text" name="mobile" id="mobile"
+                                                           class="form-control" required="true"/>
+                                                </div>
+                                            </div>
+                                            <div class="form-group row">
+                                                <label for="birth_date" class="col-sm-4 col-form-label">Birth Date
+                                                    <span class="text-danger">*</span>
+                                                </label>
+                                                <div class="col-sm-8">
+                                                    <input type="date" name="birth_date" id="birth_date"
+                                                           class="form-control" required="true"/>
+                                                </div>
+                                            </div>
+                                            <div class="form-group row">
+                                                <label for="blood_group" class="col-sm-4 col-form-label">Blood Group
+                                                </label>
+                                                <div class="col-sm-8">
+                                                    <select name="blood_group" id="blood_group" class="form-control">
+                                                        <option value=""></option>
+                                                        <option value="A+">A+ve</option>
+                                                        <option value="B+">B+ve</option>
+                                                        <option value="O+">O+ve</option>
+                                                        <option value="AB+">AB+ve</option>
+                                                        <option value="A-">A-ve</option>
+                                                        <option value="B-">B-ve</option>
+                                                        <option value="O-">O-ve</option>
+                                                        <option value="AB-">AB-ve</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col">
+                                            <div class="form-group row">
+                                                <label for="nationality" class="col-sm-4 col-form-label">Nationality
+                                                </label>
+                                                <div class="col-sm-8">
+                                                    <select name="nationality" id="nationality" class="form-control">
+                                                        <option value="">Select Nationality</option>
+                                                        <t t-foreach="countries" t-as="country">
+                                                            <option t-att-value="country.id">
+                                                                <t t-esc="country.name"/>
+                                                            </option>
+                                                        </t>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <div class="form-group row">
+                                                <label for="guardians_mobile" class="col-sm-4 col-form-label">Guardians
+                                                    Mobile
+                                                </label>
+                                                <div class="col-sm-8">
+                                                    <input type="text" name="guardians_mobile" id="guardians_mobile"
+                                                           class="form-control"/>
+                                                </div>
+                                            </div>
+                                            <div class="form-group row">
+                                                <label for="family_business" class="col-sm-4 col-form-label">Family
+                                                    Business
+                                                </label>
+                                                <div class="col-sm-8">
+                                                    <input type="text" name="family_business" id="family_business"
+                                                           class="form-control"/>
+                                                </div>
+                                            </div>
+                                            <div class="form-group row">
+                                                <label for="family_income" class="col-sm-4 col-form-label">Family Income
+                                                    (Yearly)
+                                                </label>
+                                                <div class="col-sm-8">
+                                                    <input type="number" name="family_income" id="family_income"
+                                                           class="form-control"/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="card-deck">
+                                        <div class="card">
+                                            <h5 class="card-header">Permanent Address</h5>
+                                            <div class="card-body">
+                                                <div class="form-group row">
+                                                    <label for="p_street" class="col-sm-4 col-form-label">Street</label>
+                                                    <div class="col-sm-8">
+                                                        <input type="text" name="p_street" id="p_street"
+                                                               class="form-control"/>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group row">
+                                                    <label for="p_street2" class="col-sm-4 col-form-label">Street2
+                                                    </label>
+                                                    <div class="col-sm-8">
+                                                        <input type="text" name="p_street2" id="p_street2"
+                                                               class="form-control"/>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group row">
+                                                    <label for="p_city" class="col-sm-4 col-form-label">City</label>
+                                                    <div class="col-sm-8">
+                                                        <input type="text" name="p_city" id="p_city"
+                                                               class="form-control"/>
+
+                                                    </div>
+                                                </div>
+                                                <div class="form-group row">
+                                                    <label for="p_state_id" class="col-sm-4 col-form-label">State
+                                                    </label>
+                                                    <div class="col-sm-8">
+                                                        <select name="p_state_id" id="p_state_id"
+                                                                class="form-control">
+                                                            <option value="">Select State</option>
+                                                            <t t-foreach="states" t-as="state">
+                                                                <option t-att-value="state.id">
+                                                                    <t t-esc="state.name"/>
+                                                                </option>
+                                                            </t>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group row">
+                                                    <label for="p_zip" class="col-sm-4 col-form-label">Zip</label>
+                                                    <div class="col-sm-8">
+                                                        <input type="text" name="p_zip" id="p_zip"
+                                                               class="form-control"/>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group row">
+                                                    <label for="p_country_id" class="col-sm-4 col-form-label">Country
+                                                    </label>
+                                                    <div class="col-sm-8">
+                                                        <select name="p_country_id" id="p_country_id"
+                                                                class="form-control">
+                                                            <option value="">Select Country</option>
+                                                            <t t-foreach="countries" t-as="country">
+                                                                <option t-att-value="country.id">
+                                                                    <t t-esc="country.name"/>
+                                                                </option>
+                                                            </t>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="card">
+                                            <h5 class="card-header">Present Address</h5>
+                                            <div class="card-body">
+                                                <div class="form-group row">
+                                                    <label for="street" class="col-sm-4 col-form-label">Street</label>
+                                                    <div class="col-sm-8">
+                                                        <input type="text" name="street" id="street"
+                                                               class="form-control"/>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group row">
+                                                    <label for="street2" class="col-sm-4 col-form-label">Street2
+                                                    </label>
+                                                    <div class="col-sm-8">
+                                                        <input type="text" name="street2" id="street2"
+                                                               class="form-control"/>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group row">
+                                                    <label for="city" class="col-sm-4 col-form-label">City</label>
+                                                    <div class="col-sm-8">
+                                                        <input type="text" name="city" id="city"
+                                                               class="form-control"/>
+
+                                                    </div>
+                                                </div>
+                                                <div class="form-group row">
+                                                    <label for="state_id" class="col-sm-4 col-form-label">State
+                                                    </label>
+                                                    <div class="col-sm-8">
+                                                        <select name="state_id" id="state_id" class="form-control">
+                                                            <option value="">Select State</option>
+                                                            <t t-foreach="states" t-as="state">
+                                                                <option t-att-value="state.id">
+                                                                    <t t-esc="state.name"/>
+                                                                </option>
+                                                            </t>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group row">
+                                                    <label for="zip" class="col-sm-4 col-form-label">Zip</label>
+                                                    <div class="col-sm-8">
+                                                        <input type="text" name="zip" id="zip"
+                                                               class="form-control"/>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group row">
+                                                    <label for="country_id" class="col-sm-4 col-form-label">Country
+                                                    </label>
+                                                    <div class="col-sm-8">
+                                                        <select name="country_id" id="country_id"
+                                                                class="form-control">
+                                                            <option value="">Select Country</option>
+                                                            <t t-foreach="countries" t-as="country">
+                                                                <option t-att-value="country.id">
+                                                                    <t t-esc="country.name"/>
+                                                                </option>
+                                                            </t>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card-footer">
+                                    <button type="button" class="btn btn-warning">
+                                        <i class="fa fa-refresh" aria-hidden="true"></i>
+                                        RESET
+                                    </button>
+                                    <button type="submit" class="btn btn-success pull-right">
+                                        <i class="fa fa-paper-plane" aria-hidden="true"></i>
+                                        SUBMIT
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <record id="application_thanks" model="website.page">
+        <field name="name">Thanks</field>
+        <field name="type">qweb</field>
+        <field name="url">/application-thanks</field>
+        <field name="website_published">True</field>
+        <field name="key">nu_edu.application_thanks</field>
+        <field name="arch" type="xml">
+            <t name="Thanks" t-name="nu_edu.application_thanks">
+                <t t-call="website.layout">
+                    <div id="wrap">
+                        <div class="container">
+                            <t t-if="status==True">
+                                <h1>Thanks!</h1>
+                            </t>
+                            <t t-else="">
+                                <h1>Error!</h1>
+                            </t>
+                            <div class="row">
+                                <div class="col-lg-8">
+                                    <t t-if="status==True">
+                                        <div class="alert alert-success" role="status">
+                                            <t t-esc="message"/>
+                                            <!--Your Application Has Been Submitted Successfully.-->
+                                        </div>
+                                    </t>
+                                    <t t-else="">
+                                        <div class="alert alert-danger" role="status">
+                                            <t t-esc="message"/>
+                                            <!--Your Application Has Been Submitted Successfully.-->
+                                        </div>
+                                    </t>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </t>
+
+            </t>
+
+        </field>
+
+    </record>
+    <template id="assets_frontend" inherit_id="web.assets_frontend">
+        <xpath expr="." position="inside">
+            <!--            <link rel="stylesheet" href="/polytechnic_edu/static/src/css/fontawesome.min.css"/>-->
+            <!--            <link rel="stylesheet" href="/polytechnic_edu/static/src/css/dropify.css"/>-->
+            <!--            <link rel="stylesheet" href="/polytechnic_edu/static/src/css/toastr.css"/>-->
+            <!--            <script type="text/javascript" src="/polytechnic_edu/static/src/js/fontawesome.min.js"/>-->
+            <!--            <script type="text/javascript" src="/polytechnic_edu/static/src/js/toastr.min.js"/>-->
+            <script type="text/javascript" src="ems/static/src/js/dropify.js"/>
+            <script>
+                $(document).ready(function(){
+                $('.dropify').dropify({
+                messages: {
+                'default': 'Photograph',
+                'replace': 'Replace Photograph',
+                'remove': 'Remove',
+                'error': 'Ooops, something wrong happened.'
+                }
+                });
+                });
+            </script>
+            <script>
+                $('#application_form').submit(function(e){
+                e.preventDefault();
+                let fd = new FormData(this);
+                $.ajax({
+                url: '/create/application',
+                dataType: "JSON",
+                data: fd,
+                type: 'POST',
+                contentType: false,
+                processData: false,
+                success: function(data) {
+                if(data.status){
+                toastr.success(data.message);
+                }else{
+                toastr.error(data.message);
+                }
+                console.log(data);
+                }
+                });
+                });
+
+            </script>
+            <script>
+                $(document).ready(function() {
+                $("#bsc_tr").hide();
+                $("#application_for").on("change", function() {
+                let selected_item = $("#application_for option:selected").val();
+                if(selected_item==='masters'){
+                $("#bsc_tr").show();
+                }else{
+                $("#bsc_tr").hide();
+                }
+                });
+                $("#faculty_id").on("change", function() {
+                let selected_item = $("#faculty_id option:selected").val();
+                let fd = new FormData();
+                fd.append('csrf_token', $('#csrf_token').val());
+                fd.append('faculty_id', selected_item);
+                if(selected_item != ''){
+                $.ajax({
+                url: '/onchange-faculty',
+                dataType: "JSON",
+                data: fd,
+                contentType: false,
+                processData: false,
+                type: 'POST',
+                success: function(data) {
+                $('#department_id option').each(function() {
+                if ( $(this).val() != '' ) {
+                $(this).remove();
+                }
+                });
+                $.each( data.departments, function( index, value ) {
+                let option = new Option(value.name, value.id);
+                $('#department_id').append($(option));
+                });
+                }
+                });
+                }else{
+                $('#department_id option').each(function() {
+                if ( $(this).val() != '' ) {
+                $(this).remove();
+                }
+                });
+                }
+                });
+                });
+            </script>
+        </xpath>
+    </template>
+</odoo>

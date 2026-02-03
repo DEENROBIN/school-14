@@ -1,0 +1,369 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+
+    <!-- Kanban view -->
+    <record id="view_wsm_assignment_kanban" model="ir.ui.view">
+        <field name="name">wsm.assignment.kanban</field>
+        <field name="model">wsm.assignment</field>
+        <field name="arch" type="xml">
+            <kanban class="o_kanban_small_column">
+                <field name="name"/>
+                <field name="state"/>
+                <field name="subject_id"/>
+                <field name="teacher_id"/>
+                <field name="class_id"/>
+                <field name="start_date"/>
+                <field name="end_date"/>
+                <field name="total_marks"/>
+                <field name="assignment_students"/>
+                <field name="student_in_class"/>
+
+                <templates>
+                    <t t-name="kanban-box">
+                        <!-- palette & color (unchanged) -->
+                        <t t-set="palette"
+                           t-value="['#00BCD4', '#8BC34A', '#FF9800', '#9C27B0', '#03A9F4', '#FF5722', '#607D8B']"/>
+                        <t t-set="idx" t-value="(record.class_id.raw_value || 0) % palette.length"/>
+                        <t t-set="color" t-value="palette[idx]"/>
+
+                        <!-- Card -->
+                        <div class="o_kanban_record oe_kanban_global_click"
+                             style="border-radius:8px; overflow:hidden;">
+
+                            <!-- 🔵 Header strip with background color -->
+                            <div t-att-style="'background:' + color + '; color:white; padding:10px;'">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <strong style="font-size:16px;">
+                                        <field name="name"/>
+                                    </strong>
+                                    <span class="badge badge-light">
+                                        <t t-esc="record.class_id.value || '—'"/>
+                                    </span>
+                                </div>
+                                <div style="font-size:13px; margin-top:3px;">
+                                    <i class="fa fa-book mr-1"/>
+                                    <field name="subject_id"/>
+                                    <br/>
+                                    <i class="fa fa-user mr-1"/>
+                                    <field name="teacher_id"/>
+                                </div>
+                            </div>
+
+                            <!-- Body -->
+                            <div style="padding:10px;">
+                                <div class="text-muted">
+                                    <i class="fa fa-clock-o"/>
+                                    <field name="start_date"/>
+                                    –
+                                    <field name="end_date"/>
+                                </div>
+                                <div class="text-muted">
+                                    <i class="fa fa-star"/>
+                                    Total Marks:
+                                    <field name="total_marks"/>
+                                </div>
+                                <div class="text-muted">
+                                    <i class="fa fa-users"/>
+                                    Assigned:
+                                    <field name="assignment_students"/>
+                                    /
+                                    <field name="student_in_class"/>
+                                </div>
+                            </div>
+
+                            <!-- Footer -->
+                            <!-- Footer: show state -->
+                            <div class="o_kanban_footer mt-2 d-flex justify-content-end">
+                                <span t-att-class="'badge px-2 ' + (
+                                       record.state.raw_value === 'new'      ? 'badge-secondary' :
+                                       record.state.raw_value === 'progress' ? 'badge-info' :
+                                                  'badge-success')">
+                                    <field name="state"/>
+                                </span>
+                            </div>
+
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+
+    <!-- Tree -->
+    <record id="view_wsm_assignment_tree" model="ir.ui.view">
+        <field name="name">wsm.assignment.tree</field>
+        <field name="model">wsm.assignment</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="grade_id"/>
+                <field name="section_id"/>
+                <field name="class_id"/>
+                <field name="subject_id"/>
+                <field name="teacher_id"/>
+                <field name="start_date"/>
+                <field name="end_date"/>
+                <field name="total_marks"/>
+                <field name="state" widget="badge"/>
+            </tree>
+        </field>
+    </record>
+
+
+    <!-- Search -->
+    <record id="view_wsm_assignment_search" model="ir.ui.view">
+        <field name="name">wsm.assignment.search</field>
+        <field name="model">wsm.assignment</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="teacher_id"/>
+                <field name="subject_id"/>
+                <filter name="filter_state_new" string="New" domain="[('state', '=', 'new')]"/>
+                <filter name="filter_state_progress" string="In Progress" domain="[('state', '=', 'progress')]"/>
+                <filter name="filter_state_complete" string="Completed" domain="[('state', '=', 'complete')]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_by_teacher" string="Teacher" context="{'group_by': 'teacher_id'}"/>
+                    <filter name="group_by_subject" string="Subject" context="{'group_by': 'subject_id'}"/>
+                    <filter name="group_by_state" string="State" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+
+    <!-- Form -->
+    <record id="view_wsm_assignment_form" model="ir.ui.view">
+        <field name="name">wsm.assignment.form</field>
+        <field name="model">wsm.assignment</field>
+        <field name="arch" type="xml">
+            <form string="Class Assignment" create="0">
+                <header>
+                    <button name="action_open_start_wizard"
+                            string="Allocate"
+                            type="object"
+                            class="oe_highlight"
+                            attrs="{'invisible': [('state', '!=', 'new')]}"
+                            help="Choose students and start the assignment"/>
+
+                    <button name="complete_assignment" string="Mark Done" class="oe_highlight" type="object"
+                            attrs="{'invisible': [('state', '!=', 'progress')]}"
+                            confirm="Are you sure you want to complete this assignment?"/>
+
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <label for="name" string="Name"/>
+                            <field name="name" placeholder="Maths grade-12 assignment"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="class_id"
+                                   options="{'no_create_edit': True, 'no_create': True, 'no_edit': True}"/>
+                            <field name="total_marks" attrs="{'readonly': [('state', 'in', ('complete','progress'))]}"/>
+                            <field name="teacher_id"
+                                   options="{'no_create_edit': True, 'no_create': True, 'no_edit': True}"
+                                   attrs="{'readonly': [('state', 'in', ('complete','progress'))]}"/>
+                            <label for="start_date" string="Duration"/>
+                            <div>
+                                <field name="start_date" class="oe_inline" style="width:20% !important;"/>
+                                -
+                                <field name="end_date" class="oe_inline" nolabel="1" style="width:20% !important;"/>
+                            </div>
+                        </group>
+                        <group>
+                            <field name="subject_id"
+                                   options="{'no_create_edit': True, 'no_create': True, 'no_edit': True}"/>
+                            <field name="scale_id" readonly="1"/>
+                            <field name="type_id"/>
+                            <field name="student_in_class" invisible="1"/>
+                            <field name="assignment_students" invisible="1"/>
+                        </group>
+                        <group string="Assignment File">
+                            <field name="assignment_file_ids" widget="many2many_binary"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Student Assignments">
+                            <field name="student_assignment_ids"
+                                   context="{'default_wsm_assignment_id': active_id}"
+                                   options="{'no_open': True}">
+                                <tree editable="bottom" create="0" delete="0">
+                                    <field name="student_id" readonly="1"/>
+                                    <field name="submission_status" readonly="1"/>
+                                    <field name="obtained_marks" class="oe_inline"/>
+                                    <field name="attachment_count" string="Files" readonly="1"/>
+                                    <button name="action_view_first_attachment"
+                                            type="object" string="View" icon="fa-eye"
+                                            attrs="{'invisible':[('attachment_count','=',0)]}"/>
+                                    <button name="action_open_line_attachments"
+                                            type="object" string="Open Files" icon="fa-paperclip"
+                                            attrs="{'invisible':[('attachment_count','=',0)]}"/>
+                                    <field name="attachment" string="Feedback"/>
+                                    <field name="remarks" widget="text" class="oe_inline"/>
+                                </tree>
+
+                                <form create="0" delete="0">
+                                    <sheet>
+                                        <group>
+                                            <field name="student_id" readonly="1"/>
+                                            <field name="submission_status" readonly="1"/>
+                                            <field name="obtained_marks"/>
+                                            <field name="submission_text" readonly="1"/>
+                                            <field name="submitted_at" readonly="1"/>
+                                            <field name="remarks" widget="text"/>
+                                        </group>
+                                        <notebook>
+                                            <page string="Attachments">
+                                                <field name="attachment_ids"
+                                                       readonly="1"
+                                                       context="{'default_res_model':'wsm.assignment.line',
+                                                   'default_res_id': active_id}"
+                                                       mode="kanban,tree,form"/>
+                                            </page>
+                                        </notebook>
+                                    </sheet>
+                                </form>
+                            </field>
+                        </page>
+
+                        <page string="Assignment Description">
+                            <group string=" Description">
+                                <field colspan="2" name="description" nolabel="1"/>
+                            </group>
+                        </page>
+
+                        <page string="Students" invisible="1">
+                            <field name="student_ids"
+                                   widget="many2many_tags"
+                                   attrs="{'readonly': [('state','!=','new')]}"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+
+    <record id="action_wsm_assignment" model="ir.actions.act_window">
+        <field name="name">Assignments</field>
+        <field name="res_model">wsm.assignment</field>
+        <field name="view_mode">kanban,tree,form</field>
+        <field name="context">{'group_by': 'class_id'}</field>
+        <field name="help" type="html">
+            <p>Create and allocate class assignments, then evaluate &amp; mark done.</p>
+        </field>
+    </record>
+
+    <!-- 3) Explicit view order for the action -->
+    <record id="action_wsm_assignment_view_kanban" model="ir.actions.act_window.view">
+        <field name="sequence">1</field>
+        <field name="view_mode">kanban</field>
+        <field name="view_id" ref="view_wsm_assignment_kanban"/>
+        <field name="act_window_id" ref="action_wsm_assignment"/>
+    </record>
+
+    <record id="action_wsm_assignment_view_tree" model="ir.actions.act_window.view">
+        <field name="sequence">2</field>
+        <field name="view_mode">tree</field>
+        <field name="view_id" ref="view_wsm_assignment_tree"/>
+        <field name="act_window_id" ref="action_wsm_assignment"/>
+    </record>
+
+    <record id="action_wsm_assignment_view_form" model="ir.actions.act_window.view">
+        <field name="sequence">3</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_wsm_assignment_form"/>
+        <field name="act_window_id" ref="action_wsm_assignment"/>
+    </record>
+
+    <menuitem id="menu_wsm_root" name="Assignments" sequence="6" parent="openeducat_core.menu_op_school_root"/>
+    <menuitem id="menu_wsm_assignment" name="Class Assignments" parent="menu_wsm_root" action="action_wsm_assignment"/>
+
+
+    <record id="view_wsm_assignment_start_wizard_form" model="ir.ui.view">
+        <field name="name">wsm.assignment.start.wizard.form</field>
+        <field name="model">wsm.assignment.start.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Start Assignment" create="0" edit="0">
+                <group>
+                    <field name="assignment_id" readonly="1"/>
+                    <field name="student_ids"
+                           widget="many2many_tags"
+                           options="{'no_create': True, 'no_edit': True}"/>
+                </group>
+                <footer>
+                    <button name="action_confirm" type="object" class="btn-primary" string="Confirm &amp; Start"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_ir_attachment_tree_for_line" model="ir.ui.view">
+        <field name="name">ir.attachment.tree.wsm.line</field>
+        <field name="model">ir.attachment</field>
+        <field name="arch" type="xml">
+            <tree create="0" delete="0">
+                <field name="name"/>
+                <field name="mimetype"/>
+                <!-- keep it simple; file_size is not guaranteed on v14 -->
+                <button name="action_view_inline" type="object" string="View" icon="fa-eye"/>
+                <button name="action_download_file" type="object" string="Download" icon="fa-download"/>
+            </tree>
+        </field>
+    </record>
+
+
+    <!-- Kanban with thumbnail + buttons -->
+    <record id="view_ir_attachment_kanban_for_line" model="ir.ui.view">
+        <field name="name">ir.attachment.kanban.wsm.line</field>
+        <field name="model">ir.attachment</field>
+        <field name="arch" type="xml">
+            <kanban class="o_kanban_small_column">
+                <field name="id" invisible="1"/> <!-- ✅ make id available in `record` -->
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click o_kanban_record">
+                            <!-- Inline preview (image widget shows a thumbnail even for some non-images) -->
+                            <field name="datas" widget="image"
+                                   class="o_attachment_img"
+                                   options="{'max_width': 256, 'max_height': 256}"/>
+
+                            <div class="o_kanban_details mt-2">
+                                <strong>
+                                    <field name="name"/>
+                                </strong>
+                                <div class="text-muted">
+                                    <field name="mimetype"/>
+                                </div>
+
+                                <div class="mt-2">
+                                    <!-- View inline (no download) -->
+                                    <a t-attf-href="/attachment/view/#{record.id.raw_value}"
+                                       target="_blank"
+                                       class="btn btn-primary btn-sm mr-1">
+                                        View
+                                    </a>
+                                    <!-- Download -->
+                                    <a t-attf-href="/web/content/#{record.id.raw_value}?download=1"
+                                       class="btn btn-secondary btn-sm">
+                                        Download
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+
+</odoo>

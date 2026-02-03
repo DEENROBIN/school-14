@@ -1,0 +1,16 @@
+<odoo>
+    <record id="view_op_classroom_form_inherit" model="ir.ui.view">
+        <field name="name">op.classroom.form.inherit</field>
+        <field name="model">op.classroom</field>
+        <field name="inherit_id" ref="openeducat_classroom.view_op_classroom_form"/>
+        <field name="priority" eval="8"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='course_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='batch_id']" position="attributes">
+                <attribute name="string">Division</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

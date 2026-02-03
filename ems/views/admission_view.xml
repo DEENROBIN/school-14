@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="view_op_admission_tree_inherit" model="ir.ui.view">
+        <field name="name">op.admission.tree.inherit</field>
+        <field name="model">op.admission</field>
+        <field name="inherit_id" ref="openeducat_admission.view_op_admission_tree"/>
+        <field name="arch" type="xml">
+            <field name="title" position="replace"/>
+             <field name="application_number" position="after">
+                <field name="pid"/>
+            </field>
+            <field name="course_id" position="replace">
+                <field name="year"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="view_op_admission_form_inherit" model="ir.ui.view">
+        <field name="name">op.admission.form.inherit</field>
+        <field name="model">op.admission</field>
+        <field name="inherit_id" ref="openeducat_admission.view_op_admission_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='register_id']" position="replace">
+                <!--                <field name="application_for"/>-->
+                <field name="register_id" string="Admission Session"
+                       domain="[('state', 'in', ['application','admission'])]"
+                       widget="selection" attrs="{'required': [('state','not in', ['draft'])]}"/>
+            </xpath>
+            <field name="register_id" position="after">
+                <field name="year"/>
+
+            </field>
+            <field name="first_name" position="after">
+                  <field name="pid" nolabel="1" readonly="1"/>
+            </field>
+            <xpath expr="//field[@name='batch_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='partner_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='course_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='course_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='title']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='middle_name']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='last_name']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='first_name']" position="attributes">
+                <attribute name="placeholder">Full Name</attribute>
+            </xpath>
+
+            <xpath expr="//field[@name='course_id']" position="attributes">
+                <attribute name="required">False</attribute>
+            </xpath>
+            <xpath expr="//field[@name='fees_term_id']" position="replace">
+                <field name="fees_term_id" attrs="{'readonly': [('state','not in', ['draft', 'submit', 'confirm'])]}"/>
+            </xpath>
+            <xpath expr="//page[@name='personal_detail']" position="replace">
+                <page name="personal_detail" string="Personal Detail">
+                    <group col="4" colspan="4">
+                        <field name="gender"/>
+                        <field name="birth_date"/>
+                        <field name="email" placeholder="Email"/>
+                        <field name="blood_group"/>
+                        <field name="nationality"/>
+                    </group>
+                    <group col="4" colspan="4">
+                        <field name="mobile"/>
+                        <field name="guardians_mobile"/>
+                    </group>
+                    <group col="4" colspan="4">
+                        <field name="family_business"/>
+                        <field name="family_income"/>
+                        <field name="nbr" invisible="1"/>
+                    </group>
+                    <group col="2">
+                        <group string="Permanent Address">
+                            <field name="p_street" placeholder="Street..."/>
+                            <field name="p_street2"/>
+                            <field name="p_city" placeholder="City" style="width: 40%%"/>
+                            <field name="p_state_id" options='{"no_open": True}'
+                                   placeholder="State" style="width: 24%%"/>
+                            <field name="p_zip" placeholder="ZIP" style="width: 34%%"/>
+                            <field name="p_country_id" placeholder="Country" options='{"no_open": True}'/>
+                        </group>
+                        <group string="Present Address">
+                            <field name="street" placeholder="Street..."/>
+                            <field name="street2"/>
+                            <field name="city" placeholder="City" style="width: 40%%"/>
+                            <field name="state_id" options='{"no_open": True}'
+                                   placeholder="State" style="width: 24%%"/>
+                            <field name="zip" placeholder="ZIP" style="width: 34%%"/>
+                            <field name="country_id" placeholder="Country" options='{"no_open": True}'/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+            <xpath expr="//page[@name='educational_detail']" position="replace">
+                <page name="educational_detail" string="Educational Detail">
+                    <field name="prev_edu_info_ids" nolabel="1">
+                        <tree editable="bottom">
+                            <control>
+                                <create name="add_line_control" string="Add a label"/>
+                            </control>
+
+                            <!-- Displayed fields -->
+                            <field name="qualification_id"/>
+                            <field name="board_id"/>
+                            <field name="group_id"/>
+                            <field name="passing_year"/>
+                            <field name="roll_no"/>
+                            <field name="result"/>
+                        </tree>
+                        <form>
+                            <sheet>
+                                <group>
+                                    <field name="qualification_id"/>
+                                    <field name="board_id"/>
+                                    <field name="group_id"/>
+                                    <field name="passing_year"/>
+                                    <field name="roll_no"/>
+                                    <field name="result"/>
+                                </group>
+                            </sheet>
+                        </form>
+                    </field>
+                </page>
+            </xpath>
+            <xpath expr="//page[@name='personal_detail']" position="after">
+                <page name="class_info" string="Class Information">
+                    <group col="4" colspan="4">
+                        <field name="medium_id"/>
+                        <field name="class_id"/>
+                         <field name="division_id"/>
+                    </group>
+                </page>
+            </xpath>
+            <xpath expr="//page[@name='class_info']" position="after">
+                <page name="guardians_info" string="Guardians Information">
+                    <field name="parent_ids"
+                           context="{'form_view_ref':'openeducat_parent.view_op_parent_form'}"
+                           options="{&quot;no_open&quot;: True, &quot;no_create&quot;: True}"/>
+                </page>
+            </xpath>
+            <xpath expr="//page[@name='guardians_info']" position="after">
+                <page name="remarks" string="Remarks">
+                    <form string="Extra Details">
+                        <group col="4" colspan="2">
+                            <field name="remark" placeholder="Remark"/>
+                        </group>
+                    </form>
+                </page>
+            </xpath>
+            <xpath expr="//page[@name='educational_detail']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+             <xpath expr="//page[@name='admission_detail']" position="after">
+                <page name="pre_edu" string="Previous Educational Info">
+                    <form string="Previous Educational Info">
+                        <group col="4">
+                            <field name="pre_school"/>
+                            <field name="pre_class"/>
+                            <field name="pre_address"/>
+                        </group>
+                    </form>
+                </page>
+            </xpath>
+            <field name="fees" position="replace"/>
+            <field name="due_date" position="replace"/>
+            <field name="fees_term_id" position="replace"/>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="admission_analysis_form_inherit">
+        <field name="name">admission.analysis.form.inherit</field>
+        <field name="model">admission.analysis</field>
+        <field name="inherit_id" ref="openeducat_admission.admission_analysis_form"/>
+        <field name="arch" type="xml">
+            <field name="course_id" position="replace"/>
+        </field>
+    </record>
+</odoo>

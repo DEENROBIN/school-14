@@ -1,0 +1,11 @@
+<odoo>
+    <!-- independent sequence for student.payslip.number -->
+<!--    <record id="seq_student_payslip" model="ir.sequence">-->
+<!--        <field name="name">Student Payslip</field>-->
+<!--        <field name="code">student.payslip.seq</field>-->
+<!--        <field name="prefix">SLIP/%(range_year)s/%(month)s/</field>-->
+<!--        <field name="padding">4</field>-->
+<!--        <field name="implementation">no_gap</field>-->
+<!--        <field name="use_date_range">True</field>-->
+<!--    </record>-->
+</odoo>

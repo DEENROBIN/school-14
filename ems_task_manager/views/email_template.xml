@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="email_template_task_assignment" model="mail.template">
+        <field name="name">Task Assignment Notification</field>
+        <field name="model_id" ref="project.model_project_task"/>
+        <field name="subject">New Task Assigned: ${object.name}</field>
+        <field name="email_from">${(user.email) or ''}</field>
+        <field name="email_to">${object.user_id.email|safe}</field>
+        <field name="body_html">
+            <![CDATA[
+            <p>Hello ${object.user_id.name},</p>
+            <p>You have been assigned a new task: <b>${object.name}</b>.</p>
+            <p>Description: ${object.description}</p>
+            <p>Deadline: ${object.date_deadline}</p>
+            <p>Please check the details and proceed accordingly.</p>
+            ]]>
+        </field>
+    </record>
+</odoo>

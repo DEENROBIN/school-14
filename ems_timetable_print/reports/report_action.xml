@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<!--       <record id="action_timetable_report" model="ir.actions.report">&ndash;&gt;-->
+<!--        <field name="name">Timetable details</field>-->
+<!--        <field name="model">class.routine.wizard</field>-->
+<!--        <field name="report_type">qweb-pdf</field>-->
+<!--        <field name="report_name">class.routine.wizard.class_routine_template</field>-->
+<!--        <field name="report_file">class.routine.wizard.class_routine_template</field>-->
+<!--         <field name="binding_model_id" ref="model_class_routine_template"/>-->
+<!--        <field name="binding_type">report</field>-->
+<!--    </record>-->
+     <report
+                id="action_timetable_report_print"
+                model="class.routine.wizard"
+                report_type="qweb-pdf"
+                string="Timetable details"
+                name="ems_timetable_print.class_routine_template"
+                file="ems_timetable_print.class_routine_template"
+
+        />
+</odoo>

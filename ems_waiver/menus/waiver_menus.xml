@@ -1,0 +1,15 @@
+<odoo>
+    <data>
+        <record model="ir.actions.act_window" id="action_ems_waiver">
+            <field name="name">Waiver</field>
+            <field name="res_model">waiver.ems</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+        <menuitem id="menu_ems_waiver_id"
+                  name="Waiver"
+                  parent="ems.menu_student_fees_structure_form"
+                  action="action_ems_waiver"
+                  sequence="1"
+        />
+    </data>
+</odoo>

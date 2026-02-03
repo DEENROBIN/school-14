@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_openeducat_configuration" model="ir.actions.act_window">
+        <field name="name">Settings</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="target">inline</field>
+        <field name="context">{'module' : 'openeducat_core'}</field>
+    </record>
+
+    <!-- Openeducat Menu -->
+
+    <menuitem id="openeducat_core.menu_op_school_root"
+              name="EMS"
+              sequence="10"
+              web_icon="openeducat_core,static/description/icon.png"
+              groups="openeducat_core.group_op_back_office,openeducat_core.group_op_back_office_admin"/>
+
+    <record id="openeducat_core.menu_op_report_main" model="ir.ui.menu">
+        <field name="name">Accounting</field>
+    </record>
+    <record id="make_invisible" model="res.groups">
+        <field name="name">Invisible</field>
+    </record>
+    <record id="openeducat_core.menu_op_report_main" model="ir.ui.menu">
+        <field name="groups_id" eval="[(6,0,[ref('make_invisible')])]"/>
+    </record>
+
+    <menuitem id="openeducat_core.menu_op_school_config_activity"
+              name="Exam Management"
+              parent="openeducat_core.menu_op_school_root"
+              sequence="10"/>
+
+    <menuitem id="openeducat_activity.menu_op_activity_type_sub"
+              name="Activity Types"
+              parent="openeducat_core.menu_op_school_config_activity"
+              sequence="10"
+              action="openeducat_activity.act_open_op_activity_type_view"
+              groups="openeducat_core.group_op_back_office"/>
+
+    <menuitem id="openeducat_activity.menu_op_activity_type_sub" active="False"/>
+
+
+    <menuitem id="openeducat_core.menu_op_school_config_course"
+              name="Academic Management"
+              parent="openeducat_core.menu_op_school_config"
+              sequence="20"/>
+
+    <menuitem id="menu_edu_previous_educational_config"
+              name="Previous Educational Config"
+              parent="openeducat_core.menu_op_school_config"
+              sequence="10"/>
+    <menuitem id="menu_edu_previous_educational_config" active="False"/>
+
+
+    <menuitem id="openeducat_timetable.menu_generate_time_table_report"
+              name="Generate Timetable Report"
+              groups="openeducat_core.group_op_back_office_admin"
+              sequence="30"
+              action="openeducat_timetable.act_open_time_table_report_view"/>
+
+    <menuitem id="openeducat_timetable.menu_generate_time_table_report" active="False"/>
+    <menuitem id="menu_edu_board_sub"
+              name="Board"
+              parent="menu_edu_previous_educational_config"
+              sequence="10"
+              action="act_edu_board_view"
+              groups="openeducat_core.group_op_back_office,openeducat_core.group_op_back_office_admin"/>
+
+    <menuitem id="menu_edu_qualification_sub"
+              name="Qualification"
+              parent="menu_edu_previous_educational_config"
+              sequence="10"
+              action="act_edu_qualification_view"
+              groups="openeducat_core.group_op_back_office,openeducat_core.group_op_back_office_admin"/>
+
+    <menuitem id="menu_edu_group_sub"
+              name="Group"
+              parent="menu_edu_previous_educational_config"
+              sequence="10"
+              action="act_edu_group_view"
+              groups="openeducat_core.group_op_back_office,openeducat_core.group_op_back_office_admin"/>
+
+    <menuitem id="openeducat_core.menu_op_course_sub"
+              name="Academic Years"
+              parent="openeducat_core.menu_op_school_config_course"
+              sequence="30"
+              action="openeducat_core.act_open_op_course_view"
+              groups="openeducat_core.group_op_back_office,openeducat_core.group_op_back_office_admin"/>
+    <menuitem id="openeducat_core.menu_op_course_sub" active="False"/>
+
+    <menuitem id="openeducat_core.menu_op_batch_sub"
+              name="Division"
+              parent="openeducat_core.menu_op_school_config_course"
+              sequence="40"
+              action="openeducat_core.act_open_op_batch_view"
+              groups="openeducat_core.group_op_back_office,openeducat_core.group_op_back_office_admin"/>
+
+    <!--    <menuitem id="menu_edu_board_sub"-->
+    <!--              name="Board"-->
+    <!--              parent="openeducat_core.menu_op_school_config_course"-->
+    <!--              sequence="50"-->
+    <!--              action="act_edu_board_view"-->
+    <!--              groups="openeducat_core.group_op_back_office,openeducat_core.group_op_back_office_admin"/>-->
+
+    <menuitem id="menu_op_grade_sub_ems"
+              name="Grade"
+              parent="openeducat_core.menu_op_school_config_course"
+              sequence="50"
+              action="action_exam_grade_form"/>
+
+
+    <menuitem id="openeducat_core.menu_op_department_sub"
+              name="Medium"
+              parent="openeducat_core.menu_op_school_config_course"
+              sequence="20"
+              action="openeducat_core.act_open_op_department_view"
+              groups="openeducat_core.group_op_back_office,openeducat_core.group_op_back_office_admin"/>
+
+
+
+
+    <!--    <menuitem id="menu_op_school_school_sub"-->
+    <!--              name="Institute"-->
+    <!--              parent="openeducat_core.menu_op_school_config_course"-->
+    <!--              sequence="70"-->
+    <!--              action="action_school_form"-->
+    <!--    />-->
+
+
+    <menuitem id="openeducat_core.menu_op_school_config_subject"
+              name="Subject Management"
+              parent="openeducat_core.menu_op_school_config"
+              sequence="30"/>
+
+
+    <menuitem id="openeducat_core.menu_op_subject_sub"
+              name="Subjects"
+              sequence="10"
+              parent="openeducat_core.menu_op_school_config_subject"
+              action="openeducat_core.act_open_op_subject_view"
+              groups="openeducat_core.group_op_back_office,openeducat_core.group_op_back_office_admin,openeducat_core.group_op_faculty"/>
+
+    <menuitem id="menu_op_elective_subject_sub"
+              name="Elective Subjects"
+              sequence="20"
+              parent="openeducat_core.menu_op_school_config_subject"
+              action="action_elective_subject_form"/>
+
+
+    <menuitem id="openeducat_core.menu_op_school_config_general"
+              name="General Management"
+              parent="openeducat_core.menu_op_school_config"
+              sequence="30"/>
+
+
+    <!--<menuitem id="menu_op_category_sub"-->
+    <!--name="Categories"-->
+    <!--parent="menu_op_school_config_general"-->
+    <!--sequence="40"-->
+    <!--action="act_open_op_category_view"-->
+    <!--groups="openeducat_core.group_op_back_office"/>-->
+
+    <!-- Activity Root -->
+
+    <!-- Report Root -->
+    <!--    <menuitem id="menu_op_report_main"-->
+    <!--    name="Reports"-->
+    <!--    parent="menu_op_school_root"-->
+    <!--    sequence="40"/>-->
+
+    <!--<menuitem name="Settings"-->
+    <!--id="menu_openeducat_config"-->
+    <!--action="action_openeducat_configuration"-->
+    <!--parent="menu_op_school_config"-->
+    <!--groups="base.group_system"-->
+    <!--sequence="1"/>-->
+
+</odoo>

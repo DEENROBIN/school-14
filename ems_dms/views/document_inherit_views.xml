@@ -1,0 +1,47 @@
+<odoo>
+    <data>
+
+
+<!--        search panel-->
+        <record id="view_document_search_inherit" model="ir.ui.view">
+            <field name="name">document.document.search.inherit.education</field>
+            <field name="model">document.document</field>
+            <field name="inherit_id" ref="document_management_system.view_document_search"/>
+
+            <field name="arch" type="xml">
+
+                <!-- INSERT before the first <field> inside <search> -->
+                <xpath expr="//search/field[1]" position="before">
+                    <searchpanel>
+                        <field name="class_id" select="multi"/>
+                        <field name="faculty_id" select="multi"/>
+                        <field name="year" select="multi"/>
+                    </searchpanel>
+                </xpath>
+
+            </field>
+        </record>
+
+
+        <record id="view_document_form_inherit" model="ir.ui.view">
+            <field name="name">document.document.form.inherit.education</field>
+            <field name="model">document.document</field>
+            <field name="inherit_id" ref="document_management_system.view_document_form"/>
+
+            <field name="arch" type="xml">
+
+                <!-- Insert fields after the title -->
+                <xpath expr="//sheet/div[@class='oe_title']" position="after">
+                    <group>
+                        <field name="class_id"/>
+                        <field name="faculty_id"/>
+                        <field name="year"/>
+                    </group>
+                </xpath>
+
+            </field>
+        </record>
+
+    </data>
+</odoo>
+

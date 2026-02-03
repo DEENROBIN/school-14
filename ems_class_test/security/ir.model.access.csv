@@ -1,0 +1,16 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_ems_ct_exam_user,access.ems.ct.exam.user,model_ems_ct_exam,base.group_user,1,1,1,1
+access_ct_exam_line_user,access.ct.exam.line.user,model_ct_exam_line,base.group_user,1,1,1,1
+access_ems_ct_exam_select_students_wizard,access.ems.ct.exam.select.students.wizard,model_ems_ct_exam_select_students_wizard,base.group_user,1,1,1,1
+access_ems_ct_exam_select_students_wizard_line,access.ems.ct.exam.select.students.wizard.line,model_ems_ct_exam_select_students_wizard_line,base.group_user,1,1,1,1
+access_ems_ct_exam_generate_marks_wizard,access.ems.ct.exam.generate.marks.wizard,model_ems_ct_exam_generate_marks_wizard,base.group_user,1,1,1,1
+access_ems_ct_exam_generate_marks_wizard,access.ems.ct.exam.generate.marks.wizard,model_ems_ct_exam_generate_marks_wizard,base.group_user,1,1,1,1
+access_ems_ct_mark_entry,access.ems.ct.mark.entry,model_ems_ct_mark_entry,base.group_user,1,1,1,1
+access_ems_ct_exam_generate_marks_wizard_line,access.ems.ct.exam.generate.marks.wizard.line,model_ems_ct_exam_generate_marks_wizard_line,base.group_user,1,1,1,1
+access_ems_ct_mark_run,access.ems.ct.mark.run,model_ems_ct_mark_run,base.group_user,1,1,1,1
+access_report_ct_mark_run_xlsx,access.report.ct.mark.run.xlsx,model_report_ems_class_test_report_ct_mark_run_xlsx,base.group_user,1,1,1,1
+access_student_admit_card_user,access.student.admit.card.user,model_student_admit_card,base.group_user,1,1,1,1
+access_student_admit_card_override_wizard,access.student.admit.card.override.wizard,model_student_admit_card_override_wizard,base.group_user,1,1,1,1
+access_ems_ct_report_card_wizard,access.ems.ct.report.card.wizard,model_ems_ct_report_card_wizard,base.group_user,1,1,1,1
+access_ems_ct_report_card_line,access.ems.ct.report.card.line,model_ems_ct_report_card_line,base.group_user,1,1,1,1
+access_ems_ct_report_card_preview,access.ems.ct.report.card.preview,model_ems_ct_report_card_preview,base.group_user,1,1,1,1

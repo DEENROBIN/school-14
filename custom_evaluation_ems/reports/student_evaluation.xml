@@ -1,0 +1,255 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="student_evaluation_card">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.basic_layout">
+                    <div class="page">
+                        <div class="oe_structure"/>
+                        <div class="row d-flex">
+                            <div class="col-2 ml-3">
+                                <img t-if="doc.student_id.school_id.company_id.logo"
+                                     t-att-src="'data:image/png;base64,%s' % to_text(doc.student_id.school_id.company_id.logo)"
+                                     style="max-height: 70px;"/>
+                            </div>
+                            <div class="col-8 text-center">
+                                <h2>
+                                    <span t-field="doc.student_id.school_id.com_name"/>
+                                </h2>
+                                <h5>
+                                    <span t-field="doc.student_id.school_id.company_id.street"/>
+                                </h5>
+                                <h6>
+                                    <span t-if="doc.student_id.school_id.company_id.email"
+                                          t-esc="'Email: %s' %(doc.student_id.school_id.company_id.email)"/>
+                                    <span t-if="doc.student_id.school_id.company_id.website"
+                                          t-esc="' Web: %s' %(doc.student_id.school_id.company_id.website)"/>
+                                </h6>
+                                <p>
+                                    <strong>
+                                        <t t-if="doc.report_type == 'mid'">
+                                            <span>Midterm Report Card</span>
+                                        </t>
+                                        <t t-if="doc.report_type == 'final'">
+                                            <span>Final Term Report Card</span>
+                                        </t>
+                                    </strong>
+                                </p>
+                                <p>
+                                    <strong>
+                                        <t t-esc="doc.student_id.Acadamic_year"/>
+                                    </strong>
+                                </p>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-12">
+                                <table border="0px" width="100%" style="font-family: 'Helvetica';font-size: 12px;">
+                                    <thead>
+                                        <tr>
+                                            <th class="pl-4">Name of the student:
+                                                <u>
+                                                    <t t-esc="'%s %s %s' %(doc.student_id.stu_name, doc.student_id.middle, doc.student_id.last)"/>
+                                                </u>
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="pl-4">
+                                                Date of Birth:
+                                                <u>
+                                                    <t t-esc="doc.student_id.date_of_birth"/>
+                                                </u>
+                                            </td>
+                                            <td>Section:
+                                                <u>
+                                                    <t t-esc="doc.student_id.standard_id.division_id.name"/>
+                                                </u>
+                                            </td>
+                                            <td class="pr-4">Student ID:
+                                                <u>
+                                                    <t t-esc="doc.student_id.pid"/>
+                                                </u>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="pl-4">
+                                                Admitted to:
+                                                <u>
+                                                    <t t-esc="doc.student_id.standard_id.name"/>
+                                                </u>
+                                            </td>
+                                            <td>
+                                                Roll No:
+                                                <u>
+                                                    <t t-esc="doc.student_id.roll_no"/>
+                                                </u>
+                                            </td>
+                                            <td class="pr-4">
+                                                <u></u>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                                <br/>
+                                <t t-set="categories" t-value="[]"/>
+                                <t t-foreach="doc.eval_line_ids" t-as="eval_line">
+                                    <t t-set="categories"
+                                       t-value="categories+[eval_line.stu_eval_id.category_id.category_name]"/>
+                                </t>
+                                <table class="table table-sm table borderless mb-1 border-left-0 border-right-0"
+                                       style="font-size:small;">
+                                    <!-- <table class="table borderless" style="font-family: 'Helvetica';font-size: 12px;">-->
+                                    <t t-foreach="set(categories)" t-as="category">
+                                        <tr>
+                                            <td colspan="3">
+                                                <div>
+                                                    <strong t-esc="category"/>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td style="border: 1px solid black;">
+                                                Sl. No
+                                            </td>
+                                            <td style="border: 1px solid black;">
+                                                Question
+                                            </td>
+                                            <!--<td style="border: 1px solid black;">-->
+                                            <!--Grade Point-->
+                                            <!--</td>-->
+                                            <td style="border: 1px solid black;">
+                                                Letter Grade
+                                            </td>
+                                        </tr>
+                                        <t t-set="sl_no" t-value="0"/>
+                                        <t t-foreach="doc.eval_line_ids" t-as="eval_line">
+                                            <t t-if="category==eval_line.stu_eval_id.category_id.category_name">
+                                                <tr>
+                                                    <td style="border: 1px solid black;">
+                                                        <t t-set="sl_no" t-value="sl_no+1"/>
+                                                        <span t-esc="sl_no"/>
+                                                    </td>
+                                                    <td style="border: 1px solid black;">
+                                                        <span t-field="eval_line.stu_eval_id.desc"/>
+                                                    </td>
+                                                    <!-- <td style="border: 1px solid black;">-->
+                                                    <!-- <t t-esc="eval_line.point_id.rating"/>-->
+                                                    <!-- </td>-->
+                                                    <td style="border: 1px solid black;">
+                                                        <t t-esc="eval_line.rating"/>
+                                                    </td>
+                                                </tr>
+                                            </t>
+                                        </t>
+                                    </t>
+                                </table>
+                                <br/>
+                                <div class="row">
+                                    <div class="col-12">
+                                        <div class="border border-dark rounded mb-1">
+                                            <table class="table borderless mb-1" style="font-size:small;">
+                                                <tr>
+                                                    <td style="border-right: none;">
+                                                        <strong>Remarks:</strong>
+                                                    </td>
+                                                    <td style="border-left: none; text-align: left;">
+                                                        <span t-field="doc.remarks"/>
+                                                    </td>
+                                                </tr>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-12">
+                                        <table class="table table-sm table-bordered mb-1"
+                                               style="border:1px solid black; font-size:small;">
+                                            <thead style="border:1px solid black;">
+                                                <tr style="border:1px solid black;">
+                                                    <th style="border:1px solid black;" colspan="2">Class Teacher's
+                                                        Name:
+                                                        <span t-field="doc.student_id.standard_id.user_id"/>
+                                                    </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody style="border:1px solid black;">
+                                                <tr style="border:1px solid black;">
+                                                    <td style="border:1px solid black;">
+                                                        <div class="form-check">
+                                                            <input type="checkbox" class="form-check-input"/>
+                                                            <span>Promoted to Grade</span>
+                                                        </div>
+                                                    </td>
+                                                    <td style="border:1px solid black;">
+                                                        <div class="form-check">
+                                                            <input type="checkbox" class="form-check-input"/>
+                                                            <span>To Repeat</span>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                                <t t-set="vice_principal_signature" t-value=""/>
+                                                <t t-set="founder_principal_signature" t-value=""/>
+                                                <t t-set="principal_signature" t-value=""/>
+                                                <t t-if="doc.get_signature_data()">
+                                                    <t t-foreach="doc.get_signature_data()" t-as="sd">
+                                                        <t t-if="sd.signature_holder=='vice_principal'">
+                                                            <t t-set="vice_principal_signature"
+                                                               t-value="sd.signature"/>
+                                                        </t>
+                                                        <t t-if="sd.signature_holder=='founder_principal'">
+                                                            <t t-set="founder_principal_signature"
+                                                               t-value="sd.signature"/>
+                                                        </t>
+                                                        <t t-if="sd.signature_holder=='principal'">
+                                                            <t t-set="principal_signature" t-value="sd.signature"/>
+                                                        </t>
+                                                    </t>
+
+                                                </t>
+                                                <tr style="border:1px solid black;">
+                                                    <td style="border:1px solid black;" rowspan="2"
+                                                        class="align-middle">
+                                                        <span>Vice Principal's Signature:</span>
+                                                        <img t-if="vice_principal_signature"
+                                                             t-att-src="'data:image/png;base64,%s' % to_text(vice_principal_signature)"
+                                                             style="max-height: 50px;" class="float-right"/>
+                                                    </td>
+                                                    <td style="border:1px solid black;" class="align-middle">
+                                                        <span>Founder Principal's Signature:</span>
+                                                        <img t-if="founder_principal_signature"
+                                                             t-att-src="'data:image/png;base64,%s' % to_text(founder_principal_signature)"
+                                                             style="max-height: 25px;" class="float-right"/>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td style="border:1px solid black;" class="align-middle">
+                                                        <span>Principal's Signature:</span>
+                                                        <img t-if="principal_signature"
+                                                             t-att-src="'data:image/png;base64,%s' % to_text(principal_signature)"
+                                                             style="max-height: 25px;" class="float-right"/>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td style="border:1px solid black;" class="align-middle">
+                                                        <strong>Parent's Signature:</strong>
+                                                    </td>
+                                                    <td style="border:1px solid black;">
+                                                        <strong>Next Term Begins on:</strong>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+</odoo>

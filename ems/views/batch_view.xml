@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record model="ir.actions.act_window" id="openeducat_core.act_open_op_batch_view">
+            <field name="name">Division</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">op.batch</field>
+            <field name="binding_view_types">form</field>
+            <field name="view_mode">tree,form,pivot</field>
+            <field name="domain">[]</field>
+            <field name="context">{}</field>
+        </record>
+    <record id="view_op_batch_form_inherit" model="ir.ui.view">
+        <field name="name">op.batch.form.inherit</field>
+        <field name="model">op.batch</field>
+        <field name="inherit_id" ref="openeducat_core.view_op_batch_form"/>
+        <field name="arch" type="xml">
+            <!--            <xpath expr="//field[@name='course_id']" position="before">-->
+            <!--                <field name="faculty_id"/>-->
+            <!--                <field name="department_id" domain="[('faculty_id','=',faculty_id)]"/>-->
+            <!--            </xpath>-->
+            <!--            <xpath expr="//field[@name='course_id']" position="attributes">-->
+            <!--                <attribute name="string">Semester/Year</attribute>-->
+            <!--                <attribute name="domain">[('department_id','=',department_id)]</attribute>-->
+            <!--            </xpath>-->
+            <xpath expr="//field[@name='name']" position="before">
+                <field name="sequence"/>
+            </xpath>
+            <xpath expr="//field[@name='start_date']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+              <xpath expr="//field[@name='end_date']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='course_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_op_batch_tree_inherit" model="ir.ui.view">
+        <field name="name">op.batch.tree.inherit</field>
+        <field name="model">op.batch</field>
+        <field name="inherit_id" ref="openeducat_core.view_op_batch_tree"/>
+        <field name="arch" type="xml">
+<!--            <xpath expr="//field[@name='course_id']" position="attributes">-->
+<!--                <attribute name="string">Semester/Year</attribute>-->
+<!--            </xpath>-->
+            <xpath expr="//field[@name='name']" position="before">
+                <field name="sequence"/>
+            </xpath>
+            <xpath expr="//field[@name='start_date']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+             <xpath expr="//field[@name='end_date']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='course_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<!--    <menuitem id="class_routine_print"-->
+<!--              name="Tabular printed format of timetable"-->
+<!--              parent="openeducat_timetable.menu_op_timetable_config"-->
+<!--              action="action_timetable_report"-->
+<!--              sequence="30"/>-->
+</odoo>

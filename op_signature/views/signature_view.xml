@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="action_signature" model="ir.actions.act_window">
+            <field name="name">Signature</field>
+            <field name="res_model">signature.signature</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+        <record model="ir.ui.view" id="view_signature_form">
+            <field name="name">Signature</field>
+            <field name="model">signature.signature</field>
+            <field name="arch" type="xml">
+                <form string="Signature Form">
+                    <sheet>
+                        <group>
+                            <field name="signature_holder"/>
+                            <field name="name"/>
+                            <field name="signature" widget="image" class="oe_avatar"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <menuitem id="openeducat_core.menu_op_signature_config_subject"
+              name="Signature Configuration"
+              parent="openeducat_core.menu_op_school_config"
+              sequence="40"/>
+
+<!--        <menuitem id="menu_signature_configuration" name="Signature Configuration" parent="openeducat_core.menu_op_school_root"/>-->
+        <menuitem id="menu_signature_form" name="Signature" parent="openeducat_core.menu_op_signature_config_subject"
+                  action="action_signature"/>
+    </data>
+</odoo>

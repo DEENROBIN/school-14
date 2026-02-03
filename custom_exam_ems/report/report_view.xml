@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+    <!-- =====[ DIS Exam Report ]===== -->
+    <record id="paperformat_dis_report" model="report.paperformat">
+        <field name="name">DIS Exam Report</field>
+        <field name="default" eval="True"/>
+        <field name="format">A4</field>
+        <field name="page_height">0</field>
+        <field name="page_width">0</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">40</field>
+        <field name="margin_bottom">28</field>
+        <field name="margin_left">7</field>
+        <field name="margin_right">7</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">35</field>
+        <field name="dpi">90</field>
+    </record>
+    <!-- =====[ ]===== -->
+    <!--    paperformat="technokit_sale_pay_due.paperformat_technokit_sale_pay_due_report"-->
+
+    <!-- =====[ DIS Exam Report ]===== -->
+    <record id="exam.dis_report_card_id" model="ir.actions.report">
+        <field name="name">Exam Report Card</field>
+        <field name="model">exam.result</field>
+        <field name="report_type">qweb-html</field>
+        <field name="binding_model_id" ref="exam.model_exam_result"/>
+        <field name="report_name">custom_exam_ems.exam_result_report_card</field>
+        <field name="report_file">custom_exam_ems.exam_result_report_card</field>
+    </record>
+    <!-- =====[ ]===== -->
+
+    <!-- =====[ Exam Result ]===== -->
+    <report id="exam.add_exam_result_id_qweb"
+            model="exam.result"
+            report_type="qweb-html"
+            string="Exam Result"
+            name="custom_exam_ems.exam_result_report"
+            file="custom_exam_ems.exam_result_report"/>
+    <!-- =====[ ]===== -->
+
+
+    <!-- =====[ Board Standard Result Card ]===== -->
+    <record id="exam.action_report_exam_result_board_standard" model="ir.actions.report">
+        <field name="name">Board Standard Result Card</field>
+        <field name="model">exam.result</field>
+        <field name="report_type">qweb-html</field>
+        <field name="binding_model_id" ref="exam.model_exam_result"/>
+        <field name="report_name">custom_exam_ems.template_exam_result_card_board_standard</field>
+        <field name="report_file">custom_exam_ems.template_exam_result_card_board_standard</field>
+    </record>
+    <!-- =====[ ]===== -->
+
+    <!-- =====[ Additional Exam Report ]===== -->
+    <record id="exam.additional_exam_result_id_qweb" model="ir.actions.report">
+        <field name="name">Additional Exam Result</field>
+        <field name="model">additional.exam.result</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="binding_model_id" ref="exam.model_additional_exam_result"/>
+        <field name="report_name">custom_exam_ems.additional_exam_result_report</field>
+        <field name="report_file">custom_exam_ems.additional_exam_result_report</field>
+    </record>
+    <!-- =====[ ]===== -->
+
+    <!-- =====[ All additional Exam Report ]===== -->
+    <report id="all_additional_exam_result_id_qweb"
+            string="All Additional Exam Result"
+            model="all.additional.exam.result"
+            report_type="qweb-html"
+            file="custom_exam_ems.all_additional_exam_result_report"
+            name="custom_exam_ems.all_additional_exam_result_report"
+            groups="school.group_school_administration,school.group_school_teacher,school.group_school_student"/>
+    <!-- =====[ ]===== -->
+
+</odoo>

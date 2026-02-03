@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+
+    <!-- =====[ DIS Exam Report ]===== -->
+    <record id="paperformat_dis_report" model="report.paperformat">
+        <field name="name">DIS Exam Report</field>
+        <field name="default" eval="True"/>
+        <field name="format">A4</field>
+        <field name="page_height">0</field>
+        <field name="page_width">0</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">40</field>
+        <field name="margin_bottom">28</field>
+        <field name="margin_left">7</field>
+        <field name="margin_right">7</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">35</field>
+        <field name="dpi">90</field>
+    </record>
+    <!-- =====[ ]===== -->
+
+
+    <!-- =====[ DIS Exam Report ]===== -->
+<!--    <record id="op_ev_exam.dis_report_card_id" model="ir.actions.report">-->
+<!--        <field name="name">Exam Report Card</field>-->
+<!--        <field name="model">exam.result</field>-->
+<!--        <field name="report_type">qweb-html</field>-->
+<!--        <field name="binding_model_id" ref="op_ev_exam.model_exam_result"/>-->
+<!--        <field name="report_name">op_custom_ev_report_card.exam_result_report_card</field>-->
+<!--        <field name="report_file">oop_custom_ev_report_card.exam_result_report_card</field>-->
+<!--    </record>-->
+    <!-- =====[ ]===== -->
+
+    <!-- =====[ Exam Result ]===== -->
+    <report id="op_ev_exam.add_exam_result_id_qweb"
+            model="exam.result"
+            report_type="qweb-html"
+            string="Exam Result"
+            name="op_custom_ev_report_card.exam_result_report"
+            file="op_custom_ev_report_card.exam_result_report"/>
+    <!-- =====[ ]===== -->
+
+     <record id="result_card_for_class_I_to_IX" model="ir.actions.report">
+        <field name="name">Result Card for class V to IX</field>
+        <field name="model">exam.result</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="binding_model_id" ref="op_ev_exam.model_exam_result"/>
+        <field name="report_name">op_custom_ev_report_card.class_i_to_ix_report_card</field>
+        <field name="report_file">op_custom_ev_report_card.class_i_to_ix_report_card</field>
+    </record>
+
+    <record id="result_card_for_class_I_to_Iv" model="ir.actions.report">
+        <field name="name">Result Card for class I to IV</field>
+        <field name="model">exam.result</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="binding_model_id" ref="op_ev_exam.model_exam_result"/>
+        <field name="report_name">op_custom_ev_report_card.exam_junior_school_report</field>
+        <field name="report_file">op_custom_ev_report_card.exam_junior_school_report</field>
+    </record>
+
+    <!-- =====[ Board Standard Result Card ]===== -->
+<!--    <record id="op_ev_exam.action_report_exam_result_board_standard" model="ir.actions.report">-->
+<!--        <field name="name">Board Standard Result Card</field>-->
+<!--        <field name="model">exam.result</field>-->
+<!--        <field name="report_type">qweb-html</field>-->
+<!--        <field name="binding_model_id" ref="op_ev_exam.model_exam_result"/>-->
+<!--        <field name="report_name">op_custom_ev_report_card.template_exam_result_card_board_standard</field>-->
+<!--        <field name="report_file">op_custom_ev_report_card.template_exam_result_card_board_standard</field>-->
+<!--    </record>-->
+
+<!--     <record id="op_ev_exam.action_elementary_school_report" model="ir.actions.report">-->
+<!--         <field name="name">Elementary School Report Card</field>-->
+<!--         <field name="model">exam.result</field>-->
+<!--         <field name="report_type">qweb-html</field>-->
+<!--         <field name="binding_model_id" ref="op_ev_exam.model_exam_result"/>-->
+<!--         <field name="report_name">op_custom_ev_report_card.template_exam_elementary_report_card</field>-->
+<!--         <field name="report_file">op_custom_ev_report_card.template_exam_elementary_report_card</field>-->
+<!--     </record>-->
+
+<!--     <record id="op_ev_exam.action_junior_school_report" model="ir.actions.report">-->
+<!--         <field name="name">Junior School Report Card</field>-->
+<!--         <field name="model">exam.result</field>-->
+<!--         <field name="report_type">qweb-html</field>-->
+<!--         <field name="binding_model_id" ref="op_ev_exam.model_exam_result"/>-->
+<!--         <field name="report_name">op_custom_ev_report_card.template_exam_junior_report_card</field>-->
+<!--         <field name="report_file">op_custom_ev_report_card.template_exam_junior_report_card</field>-->
+<!--     </record>-->
+
+
+<!--    <record id="op_ev_exam.action_class_v_viii_school_report" model="ir.actions.report">-->
+<!--         <field name="name">Class V,VIII Report Card</field>-->
+<!--         <field name="model">exam.result</field>-->
+<!--         <field name="report_type">qweb-html</field>-->
+<!--         <field name="binding_model_id" ref="op_ev_exam.model_exam_result"/>-->
+<!--         <field name="report_name">op_custom_ev_report_card.class_five_eight_report_template</field>-->
+<!--         <field name="report_file">op_custom_ev_report_card.class_five_eight_report_template</field>-->
+<!--     </record>-->
+
+<!--    <record id="op_ev_exam.action_class_ix_x_school_report" model="ir.actions.report">-->
+<!--         <field name="name">Class IX, X Report Card</field>-->
+<!--         <field name="model">exam.result</field>-->
+<!--         <field name="report_type">qweb-html</field>-->
+<!--         <field name="binding_model_id" ref="op_ev_exam.model_exam_result"/>-->
+<!--         <field name="report_name">op_custom_ev_report_card.class_ix_x_report_card</field>-->
+<!--         <field name="report_file">op_custom_ev_report_card.class_ix_x_report_card</field>-->
+<!--     </record>-->
+
+<!--    <record id="op_ev_exam.action_kg_nursery_school_report" model="ir.actions.report">-->
+<!--         <field name="name">PG/KG/NURSERY Report Card</field>-->
+<!--         <field name="model">exam.result</field>-->
+<!--         <field name="report_type">qweb-html</field>-->
+<!--         <field name="binding_model_id" ref="op_ev_exam.model_exam_result"/>-->
+<!--         <field name="report_name">op_custom_ev_report_card.pg_kg_report_template</field>-->
+<!--         <field name="report_file">op_custom_ev_report_card.pg_kg_report_template</field>-->
+<!--     </record>-->
+    <!-- =====[ ]===== -->
+
+    <!-- =====[ Additional Exam Report ]===== -->
+<!--    <record id="op_ev_exam.additional_exam_result_id_qweb" model="ir.actions.report">-->
+<!--        <field name="name">Additional Exam Result</field>-->
+<!--        <field name="model">additional.exam.result</field>-->
+<!--        <field name="report_type">qweb-pdf</field>-->
+<!--        <field name="binding_model_id" ref="op_ev_exam.model_additional_exam_result"/>-->
+<!--        <field name="report_name">op_custom_ev_report_card.additional_exam_result_report</field>-->
+<!--        <field name="report_file">op_custom_ev_report_card.additional_exam_result_report</field>-->
+<!--    </record>-->
+    <!-- =====[ ]===== -->
+
+    <!-- =====[ All additional Exam Report ]===== -->
+    <report id="all_additional_exam_result_id_qweb"
+            string="All Additional Exam Result"
+            model="all.additional.exam.result"
+            report_type="qweb-html"
+            file="custom_exam_ems.all_additional_exam_result_report"
+            name="custom_exam_ems.all_additional_exam_result_report"
+            />
+    <!-- =====[ ]===== -->
+
+</odoo>

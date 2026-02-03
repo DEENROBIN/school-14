@@ -1,0 +1,252 @@
+<odoo>
+
+
+    <!-- FRONT SIDE -->
+    <template id="report_bearer_card_front_body_one">
+        <div style="width:100%; padding:10px;">
+
+            <div style="border:1px solid #ccc; padding:20px 30px; width:95%; margin:auto;
+                font-family:'Arial'; font-size:14px; page-break-inside: avoid;">
+
+                <!-- HEADER -->
+                <table style="width:100%; border-collapse:collapse;">
+                    <tr>
+                        <td style="width:30%; vertical-align:middle;">
+                            <img t-if="user.company_id.logo"
+                                 t-att-src="'/web/image/res.company/%s/logo' % user.company_id.id"
+                                 style="max-height:80px; max-width:100%; object-fit:contain;"/>
+                        </td>
+
+                        <td style="width:35%; text-align:center; vertical-align:middle;">
+                            <div style="font-size:22px; font-weight:bold;">
+                                GUARDIAN / BEARER CARD
+                            </div>
+                        </td>
+
+                        <td style="width:30%;"></td>
+                    </tr>
+                </table>
+
+                <br/>
+
+                <!-- STUDENT DETAILS + PHOTO -->
+                <table style="width:100%; border-collapse:collapse; font-size:15px;">
+                    <tr>
+
+                        <!-- LEFT SIDE TEXT -->
+                        <td style="width:65%; vertical-align:top; padding-right:20px;">
+
+                            <strong>Student's Name :</strong>
+                            <span t-esc="doc.student_id.name"/>
+                            <br/>
+                            <br/>
+
+                            <strong>ID No :</strong>
+                            <span t-esc="doc.student_id.pid"/>
+                            <br/>
+                            <br/>
+
+                            <strong>Class :</strong>
+
+                            <span t-esc="doc.student_id.class_id.name"/>
+
+                            <br/>
+                            <br/>
+
+                            <strong>Session :</strong>
+                            <span t-esc="doc.student_id.year.name"/>
+                            <strong style="margin-left:25px;">Branch :</strong>
+                            <t t-esc="doc.student_id.class_id.branch"/>
+                        </td>
+
+                        <!-- STUDENT PHOTO -->
+                        <td style="width:35%; text-align:center; vertical-align:top;">
+                            <div style="width:160px; height:165px; border:1px dashed #444; display:inline-block;">
+                                <img t-if="doc.student_id.image_1920"
+                                     t-att-src="'/web/image/op.student/%s/image_1920' % doc.student_id.id"
+                                     style="width:160px; height:165px; object-fit:cover;"/>
+                                <div t-if="not doc.student_id.image_1920"
+                                     style="padding-top:55px; font-size:13px;">
+                                    Student's photograph<br/>please attach with glue
+                                </div>
+                            </div>
+                        </td>
+
+                    </tr>
+                </table>
+
+                <!-- CONTACT INFO -->
+                <div style="margin-top:40px; font-size:12px;">
+                    <b>DIS-EM-Dhanmondi :</b>
+                    House # 11, Road # 14, Dhanmondi, Dhaka. Phone : 9135499, 9135455,
+                    Cell : 01713493224, 01713493226, E-mail: info@dis.edu.bd
+                    <br/>
+                    <br/>
+
+                    <b>DIS-EM-Uttara :</b>
+                    Rupayan City, Adjacent to Sector 12, Khalpar, Uttara.
+                    Phone: 55086608, 8931869, Cell: 01847027534, 01713493292
+                    <br/>
+                    <br/>
+
+                    <b>DIS-EV-Dhanmondi :</b>
+                    House #9, Road #14, Dhanmondi R/A. Tel: 9136467, 9136468,
+                    Cell: 01847334774, 01713493148
+                </div>
+
+                <div style="margin-top:30px; text-align:right; font-size:14px;">
+                    ___________________________<br/>Principal
+                </div>
+
+                <div style="width:100%; height:25px; margin-top:20px;
+                    background: linear-gradient(to right, #0054A6 40%, #8CC63F 80%);"></div>
+
+                <div style="text-align:right; font-size:14px; margin-top:5px;">
+                    <b>
+                        <a href="http://www.dis.edu.bd" style="text-decoration:none; color:#0054A6;">www.dis.edu.bd</a>
+                    </b>
+                </div>
+
+            </div>
+        </div>
+    </template>
+
+    <!-- BACK SIDE -->
+    <template id="report_bearer_card_back_body_one">
+        <div style="width:100%; padding:10px; page-break-before: always;">
+
+            <div style="border:2px solid #1A73E8; border-radius:8px; padding:25px 35px;
+                width:95%; margin:auto; font-family:'Arial'; font-size:14px;">
+
+                <h3 style="text-align:center; margin-bottom:25px;">
+                    Photographs of the Authorized Persons
+                </h3>
+
+                <!-- Photos -->
+                <table style="width:100%; text-align:center;">
+                    <tr>
+
+                        <!-- Guardian Photo -->
+                        <!-- Guardian Photo -->
+                        <td>
+                            <div style="width:130px; height:150px; border:1px dashed #444;">
+                                <img t-if="doc.guardian_photo"
+                                     t-att-src="'/web/image/student.bearer.card/%s/guardian_photo' % doc.id"
+                                     style="width:130px; height:150px; object-fit:cover;"/>
+                                <div t-if="not doc.guardian_photo"
+                                     style="padding-top:40px; font-size:13px;">
+                                    Guardian Photo<br/>Attach
+                                </div>
+                            </div>
+                        </td>
+
+                        <!-- Person One -->
+                        <td>
+                            <div style="width:130px; height:150px; border:1px dashed #444;">
+                                <img t-if="doc.name_one_photo"
+                                     t-att-src="'/web/image/student.bearer.card/%s/name_one_photo' % doc.id"
+                                     style="width:130px; height:150px; object-fit:cover;"/>
+                                <div t-if="not doc.name_one_photo"
+                                     style="padding-top:40px; font-size:13px;">
+                                    Authorized Person 1
+                                </div>
+                            </div>
+                        </td>
+
+                        <!-- Person Two -->
+                        <td>
+                            <div style="width:130px; height:150px; border:1px dashed #444;">
+                                <img t-if="doc.name_two_photo"
+                                     t-att-src="'/web/image/student.bearer.card/%s/name_two_photo' % doc.id"
+                                     style="width:130px; height:150px; object-fit:cover;"/>
+                                <div t-if="not doc.name_two_photo"
+                                     style="padding-top:40px; font-size:13px;">
+                                    Authorized Person 2
+                                </div>
+                            </div>
+                        </td>
+
+
+                    </tr>
+                </table>
+
+                <!-- Guardian Info -->
+                <table style="width:100%; margin-top:30px;">
+                    <tr>
+                        <td style="width:55%;">
+                            <strong>Guardian Name :</strong>
+                            <span t-esc="doc.student_id.mother_name"/>
+
+                            <br/>
+                            <br/>
+
+                            <strong>Address :</strong>
+                            <br/>
+                            <span t-esc="doc.address"/>
+                            <br/>
+                            <br/>
+
+                            <strong>Phone :</strong>
+                            <span t-esc="doc.student_id.guardians_mobile"/>
+
+                        </td>
+
+                        <td style="width:45%; vertical-align:top;">
+                            <strong>1. Name :</strong>
+                            <span t-esc="doc.name_one"/>
+                            <br/>
+                            <strong>Relation :</strong>
+                            <span t-esc="doc.relation_one"/>
+                            <br/>
+                            <br/>
+
+                            <strong>2. Name :</strong>
+                            <span t-esc="doc.name_two"/>
+                            <br/>
+                            <strong>Relation :</strong>
+                            <span t-esc="doc.relation_two"/>
+                        </td>
+                    </tr>
+                </table>
+
+                <div style="margin-top:25px; font-size:12px;">
+                    <i>
+                        Note: Any person whose name and photo is not on this card
+                        will not be allowed to collect the child.
+                    </i>
+                </div>
+
+                <div style="margin-top:30px; text-align:right; font-size:14px;">
+                    _______________________________<br/>Parent's Signature
+                </div>
+
+            </div>
+        </div>
+    </template>
+
+    <!-- WRAPPER -->
+    <template id="report_bearer_card">
+        <t t-call="web.basic_layout">
+            <t t-foreach="docs" t-as="doc">
+                <div class="page">
+                    <t t-call="ems_bearer_card.report_bearer_card_front_body_one"/>
+                </div>
+                <div class="page">
+                    <t t-call="ems_bearer_card.report_bearer_card_back_body_one"/>
+                </div>
+            </t>
+        </t>
+    </template>
+
+    <!-- REPORT ACTION -->
+    <report
+            id="action_report_bearer_card"
+            model="student.bearer.card"
+            string="Bearer Card"
+            name="ems_bearer_card.report_bearer_card"
+            file="ems_bearer_card.report_bearer_card"
+            report_type="qweb-pdf"
+            print_report_name="'Bearer_Card_' + object.student_id.name"
+    />
+
+</odoo>

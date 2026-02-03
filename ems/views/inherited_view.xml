@@ -1,0 +1,210 @@
+<odoo>
+    <record id="view_op_classroom_tree_inherit" model="ir.ui.view">
+        <field name="name">op.classroom.tree.inherit</field>
+        <field name="model">op.classroom</field>
+        <field name="priority" eval="8"/>
+        <field name="inherit_id" ref="openeducat_classroom.view_op_classroom_tree"/>
+        <field name="arch" type="xml">
+            <field name="facilities" position="replace">
+                <field name="batch_id"/>
+            </field>
+            <xpath expr="//field[@name='batch_id']" position="attributes">
+                <attribute name="string">Division</attribute>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_op_assignment_form_inherit" model="ir.ui.view">
+        <field name="name">op.assignment.form.inherit</field>
+        <field name="model">op.assignment</field>
+        <field name="priority" eval="8"/>
+        <field name="inherit_id" ref="openeducat_assignment.view_op_assignment_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='course_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='batch_id']" position="attributes">
+                <attribute name="string">Division</attribute>
+            </xpath>
+            <xpath expr="//field[@name='faculty_id']" position="attributes">
+                <attribute name="string">Teacher</attribute>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_op_assignment_tree_inherit" model="ir.ui.view">
+        <field name="name">op.assignment.tree.inherit</field>
+        <field name="model">op.assignment</field>
+        <field name="priority" eval="8"/>
+        <field name="inherit_id" ref="openeducat_assignment.view_op_assignment_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='course_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='batch_id']" position="attributes">
+                <attribute name="string">Division</attribute>
+            </xpath>
+            <xpath expr="//field[@name='faculty_id']" position="attributes">
+                <attribute name="string">Teacher</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <!--    <record id="view_op_attendance_register_form_inherit" model="ir.ui.view">-->
+    <!--        <field name="name">op.attendance.register.form.inherit</field>-->
+    <!--        <field name="model">op.attendance.register</field>-->
+    <!--        <field name="inherit_id" ref="openeducat_attendance.view_op_attendance_register_form">-->
+    <!--            <attribute name="name">op_attendance_register_form</attribute>-->
+    <!--            <attribute name="inherit_only">True</attribute>-->
+    <!--        </field>-->
+    <!--        <field name="arch" type="xml">-->
+    <!--            <xpath expr="//field[@name='course_id']" position="replace">-->
+    <!--                <field name="class_id"/>-->
+    <!--            </xpath>-->
+    <!--            <xpath expr="//field[@name='batch_id']" position="replace">-->
+    <!--                <field name="class_id"/>-->
+    <!--            </xpath>-->
+    <!--&lt;!&ndash;            <xpath expr="//field[@name='subject_id']" position="after">&ndash;&gt;-->
+    <!--&lt;!&ndash;                <field name="class_id"/>&ndash;&gt;-->
+    <!--&lt;!&ndash;            </xpath>&ndash;&gt;-->
+    <!--        </field>-->
+    <!--    </record>-->
+
+    <record id="view_op_attendance_register_form_inherit" model="ir.ui.view">
+        <field name="name">op.attendance.register.form.inherit</field>
+        <field name="model">op.attendance.register</field>
+        <field name="priority" eval="8"/>
+        <field name="inherit_id" ref="openeducat_attendance.view_op_attendance_register_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='course_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='batch_id']" position="replace">
+                <field name="class_id"/>
+            </xpath>
+
+            <!--                <xpath expr="//field[@name='course_id']" position="attributes">-->
+            <!--                    <attribute name="invisible">1</attribute>-->
+            <!--                </xpath>-->
+            <!--                <xpath expr="//field[@name='batch_id']" position="attributes">-->
+            <!--                    <attribute name="invisible">1</attribute>-->
+            <!--                    &lt;!&ndash;                <attribute name="string">Division</attribute>&ndash;&gt;-->
+            <!--                </xpath>-->
+            <!--                <field name="course_id" position="replace">-->
+            <!--                    <field name="class_id"/>-->
+            <!--                </field>-->
+
+        </field>
+    </record>
+    <record id="view_op_attendance_register_tree_inherit" model="ir.ui.view">
+        <field name="name">op.attendance.register.tree.inherit</field>
+        <field name="model">op.attendance.register</field>
+        <field name="priority" eval="8"/>
+        <field name="inherit_id" ref="openeducat_attendance.view_op_attendance_register_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='course_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='batch_id']" position="attributes">
+                <!--                <attribute name="string">Division</attribute>-->
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <field name="batch_id" position="replace">
+                <field name="class_id"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="view_op_attendance_sheet_inherit" model="ir.ui.view">
+        <field name="name">op.attendance.sheet.inherit.form</field>
+        <field name="model">op.attendance.sheet</field>
+        <field name="inherit_id" ref="openeducat_attendance.view_op_attendance_sheet_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='%(openeducat_attendance.act_open_op_attendance_import_view)d']" position="replace">
+                <button type="object" name="attendance_import"
+                                string="Attendance Import"
+                                class="oe_highlight"/>
+            </xpath>
+             <xpath expr="//field[@name='student_id']" position="replace">
+                <field name="student_id"/>
+            </xpath>
+            <field name="session_id" position="attributes">
+                <attribute name="domain">[('class_id','=',class_id)]</attribute>
+            </field>
+            <!--                            <field name="class_id" invisible="1"/>-->
+            <field name="course_id" position="replace">
+                <field name="class_id" invisible="1"/>
+            </field>
+            <field name="batch_id" position="replace">
+                <field name="batch_id" invisible="1"/>
+            </field>
+<!--            <field name="class_id" position="attributes">-->
+<!--            <attribute name="domain">[('course_detail_ids.class_id','=',parent.class_id)]</attribute>-->
+<!--        </field>-->
+<!--            <xpath expr="//tree/field[@name='student_id']" position="attributes">-->
+<!--                <attribute name="domain">-->
+<!--                    [('class_id','='register_id.class_id)]-->
+<!--                </attribute>-->
+<!--            </xpath>-->
+        </field>
+    </record>
+
+
+    <record id="view_op_attendance_line_form_inherit" model="ir.ui.view">
+        <field name="name">op.attendance.line.form.inherit</field>
+        <field name="model">op.attendance.line</field>
+        <field name="priority" eval="8"/>
+        <field name="inherit_id" ref="openeducat_attendance.view_op_attendance_line_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='course_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='batch_id']" position="attributes">
+                <attribute name="string">Division</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_op_attendance_line_tree_inherit" model="ir.ui.view">
+        <field name="name">op.attendance.line.tree.inherit</field>
+        <field name="model">op.attendance.line</field>
+        <field name="priority" eval="8"/>
+        <field name="inherit_id" ref="openeducat_attendance.view_op_attendance_line_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='course_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='batch_id']" position="attributes">
+                <attribute name="string">Division</attribute>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_generate_time_table_form_inherit" model="ir.ui.view">
+        <field name="name">generate.time.table.form.inherit</field>
+        <field name="model">generate.time.table</field>
+        <field name="priority" eval="8"/>
+        <field name="inherit_id" ref="openeducat_timetable.view_generate_time_table_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='course_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='batch_id']" position="attributes">
+                <attribute name="string">Division</attribute>
+            </xpath>
+            <xpath expr="//field[@name='batch_id']" position="replace">
+                <field name="class_id"/>
+            </xpath>
+        </field>
+    </record>
+    <record model="ir.actions.act_window" id="openeducat_core.act_open_op_faculty_view_2">
+        <field name="name">Teachers</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">op.faculty</field>
+        <field name="binding_view_types">form</field>
+        <field name="view_mode">kanban,tree,form</field>
+        <field name="search_view_id" ref="openeducat_core.view_op_faculty_search"/>
+        <field name="domain">[]</field>
+        <field name="context">{}</field>
+    </record>
+    <record model="ir.ui.menu" id="openeducat_core.menu_op_faculty_main">
+        <field name="name">Teachers</field>
+    </record>
+</odoo>

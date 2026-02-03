@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="report_ct_mark_run">
+        <!-- html_container provides the required <main> wrapper -->
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2 style="margin-bottom:12px;">CT Marks Report</h2>
+
+                        <table class="o_main_table o_report_summary" style="margin-bottom:12px;">
+                            <tbody>
+                                <tr>
+                                    <td style="width:120px;">
+                                        <strong>Start Date</strong>
+                                    </td>
+                                    <td t-esc="doc.start_date or ''"/>
+                                    <td style="width:120px;">
+                                        <strong>End Date</strong>
+                                    </td>
+                                    <td t-esc="doc.end_date or ''"/>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <strong>Academic Year</strong>
+                                    </td>
+                                    <td t-esc="doc.academic_year_id.display_name or ''"/>
+                                    <td>
+                                        <strong>Class</strong>
+                                    </td>
+                                    <td t-esc="doc.class_id.display_name or ''"/>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <strong>Subject</strong>
+                                    </td>
+                                    <td t-esc="doc.subject_id.display_name or ''"/>
+                                    <td>
+                                        <strong>Method</strong>
+                                    </td>
+                                    <td t-esc="dict(doc._fields['method'].selection).get(doc.method) or ''"/>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <table class="table table-sm o_main_table">
+                            <thead>
+                                <tr>
+                                    <th style="width:18%;">Student PID</th>
+                                    <th>Student</th>
+                                    <th style="width:12%; text-align:right;">Mark</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="doc.entry_ids" t-as="line">
+                                    <td t-esc="line.student_id.pid or ''"/>
+                                    <td t-esc="line.student_id.display_name or ''"/>
+                                    <!-- Safe formatting -->
+                                    <td style="text-align:right;"
+                                        t-esc="formatLang and formatLang(line.mark or 0.0, digits=2) or ('%.2f' % (line.mark or 0.0))"/>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <report
+            id="action_report_ct_mark_run_pdf"
+            model="ems.ct.mark.run"
+            string="CT Marks (PDF)"
+            name="ems_class_test.report_ct_mark_run"
+            file="ems_class_test.report_ct_mark_run"
+            report_type="qweb-pdf"
+            print_report_name="'CT_Marks_%s_%s_%s_%s' % ((object.class_id.display_name or '').replace('/','-'), (object.subject_id.display_name or '').replace('/','-'), object.start_date or '', object.end_date or '')"
+    />
+
+</odoo>

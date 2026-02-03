@@ -1,0 +1,8 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_ems_assessment,ems.assessment,model_ems_assessment,base.group_user,1,1,1,1
+access_assessment_result,assessment.result,model_assessment_result,base.group_user,1,1,1,1
+access_ems_assessment_line,ems.assessment.line,model_ems_assessment_line,base.group_user,1,1,1,1
+access_assessment_result_line,assessment.result.line,model_assessment_result_line,base.group_user,1,1,1,1
+
+
+

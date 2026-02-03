@@ -1,0 +1,21 @@
+<odoo>
+    <template id="student_portal_assets"
+              inherit_id="web.assets_frontend">
+
+        <xpath expr="." position="inside">
+
+            <!-- CSS -->
+            <link rel="stylesheet" type="text/scss"
+                  href="/ems_student_portal/static/src/scss/student_portal.scss"/>
+
+            <!-- Sidebar Toggle -->
+            <script type="text/javascript"
+                    src="/ems_student_portal/static/src/js/student_portal_sidebar.js"/>
+
+            <!-- Notifications -->
+            <script type="text/javascript"
+                    src="/ems_student_portal/static/src/js/student_notification.js"/>
+
+        </xpath>
+    </template>
+</odoo>

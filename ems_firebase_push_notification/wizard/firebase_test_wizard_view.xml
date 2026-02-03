@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="firebase_test_wizard_form_view" model="ir.ui.view">
+        <field name="name">firebase.test.wizard.form</field>
+        <field name="model">firebase.test.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Send Test Notification">
+                <group>
+                    <field name="user_id" invisible="1"/>
+                    <field name="user_name"/>
+                    <field name="title"/>
+                    <field name="body"/>
+                    <field name="data"/>
+                </group>
+                <group>
+                    <field name="result" placeholder="Result will appear here after sending..."/>
+                </group>
+                <footer>
+                    <button name="send_test_notification" string="Send Test Notification" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

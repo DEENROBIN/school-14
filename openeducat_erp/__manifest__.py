@@ -1,0 +1,26 @@
+{
+    'name': 'EMS ERP',
+    'version': '14.0',
+    'license': 'LGPL-3',
+    'category': 'Education',
+    "sequence": 3,
+    'summary': 'Manage Students, Faculties and Education Institute',
+    'complexity': "easy",
+    'author': 'Daffodil Software Ltd.',
+    'website': 'http://daffodilsoft.com/',
+    'depends': [
+        'openeducat_admission',
+        'openeducat_assignment',
+        'openeducat_attendance',
+        'openeducat_library',
+        'openeducat_parent',
+        'openeducat_exam',
+        'web_openeducat',
+    ],
+    'images': [
+        'static/description/openeducat_erp_banner.jpg',
+    ],
+    'installable': True,
+    'auto_install': False,
+    'application': True,
+}

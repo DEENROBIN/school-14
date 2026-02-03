@@ -1,0 +1,38 @@
+<odoo>
+    <data>
+        <record id="invoice_payment_confirmation_mail" model="mail.template">
+            <field name="name">Invoice Payment Confirmation Mail</field>
+            <field name="model_id" ref="account.model_account_move"/>
+            <field name="subject">Payment Received - Invoice ${object.name}</field>
+
+            <field name="email_to">${object.partner_id.email}</field>
+            <field name="auto_delete" eval="True"/>
+
+            <!-- Attach PDF Invoice -->
+            <field name="report_template" ref="account.account_invoices"/>
+            <field name="report_name">Invoice_${(object.name or '').replace('/','_')}</field>
+
+            <field name="body_html"><![CDATA[
+        <div style="font-family: Arial; font-size:14px;">
+            <p>Dear <strong>${object.partner_id.name}</strong>,</p>
+            <p>Your payment has been successfully received.</p>
+
+            <h3>Payment Details</h3>
+            <ul>
+                <li><strong>Invoice Number:</strong> ${object.name}</li>
+                <li><strong>Invoice Date:</strong> ${object.invoice_date}</li>
+                <li><strong>Paid Amount:</strong> ${object.amount_total} ${object.currency_id.symbol}</li>
+                <li><strong>Payment Date:</strong> ${object.write_date}</li>
+            </ul>
+
+            <p>The invoice PDF is attached for your records.</p>
+
+            <p>Regards,<br/>
+            ${object.company_id.name}</p>
+        </div>
+    ]]></field>
+        </record>
+
+
+    </data>
+</odoo>

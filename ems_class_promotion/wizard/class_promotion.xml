@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+    <data>
+        <record id="view_promotion_class_wise_form" model="ir.ui.view">
+            <field name="name">promotion.class.wise.form</field>
+            <field name="model">promotion.class.wise</field>
+            <field name="arch" type="xml">
+                <form string="Class Wise Promotion">
+                    <group>
+                        <field name="academic_year_id" placeholder="Enter Academic Year"
+                               options="{'no_quick_create': True, 'no_create_edit':True, 'no_open': True}"/>
+                        <field name="current_class" placeholder="Enter Current Class"
+                               options="{'no_quick_create': True, 'no_create_edit':True, 'no_open': True}"/>
+                        <field name="promotion_class" placeholder="Enter Promotion Class"
+                               options="{'no_quick_create': True, 'no_create_edit':True, 'no_open': True}"/>
+                    </group>
+                    <footer>
+                        <button class="btn btn-secondary fa fa-ban" special="cancel" string="Close"/>
+                        <button class="btn btn-primary fa fa-plus pull-right"
+                                name="promotion_start"
+                                string="Promotion"
+                                type="object"
+                                confirm="Are you sure you want to promote the students?"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_promotion_class_wise_tree" model="ir.ui.view">
+            <field name="name">promotion.class.wise.tree</field>
+            <field name="model">promotion.class.wise</field>
+            <field name="arch" type="xml">
+                <tree string="Promotion Class Wise">
+                    <field name="current_class"/>
+                    <field name="promotion_class"/>
+                    <!--                    <field name="students" widget="many2many_tags"/>-->
+                </tree>
+            </field>
+        </record>
+
+    </data>
+
+
+</odoo>

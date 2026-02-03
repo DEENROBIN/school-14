@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_users_form_firebase" model="ir.ui.view">
+        <field name="name">res.users.form.firebase</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="send_test_notification" type="object"
+                        class="oe_stat_button" icon="fa-bell"
+                        string="Send Test Notification"/>
+            </xpath>
+            <xpath expr="//group[@name='preferences']" position="after">
+                <group string="Firebase Push Notifications">
+                    <field name="firebase_enabled"/>
+                    <field name="fcm_token" attrs="{'invisible': [('firebase_enabled', '=', False)]}"/>
+                    <field name="device_id" attrs="{'invisible': [('firebase_enabled', '=', False)]}"/>
+                    <field name="device_type" attrs="{'invisible': [('firebase_enabled', '=', False)]}"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

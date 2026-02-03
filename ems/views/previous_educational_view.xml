@@ -1,0 +1,71 @@
+<odoo>
+    <record id="view_edu_qualification_form" model="ir.ui.view">
+        <field name="name">edu.qualification.form</field>
+        <field name="model">edu.qualification</field>
+        <field name="arch" type="xml">
+            <form string="Qualification">
+                <sheet>
+                    <group>
+                        <field name="name" required="1"/>
+                        <field name="is_required_validation"/>
+                        <field name="technical_name"
+                               attrs="{'required':[('is_required_validation','=',True)],'invisible': [('is_required_validation','=', False)]}"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_edu_qualification_tree" model="ir.ui.view">
+        <field name="name">edu.qualification.tree</field>
+        <field name="model">edu.qualification</field>
+        <field name="arch" type="xml">
+            <tree string="Qualifications">
+                <field name="name"/>
+                <field name="is_required_validation"/>
+                <field name="technical_name"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_edu_board_tree" model="ir.ui.view">
+        <field name="name">edu.board.tree</field>
+        <field name="model">edu.board</field>
+        <field name="arch" type="xml">
+            <tree string="Education Board" editable="top">
+                <field name="name" required="1"/>
+                <field name="technical_name" required="1"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_edu_group_tree" model="ir.ui.view">
+        <field name="name">edu.group.tree</field>
+        <field name="model">edu.group</field>
+        <field name="arch" type="xml">
+            <tree string="Group" editable="top">
+                <field name="name" required="1"/>
+            </tree>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="act_edu_board_view">
+        <field name="name">Board</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">edu.board</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record model="ir.actions.act_window" id="act_edu_qualification_view">
+        <field name="name">Qualification</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">edu.qualification</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record model="ir.actions.act_window" id="act_edu_group_view">
+        <field name="name">Group</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">edu.group</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

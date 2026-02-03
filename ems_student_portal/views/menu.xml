@@ -1,0 +1,22 @@
+<odoo>
+    <!-- Add the Student Portal menu link -->
+    <template id="student_portal_link" inherit_id="portal.user_dropdown">
+        <xpath expr="//*[@id='o_logout_divider']" position="before">
+            <a href="/student/portal" role="menuitem" class="dropdown-item">My Portal</a>
+        </xpath>
+    </template>
+
+    <!-- Hide the My Account menu -->
+    <template id="hide_my_account_menu" inherit_id="portal.user_dropdown">
+        <xpath expr="//a[contains(@href, '/my/home')]" position="replace">
+            <!-- Replace the My Account menu link with nothing (remove it) -->
+        </xpath>
+    </template>
+
+    <!-- Define the action for the Student Portal -->
+    <record id="action_student_portal" model="ir.actions.act_url">
+        <field name="name">My Portal</field>
+        <field name="url">/student/portal</field>
+        <field name="target">self</field>
+    </record>
+</odoo>

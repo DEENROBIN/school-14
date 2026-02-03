@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Add a new page with the One2many on the faculty form -->
+    <record id="view_op_faculty_form_inherit" model="ir.ui.view">
+        <field name="name">op.faculty.form.inherit</field>
+        <field name="model">op.faculty</field>
+        <field name="inherit_id" ref="openeducat_core.view_op_faculty_form"/>
+        <field name="arch" type="xml">
+            <!-- insert inside the first <group> in the sheet; adjust xpath if your form differs -->
+            <xpath expr="//form/sheet/notebook" position="inside">
+                <page string="Subject Assignments">
+                    <field name="subject_teacher_line_ids" mode="tree,form">
+                        <tree editable="bottom">
+                            <field name="is_coordinator"/>
+                            <field name="class_id"
+                                   attrs="{'invisible': [('is_coordinator','=',True)],
+                                         'required': [('is_coordinator','=',False)]}"/>
+                            <!-- many2many inside inline tree doesn't open multi-select well;
+                                 keep it visible for info, but use the form to edit -->
+                            <field name="class_ids"
+                                   widget="many2many_tags"
+                                   attrs="{'invisible': [('is_coordinator','=',False)],
+                                       'readonly': [('is_coordinator','=',False)]}"/>
+                            <field name="academic_year_id"/>
+                            <field name="subject_id"
+                                   attrs="{'required': [('is_coordinator','=',False)],
+                                     'readonly': [('is_coordinator','=',True)]}"/>
+                        </tree>
+
+                        <form>
+                            <group>
+                                <group>
+                                    <field name="is_coordinator"/>
+                                    <field name="class_id"
+                                           attrs="{'invisible': [('is_coordinator','=',True)],
+                       'required': [('is_coordinator','=',False)]}"/>
+                                    <field name="class_ids"
+                                           widget="many2many_tags"
+                                           attrs="{'invisible': [('is_coordinator','=',False)],
+                       'required': [('is_coordinator','=',True)]}"/>
+                                    <field name="academic_year_id"/>
+                                    <field name="subject_id"
+                                           attrs="{'required': [('is_coordinator','=',False)],
+                       'readonly': [('is_coordinator','=',True)]}"/>
+                                </group>
+                                <group>
+                                    <field name="faculty_id" readonly="1"/>
+                                    <field name="faculty_user_id" readonly="1"/>
+                                </group>
+                            </group>
+                        </form>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_users_form_inherit_school_admin" model="ir.ui.view">
+        <field name="name">res.users.form.school.admin.inherit</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form"/>
+        <field name="arch" type="xml">
+            <!-- Put it under the Access Rights page -->
+            <xpath expr="//page[@name='access_rights']/group" position="inside">
+                <group string="School">
+                    <field name="is_school_admin"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_promotion_class_wise,promotion.class.wise,model_promotion_class_wise,base.group_user,1,1,1,1
+
+

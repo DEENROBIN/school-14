@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_op_student_form_inherited" model="ir.ui.view">
+        <field name="name">op.student.form.inherited</field>
+        <field name="model">op.student</field>
+        <field name="inherit_id" ref="openeducat_core.view_op_student_form"/>
+        <field name="arch" type="xml">
+            <header>
+                <button name="action_change_state_dropout" string="Alumni Student" type="object"
+                        class="oe_highlight" context="{'dropout_button_clicked': True}"/>
+                <button name="action_change_state_done_to_active" string="Change State to Active" type="object"
+                        class="oe_highlight" attrs="{'invisible': [('state', '!=', 'done')]}"/>
+                <field name="state" widget="statusbar"/>
+            </header>
+        </field>
+    </record>
+
+    <record id="op_student_search_view_inherit" model="ir.ui.view">
+        <field name="name">op.student.search.view.inherit</field>
+        <field name="model">op.student</field>
+        <field name="inherit_id" ref="openeducat_core.view_op_student_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='inactive']" position="after">
+                <filter string="Alumni" name="alumni" domain="[('state', '=', 'alumni')]"/>
+                <filter string="Active" name="active" domain="[('state', '=', 'active')]"/>
+            </xpath>
+            <!-- Adding the search fields -->
+            <xpath expr="//search" position="inside">
+                <field name="pid" placeholder="Search by Student ID (PID)"/>
+                <field name="mobile" placeholder="Search by Mobile Number"/>
+                <field name="email" placeholder="Search by Email"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_student_payslip_search_inherit" model="ir.ui.view">
+        <field name="name">student.payslip.search.inherit</field>
+        <field name="model">student.payslip</field>
+        <field name="inherit_id"
+               ref="ems.view_student_payslip_search"/>  <!-- Ensure this module and reference are correct -->
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <field name="student_id" string="PID Number"
+                       filter_domain="[('student_id.pid','ilike',self)]"/>
+                <field name="student_id" string="Mobile Number"
+                       filter_domain="[('student_id.mobile','ilike',self)]"/>
+                <field name="student_id" string="Email Account"
+                       filter_domain="[('student_id.email','ilike',self)]"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_account_move_search_inherit" model="ir.ui.view">
+        <field name="name">account.move.search.inherit</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_account_invoice_filter"/> <!-- Use the correct search view ID -->
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <field name="partner_id" string="Student Id"
+                       filter_domain="[('partner_id.student_pid', 'ilike', self)]"/>
+                <field name="partner_id" string="Mobile Number"
+                       filter_domain="[('partner_id.mobile', 'ilike', self)]"/>
+                <field name="partner_id" string="Email Account"
+                       filter_domain="[('partner_id.email', 'ilike', self)]"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,263 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_op_student_form_inherit" model="ir.ui.view">
+        <field name="name">op.student.form.inherit</field>
+        <field name="model">op.student</field>
+        <field name="inherit_id" ref="openeducat_core.view_op_student_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='personal_information']" position="replace">
+                <page name="personal_information" string="Student Information">
+                    <group col="4" colspan="4" name="personal_detail">
+                        <field name="pid"/>
+                        <field name="roll_no"/>
+                        <field name="gender" required="1"/>
+                        <field name="birth_date" required="1"/>
+                        <field name="nationality"/>
+                        <field name="visa_info"/>
+                        <field name="lang"/>
+                        <field name="blood_group"/>
+                        <field name="category_id"/>
+                        <field name="emergency_contact" context="{'show_address': 1}"
+                               options='{"always_reload": True}'/>
+                        <field name="mobile" required="1"/>
+                        <field name="user_id" string="User" readonly="1"/>
+                        <field name="email" required="1"/>
+                        <field name="partner_id" placeholder="Partner" required="0"/>
+                    </group>
+                    <!--                    <xpath expr="//div[@name='smart_button']/button[@name='action_view_invoice']" position="attributes">-->
+                    <!--                        <attribute name="invisible">1</attribute>-->
+                    <!--                    </xpath>-->
+                    <group col="4" colspan="4">
+<!--                        <field name="father_name"/>-->
+                        <field name="mother_name"/>
+                        <field name="guardians_mobile"/>
+                    </group>
+                    <group col="4" colspan="4">
+                        <field name="family_business"/>
+                        <field name="family_income"/>
+                    </group>
+                    <group string="Address Detail" name="address">
+                        <label for="type"/>
+                        <div name="div_type">
+                            <field class="oe_inline" name="type"/>
+                        </div>
+                    </group>
+                    <group col="2">
+                        <group string="Permanent Address">
+                            <field name="p_street" placeholder="Street..."/>
+                            <field name="p_street2"/>
+                            <field name="p_city" placeholder="City" style="width: 40%%"/>
+                            <field name="p_state_id" options='{"no_open": True}'
+                                   placeholder="State" style="width: 24%%"/>
+                            <field name="p_zip" placeholder="ZIP" style="width: 34%%"/>
+                            <field name="p_country_id" placeholder="Country" options='{"no_open": True}'/>
+                        </group>
+                        <group string="Present Address">
+                            <field name="street" placeholder="Street..."/>
+                            <field name="street2"/>
+                            <field name="city" placeholder="City" style="width: 40%%"/>
+                            <field name="state_id" options='{"no_open": True}'
+                                   placeholder="State" style="width: 24%%"/>
+                            <field name="zip" placeholder="ZIP" style="width: 34%%"/>
+                            <field name="country_id" placeholder="Country" options='{"no_open": True}'/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+            <xpath expr="//page[@name='educational']" position="replace">
+                <page name="educational" string="Class Information">
+                    <group col="4" colspan="4">
+                        <field name="medium_id"/>
+                        <field name="class_id"/>
+                        <field name="division_id"/>
+                        <field name="subjects" widget="many2many_tags"/>
+                    </group>
+                    <group invisible="1">
+                        <separator string="Admission Details"
+                                   colspan="4" invisible="1"/>
+                        <field name="course_detail_ids"
+                               nolabel="1" invisible="1">
+                            <tree string="Course Details" invisible="1">
+                                <field name="course_id"/>
+                                <field name="batch_id"/>
+                                <field name="roll_number"/>
+                                <field name="subject_ids" widget="many2many_tags"/>
+                            </tree>
+                        </field>
+                    </group>
+                </page>
+            </xpath>
+            <xpath expr="//page[@name='educational']" position="after">
+                <page name="educational" string="Guardians Information">
+                    <field name="parent_ids"
+                           context="{'form_view_ref':'openeducat_parent.view_op_parent_form'}"
+                           options="{&quot;no_open&quot;: True, &quot;no_create&quot;: True}"/>
+                </page>
+            </xpath>
+            <!--            <xpath expr="//page[@name='educational']" position="after">-->
+            <!--                <page name="educational" string="Subject Assign">-->
+            <!--                    <notebook>-->
+            <!--                        <page string="Subjects">-->
+            <!--                            <field name="subjects" widget="many2many_tags"/>-->
+            <!--                        </page>-->
+            <!--&lt;!&ndash;                        <page string="Elective Subjects">&ndash;&gt;-->
+            <!--&lt;!&ndash;&lt;!&ndash;                            <field name="elective_subjects" domain="[('elective_id', '=', True)]" widget="many2many_tags"/>&ndash;&gt;&ndash;&gt;-->
+            <!--&lt;!&ndash;                        </page>&ndash;&gt;-->
+            <!--                    </notebook>-->
+            <!--                </page>-->
+            <!--            </xpath>-->
+
+            <xpath expr="//page[@name='fees_collection_details']" position="after">
+                <page name="remarks" string="Remarks">
+                    <form string="Extra Details">
+                        <group col="4" colspan="2">
+                            <field name="remark" placeholder="Remark"/>
+                        </group>
+                    </form>
+                </page>
+            </xpath>
+            <xpath expr="//page[@name='remarks']" position="before">
+                <page name="pre_edu" string="Previous Educational Info">
+                    <form string="Previous Educational Info">
+                        <group col="4">
+                            <field name="pre_school"/>
+                            <field name="pre_class"/>
+                            <field name="pre_address"/>
+                        </group>
+                    </form>
+                </page>
+            </xpath>
+            <xpath expr="//field[@name='title']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='gender']" position="before">
+                <field name="year"/>
+            </xpath>
+            <xpath expr="//field[@name='middle_name']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='last_name']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='first_name']" position="attributes">
+                <attribute name="placeholder">Name</attribute>
+            </xpath>
+            <xpath expr="//field[@name='partner_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='user_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='first_name']" position="attributes">
+                <attribute name="placeholder">Full Name</attribute>
+            </xpath>
+            <xpath expr="//page[@name='educational']//field[@name='course_id']" position="before">
+                <field name="faculty_id" string="Faculty"/>
+                <field name="department_id" string="Department" domain="[('faculty_id','=',faculty_id)]"/>
+            </xpath>
+            <xpath expr="//page[@name='educational']//field[@name='course_id']" position="attributes">
+                <attribute name="domain">[('department_id','=',department_id)]</attribute>
+                <attribute name="string">Semester/Year</attribute>
+            </xpath>
+            <xpath expr="//page[@name='educational']//field[@name='batch_id']" position="attributes">
+                <attribute name="domain">[('course_id','=',course_id)]</attribute>
+            </xpath>
+            <xpath expr="//page[@name='educational']//field[@name='subject_ids']" position="attributes">
+                <attribute name="string">Courses</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_op_student_tree_inherit" model="ir.ui.view">
+        <field name="name">op.student.tree.inherit</field>
+        <field name="model">op.student</field>
+        <field name="inherit_id" ref="openeducat_core.view_op_student_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//tree" position="attributes">
+                <attribute name="create">false</attribute>
+            </xpath>
+            <field name="title" position="replace"/>
+            <field name="name" position="before">
+                <field name="pid"/>
+            </field>
+            <field name="blood_group" position="replace">
+                <field name="year"/>
+            </field>
+            <field name="library_card_id" position="replace">
+                <field name="admission_date"/>
+            </field>
+            <field name="emergency_contact" position="replace">
+                <field name="gender"/>
+            </field>
+            <field name="nationality" position="replace">
+                <field name="state"/>
+            </field>
+            <field name="lang" position="replace"/>
+        </field>
+    </record>
+
+    <record id="view_op_student_kanban_inherit" model="ir.ui.view">
+        <field name="name">op.student.kanban.inherit</field>
+        <field name="model">op.student</field>
+        <field name="inherit_id" ref="openeducat_core.kanban_view_student"/>
+        <field name="arch" type="xml">
+            <xpath expr="//kanban" position="attributes">
+                <attribute name="create">false</attribute>
+            </xpath>
+        </field>
+    </record>
+
+
+    <record id="student_search_view_inherit" model="ir.ui.view">
+        <field name="name">student.search.view.inherit</field>
+        <field name="model">op.student</field>
+        <field name="inherit_id" ref="openeducat_core.view_op_student_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search/filter[@name='inactive']" position="attributes">
+                <attribute name="string">Dropout</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="student_view_inherit" model="ir.ui.view">
+        <field name="name">student.view.inherit</field>
+        <field name="model">op.student</field>
+        <field name="inherit_id" ref="openeducat_core.view_op_student_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//widget[@name='web_ribbon']" position="replace">
+                <widget name="web_ribbon"
+                        title="Dropout"
+                        bg_color="bg-success"
+                        attrs="{'invisible': [('active', '=', True),]}"/>
+            </xpath>
+
+            <xpath expr="//button[@name='toggle_active']" position="replace">
+                <button name="toggle_active"
+                        string="Dropout"
+                        type="object"
+                        class="oe_highlight"
+                        icon="fa-archive"
+                        attrs="{'invisible': [('active', '=', False)]}">
+                    <field name="active" widget="web_ribbon" options='{"terminology": "Dropout"}'/>
+                </button>
+            </xpath>
+            <!--                    Invoice button hide in student profile-->
+
+        </field>
+    </record>
+    <record model="ir.actions.act_window" id="openeducat_core.act_open_op_student_view_2">
+        <field name="name">Students</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">op.student</field>
+        <field name="binding_view_types">form</field>
+        <field name="view_mode">kanban,tree,form</field>
+        <field name="search_view_id" ref="openeducat_core.view_op_student_search"/>
+        <field name="domain">[]</field>
+        <field name="context">{'search_default_active': 1}</field>
+    </record>
+</odoo>
+
+
+
+
